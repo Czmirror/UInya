@@ -4,3 +4,5 @@
 # cmd.exe can misread labels and goto in batch files saved with LF, so these keep CRLF.
 *.bat text eol=crlf
 *.cmd text eol=crlf
+# Preserve Google's ownership verification file byte-for-byte, including its missing final newline.
+static/googlecee76c4417c867cb.html -text -eol
