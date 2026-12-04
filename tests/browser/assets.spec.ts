@@ -119,6 +119,31 @@ test('Christmas accessories can be placed and exported', async ({ page }) => {
   await checkDownloads(page);
 });
 
+test('Christmas collection spans all four shelves', async ({ page }) => {
+  await page.getByRole('button', { name: 'テンプレート', exact: true }).click();
+  const template = page.getByRole('button', { name: 'ねこ耳のクリスマスリース', exact: true }).first();
+  await expect.poll(() => template.locator('img').evaluate((img: HTMLImageElement) =>
+    img.complete && img.naturalWidth > 0)).toBe(true);
+  await template.click();
+  await expect.poll(() => objectCount(page)).toBe(1);
+
+  await page.getByRole('button', { name: 'パーツ', exact: true }).click();
+  await page.getByRole('button', { name: 'アクセント', exact: true }).click();
+  await addPart(page, 'ひいらぎリボン', 2);
+
+  await page.getByRole('button', { name: 'シルエット', exact: true }).click();
+  await page.getByRole('button', { name: 'クラシック', exact: true }).click();
+  await addPart(page, 'サンタ帽のおすわり猫', 3);
+
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  await page.getByRole('button', { name: /^クリスマスのごあいさつ/ }).click();
+  await expect.poll(() => objectCount(page)).toBe(6);
+  await test.info().attach('Christmas assets on canvas', {
+    body: await page.screenshot(), contentType: 'image/png'
+  });
+  await checkDownloads(page);
+});
+
 test('search metadata and editor content are present in the initial HTML', async ({ request, page }) => {
   const response = await request.get('./');
   expect(response.status()).toBe(200);
@@ -132,4 +157,46 @@ test('search metadata and editor content are present in the initial HTML', async
   expect(await sitemap.text()).toContain('<loc>https://czmirror.github.io/UInya/</loc>');
   await page.getByText('UInyaについて', { exact: true }).click();
   await expect(page.getByText('UInya（ユーイニャ）', { exact: true })).toBeVisible();
+});
+
+test('winter expansion adds twelve designs with Japanese and English labels', async ({ page }) => {
+  const winterParts = [
+    ['おさかなのくつした', 'Fish Stocking'],
+    ['ねこのジンジャークッキー', 'Gingerbread Cat'],
+    ['ねこのスノードーム', 'Cat Snow Globe'],
+    ['肉球のキャンディケーン', 'Paw Candy Cane'],
+    ['ひいらぎのふたつ鈴', 'Holly Bells'],
+    ['ねこのお星さま飾り', 'Cat Star Ornament'],
+    ['ねこ耳のクリスマスツリー', 'Cat Christmas Tree'],
+    ['肉球のあったかミトン', 'Cozy Paw Mittens'],
+  ];
+  await page.getByRole('button', { name: 'アクセント', exact: true }).click();
+  for (const [index, [ja, en]] of winterParts.entries()) {
+    await addPart(page, ja, index + 1);
+    await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+    await expect(page.getByRole('button', { name: en, exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  }
+  await page.getByRole('button', { name: 'テンプレート', exact: true }).click();
+  await addPart(page, '贈りものねこボタン', 9);
+  await addPart(page, '冬ねこのポストカード', 10);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Holiday Gift Cat Button', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Winter Cat Postcard', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: 'シルエット', exact: true }).click();
+  await page.getByRole('button', { name: 'クラシック', exact: true }).click();
+  await addPart(page, 'プレゼントからひょっこり猫', 11);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Gift Box Peeking Cat', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  await page.getByRole('button', { name: /^冬のプレゼント通知/ }).click();
+  await expect.poll(() => objectCount(page)).toBe(14);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Winter Gift Notice/ })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await checkDownloads(page);
 });
