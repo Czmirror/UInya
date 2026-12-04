@@ -7,6 +7,14 @@ import type { CatPart, CatPartCategory } from '$lib/types/ui';
  * - SVGファイルは static/parts/<category>/ に配置
  */
 export const catParts: CatPart[] = [
+  { id: 'accent-fish-stocking', name: 'Fish Stocking', nameJa: 'おさかなのくつした', category: 'accent', svgFile: '/parts/accents/accent-fish-stocking.svg' },
+  { id: 'accent-gingerbread-cat', name: 'Gingerbread Cat', nameJa: 'ねこのジンジャークッキー', category: 'accent', svgFile: '/parts/accents/accent-gingerbread-cat.svg' },
+  { id: 'accent-cat-snow-globe', name: 'Cat Snow Globe', nameJa: 'ねこのスノードーム', category: 'accent', svgFile: '/parts/accents/accent-cat-snow-globe.svg' },
+  { id: 'accent-paw-candy-cane', name: 'Paw Candy Cane', nameJa: '肉球のキャンディケーン', category: 'accent', svgFile: '/parts/accents/accent-paw-candy-cane.svg' },
+  { id: 'accent-holiday-bells', name: 'Holly Bells', nameJa: 'ひいらぎのふたつ鈴', category: 'accent', svgFile: '/parts/accents/accent-holiday-bells.svg' },
+  { id: 'accent-cat-star-ornament', name: 'Cat Star Ornament', nameJa: 'ねこのお星さま飾り', category: 'accent', svgFile: '/parts/accents/accent-cat-star-ornament.svg' },
+  { id: 'accent-cat-christmas-tree', name: 'Cat Christmas Tree', nameJa: 'ねこ耳のクリスマスツリー', category: 'accent', svgFile: '/parts/accents/accent-cat-christmas-tree.svg' },
+  { id: 'accent-paw-mittens', name: 'Cozy Paw Mittens', nameJa: '肉球のあったかミトン', category: 'accent', svgFile: '/parts/accents/accent-paw-mittens.svg' },
   { id: 'accent-holly-ribbon', name: 'Holly Ribbon', nameJa: 'ひいらぎリボン', category: 'accent', svgFile: '/parts/accents/accent-holly-ribbon.svg' },
   { id: 'accent-cat-santa-hat', name: 'Cat Santa Hat', nameJa: 'ねこのサンタ帽', category: 'accent', svgFile: '/parts/accents/accent-cat-santa-hat.svg' },
   { id: 'accent-paw-gift-box', name: 'Paw Gift Box', nameJa: '肉球のプレゼント箱', category: 'accent', svgFile: '/parts/accents/accent-paw-gift-box.svg' },

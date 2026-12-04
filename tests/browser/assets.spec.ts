@@ -158,3 +158,45 @@ test('search metadata and editor content are present in the initial HTML', async
   await page.getByText('UInyaについて', { exact: true }).click();
   await expect(page.getByText('UInya（ユーイニャ）', { exact: true })).toBeVisible();
 });
+
+test('winter expansion adds twelve designs with Japanese and English labels', async ({ page }) => {
+  const winterParts = [
+    ['おさかなのくつした', 'Fish Stocking'],
+    ['ねこのジンジャークッキー', 'Gingerbread Cat'],
+    ['ねこのスノードーム', 'Cat Snow Globe'],
+    ['肉球のキャンディケーン', 'Paw Candy Cane'],
+    ['ひいらぎのふたつ鈴', 'Holly Bells'],
+    ['ねこのお星さま飾り', 'Cat Star Ornament'],
+    ['ねこ耳のクリスマスツリー', 'Cat Christmas Tree'],
+    ['肉球のあったかミトン', 'Cozy Paw Mittens'],
+  ];
+  await page.getByRole('button', { name: 'アクセント', exact: true }).click();
+  for (const [index, [ja, en]] of winterParts.entries()) {
+    await addPart(page, ja, index + 1);
+    await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+    await expect(page.getByRole('button', { name: en, exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  }
+  await page.getByRole('button', { name: 'テンプレート', exact: true }).click();
+  await addPart(page, '贈りものねこボタン', 9);
+  await addPart(page, '冬ねこのポストカード', 10);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Holiday Gift Cat Button', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Winter Cat Postcard', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: 'シルエット', exact: true }).click();
+  await page.getByRole('button', { name: 'クラシック', exact: true }).click();
+  await addPart(page, 'プレゼントからひょっこり猫', 11);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Gift Box Peeking Cat', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  await page.getByRole('button', { name: /^冬のプレゼント通知/ }).click();
+  await expect.poll(() => objectCount(page)).toBe(14);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Winter Gift Notice/ })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await checkDownloads(page);
+});

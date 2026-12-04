@@ -109,7 +109,13 @@ const christmasWreath: CatTemplate = {
   thumbnail: '/templates/frames/cat-christmas-wreath.svg', description: '',
 };
 
+const holidayTemplates: CatTemplate[] = [
+  { id: 'cat-holiday-gift', name: 'Holiday Gift Cat Button', nameJa: '贈りものねこボタン', category: 'button', svgFile: '/templates/buttons/cat-holiday-gift.svg', thumbnail: '/templates/buttons/cat-holiday-gift.svg', description: '' },
+  { id: 'cat-winter-postcard', name: 'Winter Cat Postcard', nameJa: '冬ねこのポストカード', category: 'frame', svgFile: '/templates/frames/cat-winter-postcard.svg', thumbnail: '/templates/frames/cat-winter-postcard.svg', description: '' },
+];
+
 export const featuredTemplates = [
+  ...holidayTemplates,
   christmasWreath,
   envelopeCard,
   rewardCard,
