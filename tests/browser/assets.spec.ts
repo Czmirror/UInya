@@ -71,14 +71,14 @@ async function checkDownloads(page: Page) {
   expect(header.getUint32(20)).toBe(129);
 }
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, baseURL }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
   });
   page.on('response', response => {
-    if (response.url().startsWith('http://127.0.0.1:4187/') && response.status() >= 400) {
+    if (new URL(response.url()).origin === new URL(baseURL ?? 'http://127.0.0.1:4187/').origin && response.status() >= 400) {
       errors.push(response.status() + ' ' + response.url());
     }
   });

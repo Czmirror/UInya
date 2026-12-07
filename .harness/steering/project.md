@@ -5,7 +5,9 @@ UInyaは猫モチーフのゲームUI素材を作るSVGエディター。主な�
 ## ソースの地図
 
 - `src/routes/+page.svelte` はエディター画面の入口。
-- `src/lib/components/` は素材選択、キャンバス、プロパティ、ツールバー、書き出しのUIを担当する。
+- `src/routes/christmas/` と `src/routes/en/christmas/` は冬素材の特集ページ。掲載文と素材選定は `src/lib/content/christmasFeature.ts`、共通表示は `src/lib/components/Feature/` にある。
+- `src/hooks.server.ts` と `src/lib/i18n/routeLanguage.ts` は静的HTMLと言語切り替え後の文書言語を揃える。
+- `src/lib/components/` は素材選択、キャンバス、プロパティ、ツールバー、書き出しのUIを担当する。`TemplatePanel/PresetArtwork.svelte` は素材棚と特集でプリセットの見本描画を共有する。
 - `src/lib/stores/` は編集状態と言語設定を保持する。
 - `src/lib/templates/` と `static/` はテンプレート定義とSVG素材を保持する。
 - `static/templates/collections/` は素材棚で切り替えられる3つのSVGコレクションを保持する。

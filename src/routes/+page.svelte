@@ -96,6 +96,17 @@
   }
 </script>
 
+<svelte:head>
+  <meta name="description" content="UInya（ユーイニャ）は、猫モチーフのゲームUI素材をブラウザーで作れる無料エディターです。肉球ボタンや猫耳フレームを組み合わせ、SVG・PNGで書き出せます。" />
+  <title>UInya（ユーイニャ） | 猫モチーフのゲームUI素材エディター</title>
+  <link rel="canonical" href="https://czmirror.github.io/UInya/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="UInya" />
+  <meta property="og:title" content="UInya（ユーイニャ） | 猫モチーフのゲームUI素材エディター" />
+  <meta property="og:description" content="肉球ボタンや猫耳フレームをブラウザーで編集して、SVG・PNGで書き出せる無料ツール。" />
+  <meta property="og:url" content="https://czmirror.github.io/UInya/" />
+</svelte:head>
+
 <div class="flex min-h-screen flex-col bg-editor-paper font-rounded lg:h-screen lg:overflow-hidden">
   <!-- ヘッダー -->
   <header class="flex shrink-0 flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-editor-line bg-editor-panel px-4 py-2">
@@ -167,6 +178,7 @@
     <span>MIT License</span>
     <span>·</span>
     <span class="text-editor-muted">Generated images are free to use, including commercial use.</span>
+    <a href="{base}/{$locale === 'en' ? 'en/' : ''}christmas/" target="_blank" rel="noopener noreferrer" class="font-bold text-editor-focus underline underline-offset-2">{$locale === 'ja' ? '冬のねこ素材特集（別タブ）' : 'Winter cat collection (new tab)'}</a>
     <details class="relative">
       <summary class="cursor-pointer text-editor-focus">UInyaについて</summary>
       <div class="absolute bottom-full right-0 z-50 mb-2 w-72 rounded-xl border border-editor-line bg-editor-panel p-4 shadow-lg">

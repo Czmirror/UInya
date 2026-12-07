@@ -2,7 +2,7 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import { templateCollections, templateCollectionIds, templateCategories } from '$lib/templates/cat';
-  import { PRESET_TEXT_COLOR, uiPresets } from '$lib/templates/presets';
+  import { uiPresets } from '$lib/templates/presets';
   import type { CatTemplate, CatPart, TemplateCategory } from '$lib/types/ui';
   import type { UIPreset } from '$lib/templates/presets';
   import type { CatSilhouette } from '$lib/templates/catSilhouettes';
@@ -10,6 +10,7 @@
   import type { TemplateCollection } from '$lib/templates/cat';
   import { locale, t } from '$lib/stores/i18n';
   import CatPartsPanel from './CatPartsPanel.svelte';
+  import PresetArtwork from './PresetArtwork.svelte';
   import SilhouettePanel from './SilhouettePanel.svelte';
 
   const dispatch = createEventDispatcher<{ select: CatTemplate; selectPart: CatPart; selectPreset: UIPreset; selectSilhouette: CatSilhouette }>();
@@ -92,18 +93,7 @@
             hover:border-editor-focus/60 transition-all group text-left"
           on:click={() => dispatch('selectPreset', preset)}
         >
-          <svg class="block h-24 w-full bg-editor-paper" viewBox="0 50 512 412" aria-hidden="true">
-            {#each preset.elements as element}
-              {#if 'svgFile' in element}
-                <image href="{base}{element.svgFile}" x={element.xRatio * 512} y={element.yRatio * 512}
-                  width={element.scaleRatio * 512} height={element.scaleRatio * element.aspectHeight * 512} preserveAspectRatio="xMinYMin meet" />
-              {:else}
-                <text x={element.xRatio * 512} y={element.yRatio * 512}
-                  fill={PRESET_TEXT_COLOR} font-size={element.scaleRatio * 512} font-weight="700"
-                  text-anchor="middle" dominant-baseline="central">{element.text}</text>
-              {/if}
-            {/each}
-          </svg>
+          <PresetArtwork {preset} viewBox="0 50 512 412" className="block h-24 w-full bg-editor-paper" />
           <div class="px-2 py-2 text-center">
             <p class="text-editor-ink font-semibold text-sm">{lookup(dict, `preset.${preset.id}`, preset.id)}</p>
             <p class="text-editor-muted text-xs mt-1 leading-tight">{lookup(dict, `presetDesc.${preset.id}`, '')}</p>
