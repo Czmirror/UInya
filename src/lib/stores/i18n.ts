@@ -197,6 +197,8 @@ const dict = {
     'tplDesc.cat-icon-frame': 'キャラクターアイコン用の猫耳付き丸フレーム',
 
     // Preset names
+    'preset.winter-cafe-menu': '冬ねこの休憩メニュー',
+    'presetDesc.winter-cafe-menu': 'ねこ耳ココアと編集できるカフェの案内',
     'preset.winter-gift-notice': '冬のプレゼント通知',
     'presetDesc.winter-gift-notice': '冬ねこカードと編集できる贈りものメッセージ',
     'preset.christmas-greeting': 'クリスマスのごあいさつ',
@@ -387,6 +389,8 @@ const dict = {
     'tplDesc.whisker-textbox': 'Text box decorated with cat whiskers',
     'tplDesc.cat-icon-frame': 'Round frame with cat ears for character icons',
 
+    'preset.winter-cafe-menu': 'Winter Cat Cafe Menu',
+    'presetDesc.winter-cafe-menu': 'Cat cocoa button with editable cafe labels',
     'preset.winter-gift-notice': 'Winter Gift Notice',
     'presetDesc.winter-gift-notice': 'Winter cat card with editable gift labels',
     'preset.christmas-greeting': 'Christmas Greeting',

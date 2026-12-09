@@ -7,6 +7,9 @@ import type { CatPart, CatPartCategory } from '$lib/types/ui';
  * - SVGファイルは static/parts/<category>/ に配置
  */
 export const catParts: CatPart[] = [
+  { id: 'accent-cat-cocoa', name: 'Cat Cocoa Mug', nameJa: 'ねこ耳のココアマグ', category: 'accent', svgFile: '/parts/accents/accent-cat-cocoa.svg' },
+  { id: 'accent-cat-knit-hat', name: 'Cat Knit Hat', nameJa: 'ねこ耳のニット帽', category: 'accent', svgFile: '/parts/accents/accent-cat-knit-hat.svg' },
+  { id: 'accent-paw-snowflake', name: 'Paw Snowflake', nameJa: '肉球の雪の結晶', category: 'accent', svgFile: '/parts/accents/accent-paw-snowflake.svg' },
   { id: 'accent-fish-stocking', name: 'Fish Stocking', nameJa: 'おさかなのくつした', category: 'accent', svgFile: '/parts/accents/accent-fish-stocking.svg' },
   { id: 'accent-gingerbread-cat', name: 'Gingerbread Cat', nameJa: 'ねこのジンジャークッキー', category: 'accent', svgFile: '/parts/accents/accent-gingerbread-cat.svg' },
   { id: 'accent-cat-snow-globe', name: 'Cat Snow Globe', nameJa: 'ねこのスノードーム', category: 'accent', svgFile: '/parts/accents/accent-cat-snow-globe.svg' },

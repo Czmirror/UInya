@@ -200,3 +200,27 @@ test('winter expansion adds twelve designs with Japanese and English labels', as
   await page.getByRole('button', { name: 'JA EN', exact: true }).click();
   await checkDownloads(page);
 });
+
+test('cozy winter cafe designs work across four shelves', async ({ page }) => {
+  await page.getByRole('button', { name: 'アクセント', exact: true }).click();
+  for (const [index, [ja, en]] of [
+    ['ねこ耳のココアマグ', 'Cat Cocoa Mug'],
+    ['ねこ耳のニット帽', 'Cat Knit Hat'],
+    ['肉球の雪の結晶', 'Paw Snowflake'],
+  ].entries()) {
+    await addPart(page, ja, index + 1);
+    await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+    await expect(page.getByRole('button', { name: en, exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  }
+  await page.getByRole('button', { name: 'テンプレート', exact: true }).click();
+  await addPart(page, 'ほっとココアのねこボタン', 4);
+  await page.getByRole('button', { name: 'シルエット', exact: true }).click();
+  await page.getByRole('button', { name: 'クラシック', exact: true }).click();
+  await addPart(page, 'ココアを抱っこする猫', 5);
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  await page.getByRole('button', { name: /^冬ねこの休憩メニュー/ }).click();
+  await expect.poll(() => objectCount(page)).toBe(8);
+  await test.info().attach('Winter cafe canvas', { body: await page.screenshot(), contentType: 'image/png' });
+  await checkDownloads(page);
+});
