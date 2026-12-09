@@ -24,6 +24,14 @@ export interface UIPreset {
 
 export const uiPresets: UIPreset[] = [
   {
+    id: 'winter-cafe-menu',
+    elements: [
+      { svgFile: '/templates/buttons/cat-cocoa-button.svg', aspectHeight: 180 / 256, xRatio: 0.1, yRatio: 0.18, scaleRatio: 0.8, idPrefix: 'preset-cafe' },
+      { text: '冬ねこカフェ', xRatio: 0.5, yRatio: 0.50, scaleRatio: 0.045, idPrefix: 'preset-text' },
+      { text: 'ひとやすみ', xRatio: 0.5, yRatio: 0.59, scaleRatio: 0.03, idPrefix: 'preset-text' },
+    ],
+  },
+  {
     id: 'winter-gift-notice',
     elements: [
       { svgFile: '/templates/frames/cat-winter-postcard.svg', aspectHeight: 180 / 256, xRatio: 0.1, yRatio: 0.2, scaleRatio: 0.8, idPrefix: 'preset-winter-gift' },

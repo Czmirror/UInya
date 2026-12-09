@@ -12,6 +12,7 @@ export interface CatSilhouette {
  * - SVGファイルは static/silhouettes/ に配置
  */
 export const catSilhouettes: CatSilhouette[] = [
+  { id: 'cat-cocoa-hug', name: 'Cocoa Hugging Cat', nameJa: 'ココアを抱っこする猫', svgFile: '/silhouettes/cat-cocoa-hug.svg' },
   { id: 'cat-gift-peek', name: 'Gift Box Peeking Cat', nameJa: 'プレゼントからひょっこり猫', svgFile: '/silhouettes/cat-gift-peek.svg' },
   { id: 'cat-santa-sit', name: 'Sitting Santa Cat', nameJa: 'サンタ帽のおすわり猫', svgFile: '/silhouettes/cat-santa-sit.svg' },
   { id: 'cat-side-sit-soft', name: 'Side Sitting Cat', nameJa: '横向きおすわり猫', svgFile: '/silhouettes/cat-side-sit-soft.svg' },
