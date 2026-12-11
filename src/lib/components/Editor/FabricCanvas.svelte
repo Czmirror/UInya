@@ -13,7 +13,7 @@
   import { generateRandomLayout } from '$lib/templates/randomCatUi';
   import type { RandomResult } from '$lib/templates/randomCatUi';
 
-  const dispatch = createEventDispatcher<{ ready: void; backgroundChange: string }>();
+  const dispatch = createEventDispatcher<{ ready: void; backgroundChange: string; generationChange: { busy: boolean; canRegenerate: boolean }; generationError: void }>();
 
   // スナップ閾値（px）— 調整しやすいよう定数化
   const SNAP_THRESHOLD = 8;
@@ -46,12 +46,30 @@
   // Random Cat UI tracking: IDs of generated objects + last theme for shuffle
   let randomObjectIds: string[] = [];
   let lastRandomThemeId: string | null = null;
+  let lastRandomVariantId: string | null = null;
+  let generationBusy = false;
+  // Undo, clear and load invalidate artwork still being fetched.
+  let generationEpoch = 0;
+
+  function notifyGenerationState() {
+    const ids = new Set(randomObjectIds);
+    const canRegenerate = Boolean(canvas?.getObjects().some((object: { __id?: string }) =>
+      ids.has(object.__id ?? '')));
+    dispatch('generationChange', { busy: generationBusy || isBatchOperation, canRegenerate });
+  }
 
   // Undo/Redo history
-  let history: string[] = [];
+  let history: {
+    json: string;
+    randomObjectIds: string[];
+    themeId: string | null;
+    variantId: string | null;
+  }[] = [];
   let historyIndex = -1;
   let isRestoring = false;
   const MAX_HISTORY = 50;
+  // Upper bound per fetch/parse stage; a broken SVG must not lock generation controls.
+  const GENERATION_LOAD_TIMEOUT_MS = 10000;
 
   // Debounce timer for property-change history saves (e.g. color picker drag)
   let propSaveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -60,9 +78,11 @@
   function saveState() {
     if (!canvas || isRestoring || isBatchOperation) return;
     dispatch('backgroundChange', canvas.backgroundColor || '');
-    const json = JSON.stringify(canvas.toJSON());
+    const json = JSON.stringify(canvas.toJSON(['__id']));
     history = history.slice(0, historyIndex + 1);
-    history.push(json);
+    history.push({ json, randomObjectIds: [...randomObjectIds],
+      themeId: lastRandomThemeId, variantId: lastRandomVariantId });
+    notifyGenerationState();
     if (history.length > MAX_HISTORY) {
       history = history.slice(history.length - MAX_HISTORY);
     }
@@ -76,9 +96,15 @@
       clearTimeout(propSaveTimer);
       propSaveTimer = null;
     }
+    generationEpoch++;
     isRestoring = true;
     historyIndex = index;
-    canvas.loadFromJSON(history[index], () => {
+    const snapshot = history[index];
+    canvas.loadFromJSON(snapshot.json, () => {
+      randomObjectIds = [...snapshot.randomObjectIds];
+      lastRandomThemeId = snapshot.themeId;
+      lastRandomVariantId = snapshot.variantId;
+      notifyGenerationState();
       dispatch('backgroundChange', canvas.backgroundColor || '');
       canvas.renderAll();
       // Selection is lost after loadFromJSON — clear editor state selection
@@ -425,6 +451,7 @@
   });
 
   onDestroy(() => {
+    generationEpoch++;
     unsubscribe();
     if (propSaveTimer) clearTimeout(propSaveTimer);
     if (typeof window !== 'undefined') {
@@ -432,6 +459,7 @@
       window.removeEventListener('click', hideContextMenu);
     }
     canvas?.dispose();
+    canvas = null;
   });
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -763,12 +791,13 @@
 
   /** 用途別UIプリセットをキャンバスへ追加 */
   export async function createPreset(preset: UIPreset) {
-    if (!canvas || !fabricModule) return;
+    if (!canvas || !fabricModule || generationBusy || isBatchOperation || isRestoring) return;
     const { fabric } = fabricModule;
     const canvasW = canvas.getWidth();
     const canvasH = canvas.getHeight();
 
     isBatchOperation = true;
+    notifyGenerationState();
 
     for (const elem of preset.elements) {
       // テキスト要素（svgFile が空の場合）
@@ -924,6 +953,7 @@
 
   export function clearAll() {
     if (!canvas) return;
+    generationEpoch++;
     // Commit pending property edits before recording the clear as one operation.
     if (propSaveTimer) {
       clearTimeout(propSaveTimer);
@@ -935,6 +965,7 @@
       childEditObjects = null;
       randomObjectIds = [];
       lastRandomThemeId = null;
+      lastRandomVariantId = null;
       canvas.clear();
       canvas.backgroundColor = DEFAULT_ARTBOARD_COLOR;
       canvas.renderAll();
@@ -963,117 +994,105 @@
     randomObjectIds = [];
   }
 
-  /** Place a RandomResult onto canvas, returning the IDs of newly added objects */
-  async function placeRandomLayout(result: RandomResult): Promise<string[]> {
+  /** Loads all artwork before changing the canvas, so a failed remake keeps the old design.
+   * Source paths are selected from local shelf catalogs. A centered square preserves
+   * proportions on portrait and landscape canvases without changing the background.
+   */
+  async function loadRandomLayout(result: RandomResult) {
     if (!canvas || !fabricModule) return [];
     const { fabric } = fabricModule;
-    const canvasW = canvas.getWidth();
-    const canvasH = canvas.getHeight();
-
-    const newIds: string[] = [];
-
-    for (const placed of result.parts) {
-      await new Promise<void>((resolve) => {
-        fabric.loadSVGFromURL(
-          `${base}${placed.svgFile}`,
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (objects: any[], options: any) => {
-            if (!objects || objects.length === 0) { resolve(); return; }
-
-            const group = fabric.util.groupSVGElements(objects, options);
-            const scale = (canvasW * placed.scale) / (group.width ?? 100);
-
-            group.set({
-              left: canvasW * placed.x,
-              top: canvasH * placed.y,
-              scaleX: scale,
-              scaleY: scale
-            });
-
-            // Apply theme colours to children
-            if (group._objects) {
-              for (const child of group._objects) {
-                if (child.fill && child.fill !== 'none' && child.fill !== '') {
-                  child.set({ fill: result.theme.fill });
-                }
-                if (child.stroke && child.stroke !== 'none' && child.stroke !== '') {
-                  child.set({ stroke: result.theme.stroke });
-                }
-              }
-            } else {
-              if (group.fill && group.fill !== 'none') group.set({ fill: result.theme.fill });
-              if (group.stroke && group.stroke !== 'none') group.set({ stroke: result.theme.stroke });
+    const size = Math.min(canvas.getWidth(), canvas.getHeight());
+    const offsetX = (canvas.getWidth() - size) / 2;
+    const offsetY = (canvas.getHeight() - size) / 2;
+    return Promise.all(result.parts.map(async placed => {
+      const response = await fetch(`${base}${placed.svgFile}`, { signal: AbortSignal.timeout(GENERATION_LOAD_TIMEOUT_MS) });
+      if (!response.ok) throw new Error('Generated artwork is unavailable');
+      const svg = await response.text();
+      return new Promise<{ width?: number; set(values: Record<string, number>): void; __id?: string }>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('Generated artwork parsing timed out')),
+          GENERATION_LOAD_TIMEOUT_MS);
+        try {
+          fabric.loadSVGFromString(svg, (objects: unknown[], options: Record<string, unknown>) => {
+            clearTimeout(timer);
+            try {
+              if (!objects?.length) throw new Error('Generated artwork is empty');
+              const group = fabric.util.groupSVGElements(objects, options);
+              const scale = size * placed.scale / (group.width || 100);
+              group.set({ left: offsetX + size * placed.x, top: offsetY + size * placed.y,
+                scaleX: scale, scaleY: scale });
+              // Retain the source colors: uniform recoloring hides eyes and calico markings.
+              resolve(group);
+            } catch (error) {
+              reject(error);
             }
-
-            const id = `random_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-            (group as { __id?: string }).__id = id;
-            newIds.push(id);
-            canvas.add(group);
-            resolve();
-          }
-        );
+          });
+        } catch (error) {
+          clearTimeout(timer);
+          reject(error);
+        }
       });
-    }
-
-    return newIds;
+    }));
   }
 
-  /**
-   * ランダム猫UI（新規生成）
-   * - 既存オブジェクト（手動配置・以前の生成物すべて）を残す
-   * - 新しいランダムUIを追加し、randomObjectIds を上書き
-   *   （シャッフル対象は常に「直近の生成グループ」のみ）
-   */
+  /** Adds a shelf-backed design; existing artwork and background stay unchanged. */
   export async function generateRandomCatUI() {
-    if (!canvas || !fabricModule) return;
-
-    isBatchOperation = true;
-    showWelcome = false;
-
-    const result = generateRandomLayout();
-    canvas.backgroundColor = result.theme.bg;
-    const newIds = await placeRandomLayout(result);
-
-    // Track the newly generated group (previous random objects become "manual" — no longer shuffleable)
-    randomObjectIds = newIds;
-    lastRandomThemeId = result.themeId;
-
-    canvas.discardActiveObject();
-    canvas.renderAll();
-    isBatchOperation = false;
-    saveState();
+    await applyRandomDesign(false);
   }
 
-  /**
-   * シャッフル（再生成）
-   * - 直前に生成された randomObjectIds のオブジェクトだけ削除
-   * - 同じテーマで再生成し、randomObjectIds を更新
-   * - 手動配置オブジェクトは一切触らない
-   */
+  /** Replaces only the latest generated design, retaining its collection. */
   export async function shuffleCatUI() {
-    if (!canvas || !fabricModule) return;
-    // シャッフル対象がなければ新規生成にフォールバック
-    if (randomObjectIds.length === 0) {
-      return generateRandomCatUI();
+    await applyRandomDesign(true);
+  }
+
+  async function applyRandomDesign(replace: boolean) {
+    if (!canvas || !fabricModule || generationBusy || isRestoring || isBatchOperation) return;
+    const existingIds = new Set(canvas.getObjects().map((object: { __id?: string }) => object.__id));
+    if (replace && !randomObjectIds.some(id => existingIds.has(id))) return;
+    generationBusy = true;
+    notifyGenerationState();
+    const epoch = generationEpoch;
+    try {
+      const result = generateRandomLayout(replace ? lastRandomThemeId ?? undefined : undefined,
+        lastRandomVariantId ?? undefined);
+      const objects = await loadRandomLayout(result);
+      if (epoch !== generationEpoch || !canvas || isBatchOperation || !objects.length) return;
+      if (propSaveTimer) {
+        clearTimeout(propSaveTimer);
+        propSaveTimer = null;
+        saveState();
+      }
+      const currentObjects = canvas.getObjects();
+      const replaceIndex = currentObjects.findIndex((object: { __id?: string }) =>
+        randomObjectIds.includes(object.__id ?? ''));
+      if (replace && replaceIndex < 0) return;
+      isBatchOperation = true;
+      try {
+        if (replace) removeRandomObjects();
+        const newIds: string[] = [];
+        for (const object of objects) {
+          const id = `random_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+          (object as { __id?: string }).__id = id;
+          // A remake keeps the old layer position so manual labels stay on top.
+          if (replace) canvas.insertAt(object, replaceIndex + newIds.length);
+          else canvas.add(object);
+          newIds.push(id);
+        }
+        randomObjectIds = newIds;
+        lastRandomThemeId = result.themeId;
+        lastRandomVariantId = result.variantId;
+        showWelcome = false;
+        canvas.discardActiveObject();
+        canvas.renderAll();
+      } finally {
+        isBatchOperation = false;
+      }
+      saveState();
+    } catch {
+      if (epoch === generationEpoch) dispatch('generationError');
+    } finally {
+      generationBusy = false;
+      notifyGenerationState();
     }
-
-    isBatchOperation = true;
-
-    // Remove only the last random-generated group
-    removeRandomObjects();
-
-    // Re-generate with same theme
-    const result = generateRandomLayout(lastRandomThemeId ?? undefined);
-    canvas.backgroundColor = result.theme.bg;
-    const newIds = await placeRandomLayout(result);
-
-    randomObjectIds = newIds;
-    lastRandomThemeId = result.themeId;
-
-    canvas.discardActiveObject();
-    canvas.renderAll();
-    isBatchOperation = false;
-    saveState();
   }
 
   // ── localStorage 保存 / 読み込み / 削除 ──
@@ -1117,6 +1136,7 @@
       isBatchOperation = true;
       showWelcome = false;
 
+      generationEpoch++;
       // Discard stale transient state from the old canvas before replacing it.
       // childEditObjects holds references to old canvas objects; calling
       // exitChildEditMode() here would re-group them into a canvas that's about
@@ -1145,6 +1165,7 @@
             // Clear random tracking (saved objects are now "manual")
             randomObjectIds = [];
             lastRandomThemeId = null;
+            lastRandomVariantId = null;
 
             isSyncingFromObject = true;
             setSelectedObjectId(null);
