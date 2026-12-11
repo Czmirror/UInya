@@ -13,6 +13,8 @@
   import PresetArtwork from './PresetArtwork.svelte';
   import SilhouettePanel from './SilhouettePanel.svelte';
 
+  export let generationBusy = false;
+
   const dispatch = createEventDispatcher<{ select: CatTemplate; selectPart: CatPart; selectPreset: UIPreset; selectSilhouette: CatSilhouette }>();
 
   let activeTab: 'templates' | 'parts' | 'presets' | 'silhouettes' = 'templates';
@@ -91,6 +93,9 @@
         <button
           class="w-full rounded-xl overflow-hidden bg-editor-card border border-editor-line
             hover:border-editor-focus/60 transition-all group text-left"
+          disabled={generationBusy}
+          class:opacity-40={generationBusy}
+          class:cursor-not-allowed={generationBusy}
           on:click={() => dispatch('selectPreset', preset)}
         >
           <PresetArtwork {preset} viewBox="0 50 512 412" className="block h-24 w-full bg-editor-paper" />
