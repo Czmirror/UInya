@@ -224,3 +224,96 @@ test('cozy winter cafe designs work across four shelves', async ({ page }) => {
   await test.info().attach('Winter cafe canvas', { body: await page.screenshot(), contentType: 'image/png' });
   await checkDownloads(page);
 });
+
+test('generation clearly adds or replaces a colored design and survives undo', async ({ page }) => {
+  const add = page.getByRole('button', { name: '別の案を追加', exact: true });
+  const remake = page.getByRole('button', { name: '直前の案を作り直す', exact: true });
+  await expect(remake).toBeDisabled();
+  await expect(add).toHaveAccessibleDescription(/今ある素材を残して/);
+  await expect(page.getByText('追加はもう1案、作り直しは直前の案を差し替えます。', { exact: true })).toBeVisible();
+  const artworkResponse = page.waitForResponse(response => response.request().resourceType() === 'fetch' && response.url().endsWith('.svg'));
+  await add.click();
+  const source = await (await artworkResponse).text();
+  await expect.poll(() => objectCount(page)).toBe(1);
+  await expect(remake).toBeEnabled();
+  await test.info().attach('Shelf-backed generated cat', { body: await page.screenshot(), contentType: 'image/png' });
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null').canvas);
+  const first = await saved();
+  expect(first.backgroundColor.toUpperCase()).toBe('#FFF9E6');
+  const fills = JSON.stringify(first.fabricJson.objects[0]);
+  for (const color of new Set(source.match(/#[0-9a-f]{6}/gi))) expect(fills.toLowerCase()).toContain(color.toLowerCase());
+  expect(new Set(fills.match(/#[0-9a-f]{6}/gi)).size).toBeGreaterThanOrEqual(2);
+
+  await page.getByRole('button', { name: '矩形を追加', exact: true }).click();
+  await expect.poll(() => objectCount(page)).toBe(2);
+  const before = await saved();
+  await remake.click();
+  await expect(add).toBeEnabled();
+  await expect.poll(() => objectCount(page)).toBe(2);
+  const after = await saved();
+  expect(after.fabricJson.objects.map((object: { type: string }) => object.type))
+    .toEqual(before.fabricJson.objects.map((object: { type: string }) => object.type));
+  expect(after.fabricJson.objects.find((object: { type: string }) => object.type === 'rect'))
+    .toEqual(before.fabricJson.objects.find((object: { type: string }) => object.type === 'rect'));
+  expect(after.fabricJson.objects.find((object: { type: string }) => object.type === 'group'))
+    .not.toEqual(before.fabricJson.objects.find((object: { type: string }) => object.type === 'group'));
+  await page.getByRole('button', { name: '元に戻す', exact: true }).click();
+  await expect.poll(async () => { await objectCount(page); return (await saved()).fabricJson; }).toEqual(before.fabricJson);
+  await page.getByRole('button', { name: 'やり直す', exact: true }).click();
+  await expect.poll(async () => { await objectCount(page); return (await saved()).fabricJson; }).toEqual(after.fabricJson);
+  await page.getByRole('button', { name: '全消去', exact: true }).click();
+  await expect(remake).toBeDisabled();
+  await page.getByRole('button', { name: '元に戻す', exact: true }).click();
+  await expect(remake).toBeEnabled();
+  await remake.click();
+  await expect(add).toBeEnabled();
+  await expect.poll(() => objectCount(page)).toBe(2);
+  await add.click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  await remake.click();
+  await expect(add).toBeEnabled();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  await checkDownloads(page);
+});
+
+test('failed generation preserves the last design and background', async ({ page }) => {
+  const add = page.getByRole('button', { name: '別の案を追加', exact: true });
+  const remake = page.getByRole('button', { name: '直前の案を作り直す', exact: true });
+  await add.click();
+  await expect.poll(() => objectCount(page)).toBe(1);
+  const previous = await page.evaluate(() => JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null').canvas);
+  // A malformed successful response exercises parsing failure without suppressing console errors.
+  await page.route('**/*.svg', route => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' }));
+  await remake.click();
+  await expect(page.getByText('素材を読み込めませんでした。元の案は残っています。', { exact: true })).toBeVisible();
+  await expect(add).toBeEnabled();
+  await expect.poll(() => objectCount(page)).toBe(1);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null').canvas)).toEqual(previous);
+});
+
+test('clear cancels an in-flight generation and releases its controls', async ({ page }) => {
+  let release = () => {};
+  let observed = () => {};
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const requestSeen = new Promise<void>(resolve => { observed = resolve; });
+  await page.route('**/*.svg', async route => {
+    if (route.request().resourceType() !== 'fetch') { await route.continue(); return; }
+    const response = await route.fetch();
+    observed();
+    await gate;
+    await route.fulfill({ response });
+  });
+  const add = page.getByRole('button', { name: '別の案を追加', exact: true });
+  await add.click();
+  await requestSeen;
+  await expect(add).toBeDisabled();
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^冬ねこの休憩メニュー/ })).toBeDisabled();
+  await page.getByRole('button', { name: '全消去', exact: true }).click();
+  release();
+  await expect(add).toBeEnabled();
+  await expect.poll(() => objectCount(page)).toBe(0);
+  await page.unroute('**/*.svg');
+  await add.click();
+  await expect.poll(() => objectCount(page)).toBe(1);
+});

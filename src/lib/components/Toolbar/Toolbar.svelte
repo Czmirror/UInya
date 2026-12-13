@@ -4,6 +4,9 @@
   import { editorState, gridEnabled, snapEnabled } from '$lib/stores/editorStore';
   import { t } from '$lib/stores/i18n';
 
+  export let generationBusy = false;
+  export let canRegenerate = false;
+
   const dispatch = createEventDispatcher<{
     addRect: void;
     addRoundedRect: void;
@@ -45,7 +48,7 @@
   }
 </script>
 
-<div class="flex flex-wrap shrink-0 items-center gap-x-1 gap-y-2 px-3 py-2 bg-editor-panel border-b border-editor-line">
+<div class="[&_button:disabled]:opacity-40 [&_button:disabled]:cursor-not-allowed flex flex-wrap shrink-0 items-center gap-x-1 gap-y-2 px-3 py-2 bg-editor-panel border-b border-editor-line">
   <!-- 図形追加ツール -->
   <div class="flex items-center gap-1 shrink-0 border-r border-editor-line pr-2">
     <span class="text-editor-muted text-xs mr-1 whitespace-nowrap">{$t.add}</span>
@@ -277,32 +280,25 @@
   <div class="flex items-center gap-1 shrink-0 border-r border-editor-line pr-2">
     <button
       aria-label={$t.randomCatUI}
+      aria-describedby="generation-add-help"
+      disabled={generationBusy}
       class="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold whitespace-nowrap
         bg-cat-pink/15 text-editor-focus hover:bg-cat-pink/25 transition-colors relative"
       on:click={() => dispatch('randomCatUI')}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <rect x="2" y="2" width="20" height="20" rx="4"/>
-        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
-        <circle cx="16" cy="8" r="1.5" fill="currentColor"/>
-        <circle cx="8" cy="16" r="1.5" fill="currentColor"/>
-        <circle cx="16" cy="16" r="1.5" fill="currentColor"/>
-        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-      </svg>
       <span class="inline">{$t.randomCatUI}</span>
-      <span class="tooltip" aria-hidden="true">{$t.randomCatUI}</span>
+      <span id="generation-add-help" class="tooltip">{$t.randomCatUIHelp}</span>
     </button>
     <button
       aria-label={$t.shuffleCatUI}
+      aria-describedby="generation-remake-help"
+      disabled={generationBusy || !canRegenerate}
       class="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold whitespace-nowrap
         bg-cat-peach/15 text-editor-muted hover:bg-cat-peach/25 transition-colors relative"
       on:click={() => dispatch('shuffleCatUI')}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
       <span class="inline">{$t.shuffleCatUI}</span>
-      <span class="tooltip" aria-hidden="true">{$t.shuffleCatUI}</span>
+      <span id="generation-remake-help" class="tooltip">{$t.shuffleCatUIHelp}</span>
     </button>
   </div>
 
@@ -380,6 +376,8 @@
     <span class="tooltip" aria-hidden="true">{$t.clearAll}</span>
   </button>
 
+  <p class="w-full text-xs text-editor-muted">{$t.generationHint}</p>
+
   <!-- Toast notification -->
   {#if toastVisible}
     <div class="fixed top-16 left-1/2 -translate-x-1/2 z-[100]
@@ -399,6 +397,8 @@
       px-2 py-1 rounded text-xs whitespace-nowrap z-50
       bg-editor-ink text-editor-paper pointer-events-none;
   }
+  button:hover .tooltip,
+  button:focus-visible .tooltip,
   .tool-btn:hover .tooltip,
   .tool-btn:focus-visible .tooltip {
     @apply visible;

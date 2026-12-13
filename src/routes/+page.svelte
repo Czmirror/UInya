@@ -17,6 +17,8 @@
 
   let fabricCanvas: FabricCanvas;
   let toolbar: Toolbar;
+  let generationBusy = false;
+  let canRegenerate = false;
   let backgroundColor = DEFAULT_ARTBOARD_COLOR;
 
   onMount(() => {
@@ -132,6 +134,8 @@
 
   <!-- ツールバー -->
   <Toolbar
+    {generationBusy}
+    {canRegenerate}
     bind:this={toolbar}
     on:addRect={() => fabricCanvas?.addRect()}
     on:addRoundedRect={() => fabricCanvas?.addRoundedRect()}
@@ -161,10 +165,12 @@
   <!-- メインコンテンツ -->
   <div class="flex flex-1 flex-col lg:min-h-0 lg:flex-row lg:overflow-hidden">
     <!-- 左パネル: テンプレート -->
-    <TemplatePanel on:select={handleTemplateSelect} on:selectPart={handlePartSelect} on:selectPreset={handlePresetSelect} on:selectSilhouette={handleSilhouetteSelect} />
+    <TemplatePanel {generationBusy} on:select={handleTemplateSelect} on:selectPart={handlePartSelect} on:selectPreset={handlePresetSelect} on:selectSilhouette={handleSilhouetteSelect} />
 
     <!-- 中央: キャンバスエディタ -->
-    <FabricCanvas bind:this={fabricCanvas} on:backgroundChange={(e) => backgroundColor = e.detail} />
+    <FabricCanvas bind:this={fabricCanvas} on:backgroundChange={(e) => backgroundColor = e.detail}
+      on:generationChange={(e) => { generationBusy = e.detail.busy; canRegenerate = e.detail.canRegenerate; }}
+      on:generationError={() => toolbar?.showToast($t.generationFailed)} />
 
     <!-- 右パネル: プロパティ -->
     <PropertiesPanel {backgroundColor} on:bgColorChange={(e) => fabricCanvas?.setBackgroundColor(e.detail)} />
