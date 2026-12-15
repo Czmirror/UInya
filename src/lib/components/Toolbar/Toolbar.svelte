@@ -1,11 +1,14 @@
 <!-- Presents editor actions and dispatches them to the page that owns the canvas. -->
 <script lang="ts">
+  import { generationPurposes, type GenerationPurpose, type GeneratedPurpose } from '$lib/templates/randomCatUi';
   import { createEventDispatcher } from 'svelte';
   import { editorState, gridEnabled, snapEnabled } from '$lib/stores/editorStore';
   import { t } from '$lib/stores/i18n';
 
   export let generationBusy = false;
   export let canRegenerate = false;
+  export let lastGenerationPurpose: GeneratedPurpose | null = null;
+  let generationPurpose: GenerationPurpose = 'auto';
 
   const dispatch = createEventDispatcher<{
     addRect: void;
@@ -26,7 +29,7 @@
     sendToBack: void;
     flipX: void;
     flipY: void;
-    randomCatUI: void;
+    randomCatUI: GenerationPurpose;
     shuffleCatUI: void;
     saveCanvas: void;
     loadCanvas: void;
@@ -276,32 +279,6 @@
     </button>
   </div>
 
-  <!-- ランダム猫UI生成 -->
-  <div class="flex items-center gap-1 shrink-0 border-r border-editor-line pr-2">
-    <button
-      aria-label={$t.randomCatUI}
-      aria-describedby="generation-add-help"
-      disabled={generationBusy}
-      class="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold whitespace-nowrap
-        bg-cat-pink/15 text-editor-focus hover:bg-cat-pink/25 transition-colors relative"
-      on:click={() => dispatch('randomCatUI')}
-    >
-      <span class="inline">{$t.randomCatUI}</span>
-      <span id="generation-add-help" class="tooltip">{$t.randomCatUIHelp}</span>
-    </button>
-    <button
-      aria-label={$t.shuffleCatUI}
-      aria-describedby="generation-remake-help"
-      disabled={generationBusy || !canRegenerate}
-      class="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold whitespace-nowrap
-        bg-cat-peach/15 text-editor-muted hover:bg-cat-peach/25 transition-colors relative"
-      on:click={() => dispatch('shuffleCatUI')}
-    >
-      <span class="inline">{$t.shuffleCatUI}</span>
-      <span id="generation-remake-help" class="tooltip">{$t.shuffleCatUIHelp}</span>
-    </button>
-  </div>
-
   <!-- 保存 / 読み込み / 保存削除 -->
   <div class="flex items-center gap-1 shrink-0 border-r border-editor-line pr-2">
     <button
@@ -376,7 +353,45 @@
     <span class="tooltip" aria-hidden="true">{$t.clearAll}</span>
   </button>
 
-  <p class="w-full text-xs text-editor-muted">{$t.generationHint}</p>
+  <!-- ランダム猫UI生成 -->
+  <div class="flex w-full flex-wrap items-center gap-2" role="group" aria-label={$t.generationControls}>
+    <label class="flex w-full items-center gap-2 text-sm text-editor-ink sm:w-auto">
+      <span>{$t.generationPurpose}</span>
+      <select bind:value={generationPurpose} disabled={generationBusy} aria-describedby="generation-purpose-help"
+        class="min-h-[44px] min-w-36 rounded-lg border border-editor-line bg-editor-paper px-3 text-base text-editor-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-editor-focus">
+        {#each generationPurposes as purpose}
+          <option value={purpose}>{$t[`generationPurpose.${purpose}`]}</option>
+        {/each}
+      </select>
+    </label>
+    <button
+      aria-label={$t.randomCatUI}
+      aria-describedby="generation-add-help"
+      disabled={generationBusy}
+      class="flex items-center gap-1 min-h-[44px] px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap
+        bg-cat-pink/15 text-editor-focus hover:bg-cat-pink/25 transition-colors relative"
+      on:click={() => dispatch('randomCatUI', generationPurpose)}
+    >
+      <span class="inline">{$t.randomCatUI}</span>
+      <span id="generation-add-help" class="tooltip">{$t.randomCatUIHelp}</span>
+    </button>
+    <button
+      aria-label={$t.shuffleCatUI}
+      aria-describedby="generation-remake-help"
+      disabled={generationBusy || !canRegenerate}
+      class="flex items-center gap-1 min-h-[44px] px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap
+        bg-cat-peach/15 text-editor-muted hover:bg-cat-peach/25 transition-colors relative"
+      on:click={() => dispatch('shuffleCatUI')}
+    >
+      <span class="inline">{$t.shuffleCatUI}</span>
+      <span id="generation-remake-help" class="tooltip">{$t.shuffleCatUIHelp}</span>
+    </button>
+  </div>
+
+  <p id="generation-purpose-help" class="w-full text-xs text-editor-muted">{$t.generationHint}</p>
+  {#if canRegenerate && lastGenerationPurpose}
+    <p class="w-full text-xs text-editor-ink" aria-live="polite">{$t.generationRemakeTarget}: {$t[`generationPurpose.${lastGenerationPurpose}`]}</p>
+  {/if}
 
   <!-- Toast notification -->
   {#if toastVisible}
