@@ -7,3 +7,11 @@
 - AC5: SVG/PNG出力の構文・511×129pxの寸法。実ブラウザで猫の顔と操作説明を確認すること。
 
 自動試験は`tests/browser/assets.spec.ts`のgeneration関連ケース。`tests/browser/generation-catalog.spec.ts`は18候補を決定的に検査する。結果と未確認範囲は作業計画に記録する。
+
+## 用途指定の追加試験
+
+- AC6/AC7: 5用途それぞれ、実際のSVG取得先と追加数を検査。選択変更後の作り直しでも元の用途・異なる案・同じ図形数を確認する。
+- AC8: 手動矩形→顔→ボタン→undo→redo→作り直しで、対象の用途と先行素材の内容・重なり順を保持する。SVG/PNG出力と保存読込の互換性も確認する。
+- AC9: 日英それぞれ390×844pxのtouch contextでnative select、44px操作域、画面内の収まり、focus、tapによる追加と作り直し、言語切替後の選択保持を確認する。
+
+実行結果と未確認範囲は`docs/work/generation-purpose/plan.md`に記録する。

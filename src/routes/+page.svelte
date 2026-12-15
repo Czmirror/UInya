@@ -1,6 +1,7 @@
 <!-- Connects the editor panels to the canvas and handles asset downloads. -->
 <script lang="ts">
   import TemplatePanel from '$lib/components/TemplatePanel/TemplatePanel.svelte';
+  import type { GeneratedPurpose } from '$lib/templates/randomCatUi';
   import Toolbar from '$lib/components/Toolbar/Toolbar.svelte';
   import FabricCanvas from '$lib/components/Editor/FabricCanvas.svelte';
   import PropertiesPanel from '$lib/components/Editor/PropertiesPanel.svelte';
@@ -19,6 +20,7 @@
   let toolbar: Toolbar;
   let generationBusy = false;
   let canRegenerate = false;
+  let lastGenerationPurpose: GeneratedPurpose | null = null;
   let backgroundColor = DEFAULT_ARTBOARD_COLOR;
 
   onMount(() => {
@@ -136,6 +138,7 @@
   <Toolbar
     {generationBusy}
     {canRegenerate}
+    {lastGenerationPurpose}
     bind:this={toolbar}
     on:addRect={() => fabricCanvas?.addRect()}
     on:addRoundedRect={() => fabricCanvas?.addRoundedRect()}
@@ -155,7 +158,7 @@
     on:sendToBack={() => fabricCanvas?.sendToBack()}
     on:flipX={() => fabricCanvas?.flipX()}
     on:flipY={() => fabricCanvas?.flipY()}
-    on:randomCatUI={() => fabricCanvas?.generateRandomCatUI()}
+    on:randomCatUI={(e) => fabricCanvas?.generateRandomCatUI(e.detail)}
     on:shuffleCatUI={() => fabricCanvas?.shuffleCatUI()}
     on:saveCanvas={handleSaveCanvas}
     on:loadCanvas={handleLoadCanvas}
@@ -169,7 +172,7 @@
 
     <!-- 中央: キャンバスエディタ -->
     <FabricCanvas bind:this={fabricCanvas} on:backgroundChange={(e) => backgroundColor = e.detail}
-      on:generationChange={(e) => { generationBusy = e.detail.busy; canRegenerate = e.detail.canRegenerate; }}
+      on:generationChange={(e) => { generationBusy = e.detail.busy; canRegenerate = e.detail.canRegenerate; lastGenerationPurpose = e.detail.purpose; }}
       on:generationError={() => toolbar?.showToast($t.generationFailed)} />
 
     <!-- 右パネル: プロパティ -->

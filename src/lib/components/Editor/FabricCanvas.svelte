@@ -11,9 +11,9 @@
   import { base } from '$app/paths';
   import { locale, t } from '$lib/stores/i18n';
   import { generateRandomLayout } from '$lib/templates/randomCatUi';
-  import type { RandomResult } from '$lib/templates/randomCatUi';
+  import type { RandomResult, GenerationPurpose, GeneratedPurpose } from '$lib/templates/randomCatUi';
 
-  const dispatch = createEventDispatcher<{ ready: void; backgroundChange: string; generationChange: { busy: boolean; canRegenerate: boolean }; generationError: void }>();
+  const dispatch = createEventDispatcher<{ ready: void; backgroundChange: string; generationChange: { busy: boolean; canRegenerate: boolean; purpose: GeneratedPurpose | null }; generationError: void }>();
 
   // スナップ閾値（px）— 調整しやすいよう定数化
   const SNAP_THRESHOLD = 8;
@@ -47,6 +47,8 @@
   let randomObjectIds: string[] = [];
   let lastRandomThemeId: string | null = null;
   let lastRandomVariantId: string | null = null;
+  // Resolved purpose of the last design, separate from the next-add selector.
+  let lastRandomPurpose: GeneratedPurpose | null = null;
   let generationBusy = false;
   // Undo, clear and load invalidate artwork still being fetched.
   let generationEpoch = 0;
@@ -55,7 +57,7 @@
     const ids = new Set(randomObjectIds);
     const canRegenerate = Boolean(canvas?.getObjects().some((object: { __id?: string }) =>
       ids.has(object.__id ?? '')));
-    dispatch('generationChange', { busy: generationBusy || isBatchOperation, canRegenerate });
+    dispatch('generationChange', { busy: generationBusy || isBatchOperation, canRegenerate, purpose: canRegenerate ? lastRandomPurpose : null });
   }
 
   // Undo/Redo history
@@ -64,6 +66,7 @@
     randomObjectIds: string[];
     themeId: string | null;
     variantId: string | null;
+    purpose: GeneratedPurpose | null;
   }[] = [];
   let historyIndex = -1;
   let isRestoring = false;
@@ -81,7 +84,7 @@
     const json = JSON.stringify(canvas.toJSON(['__id']));
     history = history.slice(0, historyIndex + 1);
     history.push({ json, randomObjectIds: [...randomObjectIds],
-      themeId: lastRandomThemeId, variantId: lastRandomVariantId });
+      themeId: lastRandomThemeId, variantId: lastRandomVariantId, purpose: lastRandomPurpose });
     notifyGenerationState();
     if (history.length > MAX_HISTORY) {
       history = history.slice(history.length - MAX_HISTORY);
@@ -104,6 +107,7 @@
       randomObjectIds = [...snapshot.randomObjectIds];
       lastRandomThemeId = snapshot.themeId;
       lastRandomVariantId = snapshot.variantId;
+      lastRandomPurpose = snapshot.purpose;
       notifyGenerationState();
       dispatch('backgroundChange', canvas.backgroundColor || '');
       canvas.renderAll();
@@ -966,6 +970,7 @@
       randomObjectIds = [];
       lastRandomThemeId = null;
       lastRandomVariantId = null;
+      lastRandomPurpose = null;
       canvas.clear();
       canvas.backgroundColor = DEFAULT_ARTBOARD_COLOR;
       canvas.renderAll();
@@ -1035,16 +1040,16 @@
   }
 
   /** Adds a shelf-backed design; existing artwork and background stay unchanged. */
-  export async function generateRandomCatUI() {
-    await applyRandomDesign(false);
+  export async function generateRandomCatUI(purpose: GenerationPurpose = 'auto') {
+    await applyRandomDesign(false, purpose);
   }
 
-  /** Replaces only the latest generated design, retaining its collection. */
+  /** Replaces only the latest generated design, retaining its purpose and preferring its collection. */
   export async function shuffleCatUI() {
     await applyRandomDesign(true);
   }
 
-  async function applyRandomDesign(replace: boolean) {
+  async function applyRandomDesign(replace: boolean, purpose: GenerationPurpose = 'auto') {
     if (!canvas || !fabricModule || generationBusy || isRestoring || isBatchOperation) return;
     const existingIds = new Set(canvas.getObjects().map((object: { __id?: string }) => object.__id));
     if (replace && !randomObjectIds.some(id => existingIds.has(id))) return;
@@ -1053,7 +1058,7 @@
     const epoch = generationEpoch;
     try {
       const result = generateRandomLayout(replace ? lastRandomThemeId ?? undefined : undefined,
-        lastRandomVariantId ?? undefined);
+        lastRandomVariantId ?? undefined, Math.random, replace ? lastRandomPurpose ?? 'auto' : purpose);
       const objects = await loadRandomLayout(result);
       if (epoch !== generationEpoch || !canvas || isBatchOperation || !objects.length) return;
       if (propSaveTimer) {
@@ -1080,6 +1085,7 @@
         randomObjectIds = newIds;
         lastRandomThemeId = result.themeId;
         lastRandomVariantId = result.variantId;
+        lastRandomPurpose = result.purpose;
         showWelcome = false;
         canvas.discardActiveObject();
         canvas.renderAll();
@@ -1166,6 +1172,7 @@
             randomObjectIds = [];
             lastRandomThemeId = null;
             lastRandomVariantId = null;
+            lastRandomPurpose = null;
 
             isSyncingFromObject = true;
             setSelectedObjectId(null);

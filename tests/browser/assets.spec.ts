@@ -230,7 +230,7 @@ test('generation clearly adds or replaces a colored design and survives undo', a
   const remake = page.getByRole('button', { name: '直前の案を作り直す', exact: true });
   await expect(remake).toBeDisabled();
   await expect(add).toHaveAccessibleDescription(/今ある素材を残して/);
-  await expect(page.getByText('追加はもう1案、作り直しは直前の案を差し替えます。', { exact: true })).toBeVisible();
+  await expect(page.getByText('用途の選択は次の追加に適用します。作り直しは直前の案の用途を保ちます。', { exact: true })).toBeVisible();
   const artworkResponse = page.waitForResponse(response => response.request().resourceType() === 'fetch' && response.url().endsWith('.svg'));
   await add.click();
   const source = await (await artworkResponse).text();
@@ -316,4 +316,99 @@ test('clear cancels an in-flight generation and releases its controls', async ({
   await page.unroute('**/*.svg');
   await add.click();
   await expect.poll(() => objectCount(page)).toBe(1);
+});
+
+
+for (const [purpose, path] of [
+  ['face', /\/parts\/face\//], ['button', /\/button\.svg$/],
+  ['frame', /\/frame\.svg$/], ['icon', /\/avatar\.svg$/], ['auto', /\.svg$/],
+] as const) {
+  test(`purpose ${purpose} selects matching artwork and keeps it on remake`, async ({ page }) => {
+    const choice = page.getByRole('combobox', { name: '追加する素材', exact: true });
+    await choice.selectOption(purpose);
+    const generated = page.waitForResponse(response => response.request().resourceType() === 'fetch' && response.url().endsWith('.svg'));
+    await page.getByRole('button', { name: '別の案を追加', exact: true }).click();
+    const first = await generated;
+    expect(first.url()).toMatch(path);
+    await expect.poll(() => objectCount(page)).toBe(1);
+    const target = page.getByText(/^作り直す対象:/);
+    const purposeLabel = await target.innerText();
+    // The selector controls additions, so changing it must not retarget a remake.
+    await choice.selectOption(purpose === 'icon' ? 'face' : 'icon');
+    const remade = page.waitForResponse(response => response.request().resourceType() === 'fetch' && response.url().endsWith('.svg'));
+    await page.getByRole('button', { name: '直前の案を作り直す', exact: true }).click();
+    const next = await remade;
+    expect(next.url()).toMatch(purpose === 'auto' ? new RegExp(first.url().includes('/parts/face/') ? '/parts/face/' : first.url().endsWith('/button.svg') ? '/button\\.svg$' : first.url().endsWith('/frame.svg') ? '/frame\\.svg$' : '/avatar\\.svg$') : path);
+    expect(next.url()).not.toBe(first.url());
+    await expect.poll(() => objectCount(page)).toBe(1);
+    await expect(target).toHaveText(purposeLabel);
+  });
+}
+
+test('purpose follows undo and redo while preserving earlier and manual artwork', async ({ page }) => {
+  const choice = page.getByRole('combobox', { name: '追加する素材', exact: true });
+  const add = page.getByRole('button', { name: '別の案を追加', exact: true });
+  const remake = page.getByRole('button', { name: '直前の案を作り直す', exact: true });
+  await page.getByRole('button', { name: '矩形を追加', exact: true }).click();
+  await choice.selectOption('face');
+  await add.click();
+  await expect.poll(() => objectCount(page)).toBe(2);
+  const savedObjects = () => page.evaluate(() => JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null').canvas.fabricJson.objects);
+  const earlier = await savedObjects();
+  await choice.selectOption('button');
+  await add.click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  await expect(page.getByText('作り直す対象: ボタン', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '元に戻す', exact: true }).click();
+  await expect(page.getByText('作り直す対象: 猫の顔', { exact: true })).toBeVisible();
+  await expect.poll(() => objectCount(page)).toBe(2);
+  await page.getByRole('button', { name: 'やり直す', exact: true }).click();
+  await expect(page.getByText('作り直す対象: ボタン', { exact: true })).toBeVisible();
+  await choice.selectOption('icon');
+  await remake.click();
+  await expect(add).toBeEnabled();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  expect((await savedObjects()).slice(0, 2)).toEqual(earlier);
+  await checkDownloads(page);
+  // A save/load remains compatible and, as before, treats loaded designs as manual.
+  await page.getByRole('button', { name: '読み込み', exact: true }).click();
+  await expect(remake).toBeDisabled();
+  await expect(choice).toHaveValue('icon');
+  await expect.poll(() => objectCount(page)).toBe(3);
+});
+
+test.describe('mobile generation purposes', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+for (const language of ['ja', 'en'] as const) {
+  test(`purpose selector is usable on a narrow touch screen in ${language}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    if (language === 'en') await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+    const choice = page.getByRole('combobox', { name: language === 'ja' ? '追加する素材' : 'Artwork to add', exact: true });
+    await choice.scrollIntoViewIfNeeded();
+    await expect(choice.locator('option')).toHaveText(language === 'ja'
+      ? ['おまかせ', '猫の顔', 'ボタン', 'フレーム', 'アイコン']
+      : ['Surprise me', 'Cat face', 'Button', 'Frame', 'Icon']);
+    await choice.selectOption('icon');
+    await choice.focus();
+    await expect(choice).toBeFocused();
+    const add = page.getByRole('button', { name: language === 'ja' ? '別の案を追加' : 'Add another design', exact: true });
+    const remake = page.getByRole('button', { name: language === 'ja' ? '直前の案を作り直す' : 'Remake last design', exact: true });
+    for (const control of [choice, add, remake]) {
+      const bounds = await control.boundingBox();
+      expect(bounds).not.toBeNull();
+      expect(bounds!.height).toBeGreaterThanOrEqual(44);
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(390);
+    }
+    await add.tap();
+    await expect(remake).toBeEnabled();
+    await expect(page.getByText(language === 'ja' ? '作り直す対象: アイコン' : 'Remake target: Icon', { exact: true })).toBeVisible();
+    await remake.tap();
+    await expect(add).toBeEnabled();
+    await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+    await expect(page.getByRole('combobox', { name: language === 'ja' ? 'Artwork to add' : '追加する素材', exact: true })).toHaveValue('icon');
+    await test.info().attach(`Purpose controls ${language} at 390px`, { body: await page.screenshot(), contentType: 'image/png' });
+  });
+}
+
 });

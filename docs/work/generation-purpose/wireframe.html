@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用途別生成の設計図</title>
+<style>body{font:16px sans-serif;margin:24px;color:#222}.panel{border:1px solid;padding:16px;max-width:780px;margin-bottom:24px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select{min-height:44px;font-size:16px;border:1px solid;background:white;padding:8px}p{line-height:1.7}.mobile{max-width:342px}.mobile label{width:100%}</style>
+<h1>用途別生成の設計図</h1>
+<section class="panel"><h2>広い画面</h2><div class="row"><label>①追加する素材 <select><option>おまかせ</option><option>猫の顔</option><option>ボタン</option><option>フレーム</option><option>アイコン</option></select></label><button>②別の案を追加</button><button>③直前の案を作り直す</button></div><p>用途の選択は次の追加に適用。作り直しは直前の実用途を維持。</p><p>④作り直す対象: 猫の顔</p></section>
+<section class="panel mobile"><h2>狭い画面</h2><div class="row"><label>①追加する素材 <select><option>アイコン</option></select></label><button>②別の案を追加</button><button>③直前の案を作り直す</button></div><p>④作り直す対象: ボタン</p></section>
+<p>未生成: ③無効、④なし。読込中: ①②③無効。失敗: 旧案と④を保持し、再試行可能。</p>
+</html>
