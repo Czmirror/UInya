@@ -1,5 +1,5 @@
 // Exercises shelf selection, persisted placement counts, and real SVG/PNG downloads.
-import { test, expect, type Page, type Download } from '@playwright/test';
+import { test, expect, type Page, type Download, type Locator } from '@playwright/test';
 
 const representatives = [
   ['顔', 'もも色の子猫', 'Peach Kitten'],
@@ -24,8 +24,8 @@ async function objectCount(page: Page) {
   });
 }
 
-async function addPart(page: Page, name: string, expectedCount: number) {
-  const card = page.getByRole('button', { name, exact: true });
+async function addPart(page: Page, name: string, expectedCount: number, shelf?: Locator) {
+  const card = (shelf ?? page).getByRole('button', { name, exact: true });
   await expect(card).toBeVisible();
   const image = card.locator('img');
   await expect.poll(() => image.evaluate((img: HTMLImageElement) =>
@@ -320,8 +320,8 @@ test('clear cancels an in-flight generation and releases its controls', async ({
 
 
 for (const [purpose, path] of [
-  ['face', /\/parts\/face\//], ['button', /\/button\.svg$/],
-  ['frame', /\/frame\.svg$/], ['icon', /\/avatar\.svg$/], ['auto', /\.svg$/],
+  ['face', /\/parts\/face\//], ['button', /(?:\/|-)button\.svg$/],
+  ['frame', /(?:\/|-)frame\.svg$/], ['icon', /(?:\/avatar|-icon)\.svg$/], ['auto', /\.svg$/],
 ] as const) {
   test(`purpose ${purpose} selects matching artwork and keeps it on remake`, async ({ page }) => {
     const choice = page.getByRole('combobox', { name: '追加する素材', exact: true });
@@ -338,7 +338,11 @@ for (const [purpose, path] of [
     const remade = page.waitForResponse(response => response.request().resourceType() === 'fetch' && response.url().endsWith('.svg'));
     await page.getByRole('button', { name: '直前の案を作り直す', exact: true }).click();
     const next = await remade;
-    expect(next.url()).toMatch(purpose === 'auto' ? new RegExp(first.url().includes('/parts/face/') ? '/parts/face/' : first.url().endsWith('/button.svg') ? '/button\\.svg$' : first.url().endsWith('/frame.svg') ? '/frame\\.svg$' : '/avatar\\.svg$') : path);
+    const autoPath = first.url().includes('/parts/face/') ? /\/parts\/face\//
+      : /(?:\/|-)button\.svg$/.test(first.url()) ? /(?:\/|-)button\.svg$/
+      : /(?:\/|-)frame\.svg$/.test(first.url()) ? /(?:\/|-)frame\.svg$/
+      : /(?:\/avatar|-icon)\.svg$/;
+    expect(next.url()).toMatch(purpose === 'auto' ? autoPath : path);
     expect(next.url()).not.toBe(first.url());
     await expect.poll(() => objectCount(page)).toBe(1);
     await expect(target).toHaveText(purposeLabel);
@@ -412,3 +416,40 @@ for (const language of ['ja', 'en'] as const) {
 }
 
 });
+
+
+for (const [collection, designs] of [
+  ['はちみつ', [
+    ['のぞき三毛ねこボタン', 'Peeking Calico Button'],
+    ['はちみつねこのメモフレーム', 'Honey Keepsake Frame'],
+    ['ねこ鈴バッジ', 'Cat Bell Badge'],
+  ]],
+  ['もも', [
+    ['ウインクももねこボタン', 'Winking Peach Button'],
+    ['ももねこのハートフレーム', 'Peach Heart Frame'],
+    ['ハート肉球バッジ', 'Heart Paw Badge'],
+  ]],
+  ['いちご', [
+    ['ごきげんいちごねこボタン', 'Playful Strawberry Button'],
+    ['いちごねこのリボンフレーム', 'Strawberry Ribbon Frame'],
+    ['ねこおさかなバッジ', 'Cat Fish Badge'],
+  ]],
+] as const) {
+  test(`additional ${collection} designs render, place, retain history and export`, async ({ page }) => {
+    await page.getByRole('button', { name: 'テンプレート', exact: true }).click();
+    await page.getByRole('button', { name: collection, exact: true }).click();
+    for (const [index, [ja, en]] of designs.entries()) {
+      await addPart(page, ja, index + 1, page.getByRole('complementary'));
+      await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+      await expect(page.getByRole('complementary').getByRole('button', { name: en, exact: true })).toBeVisible();
+      await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+      await checkDownloads(page);
+    }
+    await page.getByRole('button', { name: '元に戻す', exact: true }).click();
+    await expect.poll(() => objectCount(page)).toBe(2);
+    await page.getByRole('button', { name: 'やり直す', exact: true }).click();
+    await expect.poll(() => objectCount(page)).toBe(3);
+    await page.getByRole('button', { name: '読み込み', exact: true }).click();
+    await expect.poll(() => objectCount(page)).toBe(3);
+  });
+}

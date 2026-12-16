@@ -78,13 +78,37 @@ const templateKinds = [
   ['textbox', 'textbox'], ['avatar', 'icon'],
 ] as const;
 
+// Each theme keeps its existing designs and adds a second choice per generated UI purpose.
+const additionalDesigns = {
+  honey: [
+    ['peek-button', 'button', 'Peeking Calico Button', 'のぞき三毛ねこボタン'],
+    ['keepsake-frame', 'frame', 'Honey Keepsake Frame', 'はちみつねこのメモフレーム'],
+    ['charm-icon', 'icon', 'Cat Bell Badge', 'ねこ鈴バッジ'],
+  ],
+  peach: [
+    ['peek-button', 'button', 'Winking Peach Button', 'ウインクももねこボタン'],
+    ['keepsake-frame', 'frame', 'Peach Heart Frame', 'ももねこのハートフレーム'],
+    ['charm-icon', 'icon', 'Heart Paw Badge', 'ハート肉球バッジ'],
+  ],
+  strawberry: [
+    ['peek-button', 'button', 'Playful Strawberry Button', 'ごきげんいちごねこボタン'],
+    ['keepsake-frame', 'frame', 'Strawberry Ribbon Frame', 'いちごねこのリボンフレーム'],
+    ['charm-icon', 'icon', 'Cat Fish Badge', 'ねこおさかなバッジ'],
+  ],
+} as const;
+
 /** Builds shelf entries whose preview and editable SVG refer to the same asset. */
 function collectionTemplates(collection: NewCollection): CatTemplate[] {
-  return templateKinds.map(([file, category], index) => {
+  const original = templateKinds.map(([file, category], index) => {
     const [name, nameJa] = designs[collection][index];
     const svgFile = `/templates/collections/${collection}/${file}.svg`;
     return { id: `${collection}-${file}`, name, nameJa, category, svgFile, thumbnail: svgFile, description: '' };
   });
+  const additions = additionalDesigns[collection].map(([file, category, name, nameJa]) => {
+    const svgFile = `/templates/collections/${collection}/${file}.svg`;
+    return { id: `${collection}-${file}`, name, nameJa, category, svgFile, thumbnail: svgFile, description: '' };
+  });
+  return [...original, ...additions];
 }
 
 const strawberryTemplates = collectionTemplates('strawberry');
@@ -121,7 +145,7 @@ export const featuredTemplates = [
   envelopeCard,
   rewardCard,
   ...honeyTemplates.filter(template => template.category !== 'icon'),
-  ...strawberryTemplates.filter(template => template.category === 'icon'),
+  ...strawberryTemplates.filter(template => template.id === 'strawberry-avatar'),
 ];
 
 export const templateCollections: Record<TemplateCollection, CatTemplate[]> = {
