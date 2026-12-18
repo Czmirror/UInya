@@ -6,7 +6,7 @@
 - AC4: 空SVGで解析失敗を再現し、元の案と背景が残ること。取得待ち中に全消去し、後から素材が現れないこと。
 - AC5: SVG/PNG出力の構文・511×129pxの寸法。実ブラウザで猫の顔と操作説明を確認すること。
 
-自動試験は`tests/browser/assets.spec.ts`のgeneration関連ケース。`tests/browser/generation-catalog.spec.ts`は18候補を決定的に検査する。結果と未確認範囲は作業計画に記録する。
+自動試験は`tests/browser/assets.spec.ts`のgeneration関連ケース。`tests/browser/generation-catalog.spec.ts`は27候補を決定的に検査する。結果と未確認範囲は作業計画に記録する。
 
 ## 用途指定の追加試験
 
@@ -15,3 +15,12 @@
 - AC9: 日英それぞれ390×844pxのtouch contextでnative select、44px操作域、画面内の収まり、focus、tapによる追加と作り直し、言語切替後の選択保持を確認する。
 
 実行結果と未確認範囲は`docs/work/generation-purpose/plan.md`に記録する。
+
+
+## 候補追加の試験（AC10〜AC12）
+
+- `generation-catalog.spec.ts`: 27候補すべての実URL・配置範囲、用途と同テーマでの異なる候補の選択。新SVGの危険要素・外部参照の不在とフレーム中央の透明性を確認する。
+- `assets.spec.ts`の`additional ... designs`3ケース: 各テーマ3点の画像表示、日英名、配置数1〜3、undo/redoと保存読込、各追加操作後のSVG/PNG出力を検査する。
+- AIによる目視: 既存と追加を並べた画像、原寸相当と32pxの縮小画像を確認する。人間の見た目の受け入れとは区別する。
+
+結果は`docs/work/generation-candidates/plan.md`に記録する。
