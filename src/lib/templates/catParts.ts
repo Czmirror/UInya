@@ -7,6 +7,10 @@ import type { CatPart, CatPartCategory } from '$lib/types/ui';
  * - SVGファイルは static/parts/<category>/ に配置
  */
 export const catParts: CatPart[] = [
+  { id: 'accent-paw-coin', name: 'Golden Paw Coin', nameJa: '肉球の金貨', category: 'accent', svgFile: '/parts/accents/accent-paw-coin.svg' },
+  { id: 'accent-cat-key', name: 'Cat-Ear Key', nameJa: 'ねこ耳の鍵', category: 'accent', svgFile: '/parts/accents/accent-cat-key.svg' },
+  { id: 'accent-cat-chest', name: 'Calico Treasure Chest', nameJa: '三毛ねこの宝箱', category: 'accent', svgFile: '/parts/accents/accent-cat-chest.svg' },
+  { id: 'accent-cat-potion', name: 'Kitty Healing Potion', nameJa: 'ねこの回復薬', category: 'accent', svgFile: '/parts/accents/accent-cat-potion.svg' },
   { id: 'accent-cat-cocoa', name: 'Cat Cocoa Mug', nameJa: 'ねこ耳のココアマグ', category: 'accent', svgFile: '/parts/accents/accent-cat-cocoa.svg' },
   { id: 'accent-cat-knit-hat', name: 'Cat Knit Hat', nameJa: 'ねこ耳のニット帽', category: 'accent', svgFile: '/parts/accents/accent-cat-knit-hat.svg' },
   { id: 'accent-paw-snowflake', name: 'Paw Snowflake', nameJa: '肉球の雪の結晶', category: 'accent', svgFile: '/parts/accents/accent-paw-snowflake.svg' },

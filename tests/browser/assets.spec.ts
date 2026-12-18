@@ -453,3 +453,36 @@ for (const [collection, designs] of [
     await expect.poll(() => objectCount(page)).toBe(3);
   });
 }
+
+test('category changes reveal the first part and update the count', async ({ page }) => {
+  const images = page.locator('img[src*="/parts/"]');
+  const total = await images.count();
+  await images.last().scrollIntoViewIfNeeded();
+  await expect(images.first()).not.toBeInViewport();
+  const face = page.getByRole('button', { name: '顔', exact: true });
+  await face.press('Enter');
+  await expect(face).toBeFocused();
+  await expect(images.first()).toBeInViewport({ ratio: 1 });
+  expect(await images.count()).toBeLessThan(total);
+  await expect(page.getByRole('heading', { name: /パーツ/ })).toContainText('(' + await images.count() + ')');
+  await images.last().scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'すべて', exact: true }).click();
+  await expect(images.first()).toBeInViewport({ ratio: 1 });
+  await expect(images).toHaveCount(total);
+});
+
+test('adventure items have bilingual names and export together', async ({ page }) => {
+  const items = [
+    ['肉球の金貨', 'Golden Paw Coin'],
+    ['ねこ耳の鍵', 'Cat-Ear Key'],
+    ['三毛ねこの宝箱', 'Calico Treasure Chest'],
+    ['ねこの回復薬', 'Kitty Healing Potion']
+  ];
+  await page.getByRole('button', { name: 'アクセント', exact: true }).click();
+  for (const [index, [ja]] of items.entries()) await addPart(page, ja, index + 1);
+  await checkDownloads(page);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  for (const [, en] of items) {
+    await expect(page.getByRole('button', { name: en, exact: true })).toBeVisible();
+  }
+});
