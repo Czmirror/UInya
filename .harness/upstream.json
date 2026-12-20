@@ -1,8 +1,8 @@
 {
   "repository": "git@github.com:Czmirror/ai-dev-context.git",
-  "commit": "be71a3c337fd65d4aa3c380e0fbfda4feec2a893",
+  "commit": "dcbfe09f7f6725bba311d7191830af2a1b4f5c67",
   "uncommittedChanges": false,
   "adoption": "copy",
-  "files": 98,
+  "files": 103,
   "changes": "Copied by bootstrap-project.mjs --copy. Record any local changes here."
 }

@@ -59,11 +59,11 @@ indexは、本の索引のように、DBが該当する行をすぐ見つける�
 - 一覧・検索・集計は、想定件数に近い件数のデータで確かめる。全部を用意できない場合は、件数を2〜3段階に増やし、時間と問い合わせの数がどう伸びるかを見る。開発用の数件だけで「速い」と判断しない。
 - 完了報告に、確かめた件数、問い合わせの数、かかった時間、測った環境を書く。測っていなければ「未検証」と書く（[Performance](performance.md)の「報告」）。
 - 本番で遅い問い合わせを見つける仕組み（DBの遅い問い合わせの記録、APM＝処理時間を計測するサービス）があれば、リリース後の確認で前の版と比べる。新しく入れるかは計画で提案し、人間が決める。
-- DBサーバーの設定の調整、サーバーの台数・性能の選択、負荷試験（大量のアクセスを作って試すこと）は、このルールでは決めない。負荷試験が必要なら、対象環境と影響を示して別途承認を受ける。
+- DBサーバーの設定の調整、サーバーの台数・性能の選択は、このルールでは決めない。負荷試験（大量のアクセスを作って試すこと）の要否・目標・実行の承認は[System tests](system-tests.md)の「負荷試験」に従う。
 
 ## 一次資料
 
-- [Laravel: Eager Loading / Preventing Lazy Loading](https://laravel.com/docs/12.x/eloquent-relationships#eager-loading)
-- [Laravel: Database Testing（`expectsDatabaseQueryCount`）](https://laravel.com/docs/12.x/database-testing)
-- [Django: Testing tools（`assertNumQueries`）](https://docs.djangoproject.com/en/5.2/topics/testing/tools/)
+- [Laravel: Eager Loading / Preventing Lazy Loading](https://laravel.com/docs/13.x/eloquent-relationships#eager-loading)
+- [Laravel: Database Testing（`expectsDatabaseQueryCount`）](https://laravel.com/docs/13.x/database-testing)
+- [Django: Testing tools（`assertNumQueries`）](https://docs.djangoproject.com/en/stable/topics/testing/tools/)
 - [PostgreSQL: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)

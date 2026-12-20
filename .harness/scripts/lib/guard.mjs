@@ -188,11 +188,13 @@ export function parseCommandLine(text) {
       }
       continue;
     }
-    if (char === '&' && text[i - 1] === '|') continue; // "|&" is a pipe as well
     if (';|&()'.includes(char)) {
       // A single "|" feeds the next command's stdin; "||" only chains commands.
-      const pipe = char === '|' && text[i + 1] !== '|' && text[i - 1] !== '|';
+      const pipe = char === '|' && text[i + 1] !== '|';
       finishSegment(pipe);
+      // Consume operator pairs only after parsing a real pipe token; an escaped literal "|"
+      // must not swallow the next command's "&" separator or hide an adjacent real pipe.
+      if (char === '|' && (text[i + 1] === '|' || text[i + 1] === '&')) i++;
       continue;
     }
     word = (word ?? '') + char;

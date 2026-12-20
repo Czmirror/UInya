@@ -28,7 +28,7 @@
 ## 迷惑メールに入らない送信元
 
 - 送信元のドメインにSPF・DKIM・DMARCを設定する。DMARCは`p=none`で報告を見てから、`quarantine`・`reject`へ上げることを提案する。
-- Gmail・Yahoo等は、大量に送る送信者（Gmailでは個人のGmailアカウントへ1日5,000通前後以上）に、この3つの設定、ワンクリックの配信停止、低い迷惑メール報告率を求めている。規模がこれに近い場合は計画に書く。
+- Gmail・Yahoo等は、大量に送る送信者（Gmailでは個人のGmailアカウントへ1日5,000通を超える送信者）に、この3つの設定、ワンクリックの配信停止、低い迷惑メール報告率を求めている。規模がこれに近い場合は計画に書く。
 - 取引のメール（パスワードの再設定、注文の確認）と宣伝のメールは、送信元のサブドメインか送信の経路を分けることを提案する。宣伝のメールの評判が下がっても、取引のメールが届くようにするため。
 - 不達（bounce）と迷惑メールの報告（complaint）を送信サービスから受け取る。宛先が存在しないなどの恒久的な不達（hard bounce）と苦情があったアドレスは停止リストに入れ、以後送らない。
   容量不足や一時的な接続の失敗（soft bounce）では停止リストに入れず、再送の回数と、何回続いたら停止するかを決める。
@@ -85,6 +85,6 @@
 
 - [Google: メール送信者のガイドライン](https://support.google.com/a/answer/81126)
 - [RFC 8058: ワンクリックの配信停止](https://www.rfc-editor.org/rfc/rfc8058)
-- [RFC 7489: DMARC](https://www.rfc-editor.org/rfc/rfc7489)
+- [RFC 9989: DMARC](https://www.rfc-editor.org/rfc/rfc9989)（2026年5月。旧版のRFC 7489を置き換えた）
 - [総務省: 迷惑メール対策（特定電子メール法）](https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/m_mail.html)
 - [OWASP Input Validation Cheat Sheet: Email Address Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#email-address-validation)
