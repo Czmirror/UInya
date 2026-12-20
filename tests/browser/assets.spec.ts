@@ -486,3 +486,51 @@ test('adventure items have bilingual names and export together', async ({ page }
     await expect(page.getByRole('button', { name: en, exact: true })).toBeVisible();
   }
 });
+
+test('shelf filters reset only on changes and keep the first row accessible', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const shelf = page.getByRole('complementary').first();
+  const button = (name: string) => shelf.getByRole('button', { name, exact: true });
+  const images = shelf.locator('img[src*="/templates/"], img[src*="/silhouettes/"]');
+  const scrollToEnd = async () => {
+    await images.last().scrollIntoViewIfNeeded();
+    await expect(images.first()).not.toBeInViewport();
+  };
+  const checkTop = async () => {
+    await expect(images.first()).toBeInViewport({ ratio: 1 });
+    await expect(shelf.getByRole('heading')).toContainText('(' + await images.count() + ')');
+  };
+  await button('テンプレート').click();
+  await scrollToEnd();
+  await button('おすすめ').click();
+  await expect(images.first()).not.toBeInViewport();
+  await button('はちみつ').press('Enter');
+  await expect(button('はちみつ')).toBeFocused();
+  await checkTop();
+  await scrollToEnd();
+  await button('ボタン').click();
+  await checkTop();
+  await button('シルエット').click();
+  await button('クラシック').click();
+  await scrollToEnd();
+  await button('ころん猫').click();
+  await checkTop();
+});
+
+test('adventure shelf gauges and kittens place and export with bilingual labels', async ({ page }) => {
+  const shelf = page.getByRole('complementary').first();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  for (const [index, [tab, ja, en]] of [
+    ['テンプレート', '勇者ねこの体力ゲージ', 'Hero Cat Health Bar'],
+    ['テンプレート', '肉球コインカウンター', 'Paw Coin Counter'],
+    ['シルエット', '王冠の子猫', 'Royal Kitten'],
+    ['シルエット', '魔法使いの子猫', 'Wizard Kitten']
+  ].entries()) {
+    await shelf.getByRole('button', { name: tab, exact: true }).click();
+    await addPart(page, ja, index + 1, shelf);
+    await language.click();
+    await expect(shelf.getByRole('button', { name: en, exact: true })).toBeVisible();
+    await language.click();
+  }
+  await checkDownloads(page);
+});

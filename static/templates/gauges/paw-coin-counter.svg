@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 112" width="320" height="112">
+  <g stroke="#5c3224" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="41" y="26" width="265" height="72" rx="35" fill="#b9663b"/>
+    <rect x="41" y="20" width="265" height="72" rx="35" fill="#ffd070"/>
+    <rect x="57" y="30" width="238" height="52" rx="26" fill="#fff6dc" stroke-width="3"/>
+    <circle cx="56" cy="60" r="43" fill="#ea9539"/>
+    <circle cx="56" cy="54" r="43" fill="#ffe89b"/>
+    <circle cx="56" cy="54" r="33" fill="#ffc654" stroke="#ce7631" stroke-width="3"/>
+    <path d="M20 44Q26 26 44 19" stroke="#fffbea" fill="none"/>
+    <g fill="#a15529" stroke="none">
+      <ellipse cx="36" cy="52" rx="5" ry="7"/>
+      <ellipse cx="48" cy="40" rx="6" ry="8"/>
+      <ellipse cx="64" cy="40" rx="6" ry="8"/>
+      <ellipse cx="76" cy="52" rx="5" ry="7"/>
+      <path d="M40 65Q56 36 72 65C78 79 63 74 56 73C49 74 34 79 40 65"/>
+    </g>
+    <path d="M95 7Q98 20 110 23Q98 26 95 39Q92 26 80 23Q92 20 95 7Z" fill="#fffcec" stroke-width="3"/>
+    <path d="M279 43Q280 54 289 56Q280 58 279 69Q277 58 268 56Q277 54 279 43Z" fill="#e99436" stroke="none"/>
+  </g>
+</svg>
