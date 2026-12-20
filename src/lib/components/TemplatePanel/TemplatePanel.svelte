@@ -69,7 +69,7 @@
     </button>
     <button
       class="shrink-0 flex-1 whitespace-nowrap px-1.5 py-2 text-[11px] font-bold transition-colors
-        {activeTab === 'silhouettes' ? 'text-emerald-800 border-b-2 border-emerald-700' : 'text-editor-muted hover:text-editor-ink'}"
+        {activeTab === 'silhouettes' ? 'text-editor-focus border-b-2 border-editor-focus' : 'text-editor-muted hover:text-editor-ink'}"
       aria-pressed={activeTab === 'silhouettes'}
       on:click={() => (activeTab = 'silhouettes')}
     >
@@ -112,14 +112,14 @@
   <div class="p-4 border-b border-editor-line">
     <div class="mb-3 flex items-center gap-2.5">
       <img src="{base}/brand/shelf-cat.png" alt="" class="h-10 w-auto shrink-0 object-contain" />
-      <h2 class="shrink-0 text-lg font-extrabold text-editor-ink sm:text-[22px]">{dict.templateHeader}</h2>
+      <h2 class="shrink-0 text-lg font-extrabold text-editor-ink sm:text-[22px]">{dict.templateHeader} ({filtered.length})</h2>
       <span class="h-px flex-1 bg-editor-line" aria-hidden="true"></span>
     </div>
     <div class="mb-3 flex flex-wrap gap-1" role="group" aria-label={dict.templateCollections}>
       {#each templateCollectionIds as collection}
         <button
           class="rounded-md border border-editor-line px-2 py-1 text-xs font-bold
-            {activeCollection === collection ? 'bg-cat-peach text-editor-ink' : 'bg-editor-paper text-editor-muted hover:bg-editor-card'}"
+            {activeCollection === collection ? 'bg-cat-peach text-editor-ink underline underline-offset-2' : 'bg-editor-paper text-editor-muted hover:bg-editor-card'}"
           aria-pressed={activeCollection === collection}
           on:click={() => (activeCollection = collection)}
         >
@@ -131,7 +131,7 @@
     <div class="flex flex-wrap gap-1">
       <button
         class="rounded-full px-1.5 py-1 text-[11px] font-semibold transition-colors
-          {activeCategory === 'all' ? 'bg-cat-pink text-editor-ink' : 'bg-editor-paper text-editor-muted hover:bg-editor-stage'}"
+          {activeCategory === 'all' ? 'bg-editor-focus text-white underline underline-offset-2' : 'bg-editor-paper text-editor-muted hover:bg-editor-stage'}"
         aria-pressed={activeCategory === 'all'}
         on:click={() => (activeCategory = 'all')}
       >
@@ -140,7 +140,7 @@
       {#each templateCategories as cat}
         <button
           class="rounded-full px-1.5 py-1 text-[11px] font-semibold transition-colors
-            {activeCategory === cat.id ? 'bg-cat-pink text-editor-ink' : 'bg-editor-paper text-editor-muted hover:bg-editor-stage'}"
+            {activeCategory === cat.id ? 'bg-editor-focus text-white underline underline-offset-2' : 'bg-editor-paper text-editor-muted hover:bg-editor-stage'}"
           aria-pressed={activeCategory === cat.id}
           on:click={() => setCategory(cat.id)}
         >
@@ -150,10 +150,11 @@
     </div>
   </div>
 
+  {#key activeCollection + '/' + activeCategory}
   <div class="grid flex-1 auto-rows-max grid-cols-2 content-start gap-2.5 overflow-y-auto p-3 sm:grid-cols-3 lg:grid-cols-2">
     {#each filtered as template (template.id)}
       <button
-        class="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-editor-line bg-editor-card
+        class="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-editor-line bg-gradient-to-b from-editor-paper to-editor-panel shadow-sm
           text-center transition-colors hover:border-editor-focus focus:border-editor-focus focus-visible:outline-offset-[-3px]"
         title={lookup(dict, `tplDesc.${template.id}`, template.description) || undefined}
         on:click={() => selectTemplate(template)}
@@ -163,7 +164,7 @@
           <img
             src="{base}{template.thumbnail}"
             alt=""
-            class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform"
+            class="max-h-full max-w-full object-contain motion-safe:group-hover:scale-105 motion-safe:transition-transform"
           />
         </div>
         <div class="w-full px-2 pb-3">
@@ -178,6 +179,7 @@
       </div>
     {/if}
   </div>
+  {/key}
   {/if}
   </div>
 </aside>

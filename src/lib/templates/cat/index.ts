@@ -139,7 +139,13 @@ const holidayTemplates: CatTemplate[] = [
   { id: 'cat-winter-postcard', name: 'Winter Cat Postcard', nameJa: '冬ねこのポストカード', category: 'frame', svgFile: '/templates/frames/cat-winter-postcard.svg', thumbnail: '/templates/frames/cat-winter-postcard.svg', description: '' },
 ];
 
+const adventureGauges: CatTemplate[] = [
+  { id: 'hero-cat-health', name: 'Hero Cat Health Bar', nameJa: '勇者ねこの体力ゲージ', category: 'gauge', svgFile: '/templates/gauges/hero-cat-health.svg', thumbnail: '/templates/gauges/hero-cat-health.svg', description: '' },
+  { id: 'paw-coin-counter', name: 'Paw Coin Counter', nameJa: '肉球コインカウンター', category: 'gauge', svgFile: '/templates/gauges/paw-coin-counter.svg', thumbnail: '/templates/gauges/paw-coin-counter.svg', description: '' },
+];
+
 export const featuredTemplates = [
+  ...adventureGauges,
   ...holidayTemplates,
   christmasWreath,
   envelopeCard,

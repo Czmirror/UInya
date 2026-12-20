@@ -1319,8 +1319,8 @@
 
   <!-- Welcome showcase overlay -->
   {#if showWelcome}
-    <div class="absolute inset-0 flex flex-col items-center justify-center overflow-y-auto p-3 bg-editor-panel/90 z-40 backdrop-blur-sm">
-      <p class="text-editor-ink text-lg font-bold mb-1 text-center">{$t.welcomeTitle}</p>
+    <div class="absolute inset-0 flex flex-col items-center overflow-y-auto p-3 bg-editor-panel/90 z-40 backdrop-blur-sm">
+      <p class="text-editor-ink text-lg font-bold mt-auto mb-1 text-center">{$t.welcomeTitle}</p>
       <p class="text-editor-muted text-sm mb-5 text-center">{$t.welcomeSub}</p>
       <div class="flex gap-2 flex-wrap justify-center max-w-xl px-4">
         {#each featuredTemplates as template (template.id)}
@@ -1341,7 +1341,7 @@
         {/each}
       </div>
       <button
-        class="mt-4 px-3 py-2 rounded-lg text-editor-muted text-xs hover:text-editor-ink hover:bg-editor-card transition-colors"
+        class="mt-4 mb-auto px-3 py-2 rounded-lg text-editor-muted text-xs hover:text-editor-ink hover:bg-editor-card transition-colors"
         on:click={() => { showWelcome = false; }}
       >
         {$t.welcomeSkip}
@@ -1394,7 +1394,7 @@
   {/if}
 </div>
 
-<style>
+<style lang="postcss">
   .artboard {
     width: min(100%, 514px);
     aspect-ratio: 1;

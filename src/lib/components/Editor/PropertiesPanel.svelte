@@ -264,7 +264,7 @@
   {/if}
 </aside>
 
-<style>
+<style lang="postcss">
   .prop-section {
     @apply space-y-0;
   }

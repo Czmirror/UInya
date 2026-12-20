@@ -403,7 +403,7 @@
   {/if}
 </div>
 
-<style>
+<style lang="postcss">
   .tool-btn {
     @apply p-1.5 rounded-lg text-editor-muted hover:text-editor-ink hover:bg-editor-card transition-colors relative;
   }
