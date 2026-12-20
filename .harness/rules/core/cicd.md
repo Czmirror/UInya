@@ -7,7 +7,7 @@ CIサービス固有の書き方は、該当するstackルール（GitHub Action
 ## CIの役割
 
 - CIはProject Profileの`checks`と同じコマンドを実行する。ローカルとCIで別の検証を持たない。
-- CIはcheckだけを行う。自動修正・自動commitをしない（[Workflow](workflow.md)の「format修正はローカルで行い、CIではcheckのみ」）。
+- CIはcheckだけを行う。自動修正・自動commitをしない（[実装・レビュー・報告](workflow-implement.md)の「format修正はローカルで行い、CIではcheckのみ」）。
 - CIの成功は「設定された機械的チェックの成功」に限る。人間のレビュー、受け入れ条件、手動の試験の代わりにしない（[Quality](quality.md)のRunnerと同じ扱い）。
 - CIのcheckoutは使い捨てで、人間のworkspaceとは別物として扱う（[Git](git.md)）。
 - CIが無いprojectには、導入先向けの雛形`templates/ci/github-actions.yml`（GitHub Actions）を元に追加を提案する（[Quality](quality.md)の「検証の穴」）。追加はCI設定の変更として扱う。

@@ -1,7 +1,7 @@
 # Independent review
 
 実装と別の文脈で差分をレビューするreviewer（サブエージェント・別session）への指示文です。
-いつ使うかは[Workflow](../rules/core/workflow.md)の「実装・レビュー・報告」に従います。
+いつ使うかは[実装・レビュー・報告](../rules/core/workflow-implement.md)に従います。
 主担当は`{{...}}`を埋めて渡します。実装中の推論・会話・試行錯誤は渡しません。
 
 ---

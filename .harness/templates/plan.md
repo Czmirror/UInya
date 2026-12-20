@@ -3,7 +3,7 @@
 - 計画version:
 - 関連Issue:
 - 要求・受け入れ条件:
-- 仕様書（パス。作らない場合は理由。[Workflow](../rules/core/workflow.md)の「仕様書」）:
+- 仕様書（パス。作らない場合は理由。[計画と承認](../rules/core/workflow-plan.md)の「仕様書」）:
 - 試験仕様書（機能 / 単体のパスとケースの一覧。作らない場合は理由）:
 - Git同期（対象branch、local/remote revision、fetch・取り込み結果。不要・未実施なら理由）:
 - 調査したコード・既存挙動:
@@ -16,18 +16,23 @@
 - security上の境界・機密データの分類と置き場所（[Sensitive data](../rules/core/sensitive-data.md)）・適用する対策・対象外とする理由:
 - 収益化（[Monetization](../rules/core/monetization.md)の対象なら、予定なし / 予定あり（手段）、広告・PR表示の場所、本番以外での扱い、告知・同意の要否の提案。公開するWeb・アプリ・ゲームを新しく作る計画では「予定なし」でも書く。対象外なら省略）:
 - 計測（[Analytics](../rules/core/analytics.md)の対象なら、目的と指標・送るイベントと値 / 本番の判定 / 告知・同意の要否の提案。対象外なら省略）:
+- 定期実行（[Scheduled jobs](../rules/core/scheduled-jobs.md)の対象なら、定義する場所 / 時刻帯 / 二重に動いたときの扱い / 実行漏れの検知（最終成功時刻の監視など）の提案 / 実行漏れの後に追いつくか。対象外なら省略）:
+- メール送信（[Email](../rules/core/email.md)の対象なら、本番以外の送り先と設定がないときの既定（送らない） / 二重送信の防ぎ方 / 配信停止の方法。対象外なら省略）:
+- 管理画面（[Admin screens](../rules/core/admin-screens.md)の対象なら、画面の中の説明（入力例・形式・上限） / 取り消せない操作の確認 / 権限と記録。対象外なら省略）:
+- ライセンス・表示（[Credits](../rules/core/credits.md)の対象なら、このproject自体のライセンスと著作権者（人が決める。未定なら質問） / 表示が必要な素材・依存と表示する場所。公開するWeb・アプリ・ゲームを新しく作る計画では未定でも書く。対象外なら省略）:
 - 入力検証の条件表（入力元 / 型 / 必須・null・空 / 長さ・範囲 / 正規化 / 項目間条件 / 拒否・エラー / 実行箇所 / test）:
 - 設計書にない検証条件の逆提案（既存根拠 / 未確定事項 / 選択肢 / トレードオフ / 推奨案 / 人間の決定）:
 - 責務・依存方向・外部I/Oの境界と検証方法（必要な場合。分けない判断も可）:
 - セーブデータ（[Save data](../rules/core/save-data.md)の対象なら、初回確認の状況 / 保存する項目・形式・保存先の変更 / 既存データとの互換・移行 / 開発時のデータ保護。対象外なら省略）:
 - 再現・リプレイ（[Game replay](../rules/core/game-replay.md)の対象なら、採用の状況 / 決定論への影響 / 既存リプレイの結果の変化と期待値の更新 / 追加するbot・回帰test。対象外なら省略）:
 - 性能・操作・配信（[Performance](../rules/core/performance.md)・[Controls](../rules/core/controls.md)・[Web delivery](../rules/core/web-delivery.md)の対象なら、目標と測定条件 / 対応する入力 / 配信先とキャッシュ。対象外なら省略）:
+- 通し・負荷・障害（[System tests](../rules/core/system-tests.md)の対象なら、通し試験仕様書のパスと相手のつなぎ方 / 負荷試験の要否と理由 / 依存先ごとのtimeout・再試行・二重処理の防ぎ方・止まったときの動き。対象外なら省略）:
 - 図（[Design](../rules/core/design.md)の条件に当てはまる場合。Mermaid、図の各遷移・流れに対応するtest）:
 - 画面の設計図（[UI visual](../rules/core/ui-visual.md)の対象なら、設計図のパスと番号付きの注釈の一覧。作らない場合は理由。対象外なら省略）:
 - 実装手順・変更予定ファイル:
 - 変更するファイルの役割（各ファイルの冒頭コメントに書く1文。「〜と〜」と並ぶ、または変わる理由が複数あるなら、[SRP](../rules/core/principles.md)に沿った分け方の提案か、今回分けない理由。行数では判断しない）:
 - 既存の同等実装と旧実装（[Coding principles](../rules/core/principles.md)。新しく書く関数・型・定数・handler・表示文言と同じ知識の既存実装の検索結果と、再利用 / 共通化 / 分ける理由。置き換える旧実装の削除、または残す理由と削除条件）:
-- 新規/増分の責務確認（[Workflow](../rules/core/workflow.md)。変更理由、読む/変更する状態の所有者、entry pointに固有処理を集めない判断。コメント検査の対象/必須checkまたは代替方法）:
+- 新規/増分の責務確認（[計画と承認](../rules/core/workflow-plan.md)。変更理由、読む/変更する状態の所有者、entry pointに固有処理を集めない判断。コメント検査の対象/必須checkまたは代替方法）:
 - 非自明な変数・定数の説明対象（必要な用途・単位・根拠・状態の寿命。未確認はその理由。全変数の一覧は不要）:
 - 検証手順（重要ロジックのtest / 既存test / lint / format / typecheck / build）:
 - 実動検証（[Runtime verification](../rules/core/runtime-verification.md)の対象なら、対象scene・画面 / 起動経路 / 入力・状態遷移 / 期待する挙動 / 検証手段。対象外なら理由）:

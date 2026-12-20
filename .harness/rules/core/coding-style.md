@@ -1,5 +1,12 @@
 # Coding conventions
 
+## 要点
+
+全文は、新しい種類のファイル・設定を足すとき、または整形・文字コードの検査を設定するときに読みます。
+
+- UTF-8（BOMなし）、改行はLF、末尾に改行。formatterの結果を優先する。
+- 双方向制御文字・ゼロ幅文字をファイルに直接書かない（必要ならescape）。
+
 実装上の判断には[共通コーディング原則](principles.md)を適用します。
 コードコメント・APIドキュメントには[Comments](comments.md)、ログ出力には[Logging](logging.md)も適用します。
 

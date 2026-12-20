@@ -1,5 +1,12 @@
 # Git safety
 
+## 要点
+
+全文は、remoteが設定されたrepositoryで作業を始めるとき（fetch・取り込み）、commit・branchの作成以外の操作（merge、rebase、push）をするとき、または未コミットの変更や履歴の分岐があるときに読みます。
+
+- 人間や他のAIの既存変更を、勝手に破棄・上書き・移動しない。
+- 一律に`git pull`・reset・force pushをしない。push・mergeは承認を受けてから。
+
 最重要: 人間や他のAIによる既存変更を、勝手に破棄・上書き・移動しません。
 
 ## 作業開始時のリモート確認と取り込み
