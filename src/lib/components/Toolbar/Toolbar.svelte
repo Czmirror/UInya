@@ -408,15 +408,22 @@
     @apply p-1.5 rounded-lg text-editor-muted hover:text-editor-ink hover:bg-editor-card transition-colors relative;
   }
   .tooltip {
-    @apply invisible absolute left-1/2 -translate-x-1/2 top-full mt-2
+    @apply hidden absolute left-1/2 -translate-x-1/2 top-full mt-2
       px-2 py-1 rounded text-xs whitespace-nowrap z-50
       bg-editor-ink text-editor-paper pointer-events-none;
   }
-  button:hover .tooltip,
-  button:focus-visible .tooltip,
-  .tool-btn:hover .tooltip,
-  .tool-btn:focus-visible .tooltip {
-    @apply visible;
+  button:focus-visible .tooltip {
+    @apply block;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover .tooltip {
+      @apply block;
+    }
+  }
+  @media (max-width: 639px) {
+    .tooltip {
+      @apply fixed inset-x-3 bottom-3 top-auto mx-auto w-fit max-w-[90vw] translate-x-0 whitespace-normal;
+    }
   }
   @keyframes fade-in {
     from { opacity: 0; transform: translate(-50%, -8px); }

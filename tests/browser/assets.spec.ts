@@ -69,6 +69,7 @@ async function checkDownloads(page: Page) {
   const header = new DataView(png.buffer, png.byteOffset, png.byteLength);
   expect(header.getUint32(16)).toBe(511);
   expect(header.getUint32(20)).toBe(129);
+  return svg;
 }
 
 test.beforeEach(async ({ page, baseURL }) => {
@@ -285,7 +286,39 @@ test('the trail quest has four localized shelf designs and exports its editable 
   await expect(page.getByRole('button', { name: /^Pawprint Trail Quest/ }))
     .toHaveAccessibleName(/editable title and progress counter/);
   await page.getByRole('button', { name: 'JA EN', exact: true }).click();
-  await checkDownloads(page);
+  const svg = await checkDownloads(page);
+  expect(svg).toContain('足あと探し');
+  expect(svg).toContain('3 / 5');
+});
+
+test('quest shelf previews and toolbar hints fit a narrow viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 830 });
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const quest = page.getByRole('button', { name: /^足あと探しのクエスト/ });
+  const previews = page.locator('aside button > svg:has(image)');
+  expect(await previews.count()).toBeGreaterThan(1);
+  await expect(quest.locator('svg image')).toBeVisible();
+  const image = await quest.locator('svg image').boundingBox();
+  expect(image?.width).toBeGreaterThan(110);
+  const cropped = await previews.evaluateAll(items => items.flatMap(svg => {
+    const card = svg.getBoundingClientRect();
+    return [...svg.querySelectorAll('image, text')].filter(child => {
+      const box = child.getBoundingClientRect();
+      return box.left < card.left - 1 || box.right > card.right + 1 ||
+        box.top < card.top - 1 || box.bottom > card.bottom + 1;
+    }).map(child => child.getAttribute('href') ?? child.textContent);
+  }));
+  expect(cropped).toEqual([]);
+  for (const language of ['ja', 'en']) {
+    if (language === 'en') await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+    const add = page.getByRole('button', { name: language === 'ja' ? '別の案を追加' : 'Add another design', exact: true });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+    await page.getByRole('combobox', { name: language === 'ja' ? '追加する素材' : 'Artwork to add' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(add).toBeFocused();
+    await expect(add.locator('#generation-add-help')).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  }
 });
 
 test('generation clearly adds or replaces a colored design and survives undo', async ({ page }) => {
