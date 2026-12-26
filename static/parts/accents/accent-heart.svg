@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor">
-  <path d="M50,88 C20,65 5,45 5,30 A20,20,0,0,1,50,25 A20,20,0,0,1,95,30 C95,45 80,65 50,88Z"/>
+<!-- A recolorable heart with a transparent glint and a softly rounded point. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path fill="#fa9092" stroke="#78394a" stroke-width="4" fill-rule="evenodd" stroke-linejoin="round" d="M50 24C34 0 5 11 5 35Q4 58 45 88Q50 92 55 88Q96 58 95 35C95 11 66 0 50 24Z
+    M18 36Q19 24 30 23C35 23 36 29 31 30Q25 31 24 37Q22 42 18 36ZM66 40Q68 50 78 52Q68 54 66 64Q64 54 54 52Q64 50 66 40Z"/>
 </svg>

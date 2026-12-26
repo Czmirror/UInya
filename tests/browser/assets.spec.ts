@@ -649,20 +649,11 @@ test('adventure shelf gauges and kittens place and export with bilingual labels'
   await checkDownloads(page);
 });
 
-test('starlight and refreshed designs place from bilingual shelves and export', async ({ page }) => {
+async function checkShelfDesigns(page: Page, designs: [string, string, string][]) {
   const shelf = page.getByRole('complementary').first();
   const language = page.getByRole('button', { name: 'JA EN', exact: true });
   await shelf.getByRole('button', { name: 'アクセント', exact: true }).click();
-  for (const [tab, ja, en] of [
-    ['パーツ', '星あつめの小びん', 'Stardust Bottle'],
-    ['パーツ', '流れ星のヘアピン', 'Shooting Star Hair Clip'],
-    ['パーツ', '星', 'Star'],
-    ['パーツ', '月', 'Moon'],
-    ['テンプレート', '三日月ねこのセーブ枠', 'Moon Kitten Save Frame'],
-    ['テンプレート', '肉球のごほうびカード', 'Paw Reward Card'],
-    ['シルエット', '星を抱く子猫', 'Star-Hugging Kitten'],
-    ['シルエット', '丸まって眠る', 'Curled-up Kitten']
-  ]) {
+  for (const [tab, ja, en] of designs) {
     await shelf.getByRole('button', { name: tab, exact: true }).click();
     await addPart(page, ja, 1, shelf);
     await language.click();
@@ -682,6 +673,71 @@ test('starlight and refreshed designs place from bilingual shelves and export', 
     }
     await page.getByRole('button', { name: '全消去', exact: true }).click();
   }
+}
+
+test('starlight and refreshed designs place from bilingual shelves and export', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['パーツ', '星あつめの小びん', 'Stardust Bottle'],
+    ['パーツ', '流れ星のヘアピン', 'Shooting Star Hair Clip'],
+    ['パーツ', '星', 'Star'],
+    ['パーツ', '月', 'Moon'],
+    ['テンプレート', '三日月ねこのセーブ枠', 'Moon Kitten Save Frame'],
+    ['テンプレート', '肉球のごほうびカード', 'Paw Reward Card'],
+    ['シルエット', '星を抱く子猫', 'Star-Hugging Kitten'],
+    ['シルエット', '丸まって眠る', 'Curled-up Kitten']
+  ]);
+});
+
+test('star post artwork and updated mail designs have bilingual names and export individually', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['パーツ', '羽つきの星便り', 'Winged Star Letter'],
+    ['パーツ', '星ねこの郵便帽', 'Star Post Cap'],
+    ['パーツ', 'おさかな切手', 'Fish Postage Stamp'],
+    ['パーツ', '肉球の封ろう', 'Paw Wax Seal'],
+    ['パーツ', 'ハート', 'Heart'],
+    ['テンプレート', '星ねこの受信箱ボタン', 'Star Cat Inbox Button'],
+    ['テンプレート', 'ねこ封筒カード', 'Cat Envelope Card'],
+    ['シルエット', 'お届け子猫', 'Courier Kitten'],
+    ['シルエット', '香箱座り', 'Loaf Kitten']
+  ]);
+});
+
+async function editPresetLabel(page: Page, xRatio: number, yRatio: number, text: string) {
+  const canvas = page.locator('canvas.upper-canvas');
+  const bounds = await canvas.boundingBox();
+  if (!bounds) throw new Error('Missing editor canvas');
+  await canvas.dblclick({ position: { x: bounds.width * xRatio, y: bounds.height * yRatio } });
+  await expect(page.locator('textarea[data-fabric-hiddentextarea]')).toBeFocused();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.insertText(text);
+  await page.keyboard.press('Escape');
+}
+
+test('star post unread count edits independently and the mail notice keeps its message', async ({ page }) => {
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  await language.click();
+  await expect(page.getByRole('button', { name: /^Star Post Inbox/ }))
+    .toHaveAccessibleName(/editable label and unread count/);
+  await expect(page.getByRole('button', { name: /^Mail Notice/ })).toBeVisible();
+  await language.click();
+  const inbox = page.getByRole('button', { name: /^星ねこ郵便の受信箱/ });
+  await expect(inbox).toHaveAccessibleName(/見出しと未読数を編集/);
+  await expect(inbox.locator('svg text')).toHaveText(['受信箱', '3']);
+  await inbox.click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  await editPresetLabel(page, 0.794, 0.518, '12');
+  const edited = await checkDownloads(page);
+  const labels = await page.evaluate(source => {
+    const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+    return [...doc.querySelectorAll('tspan')].map(node => node.textContent);
+  }, edited);
+  expect(labels).toEqual(['受信箱', '12']);
+
+  await page.getByRole('button', { name: '全消去', exact: true }).click();
+  await page.getByRole('button', { name: /^お手紙通知/ }).click();
+  await expect.poll(() => objectCount(page)).toBe(2);
+  expect(await checkDownloads(page)).toContain('お手紙が届いたよ');
 });
 
 test('starlight save labels edit independently and the reward notice still exports', async ({ page }) => {
@@ -697,14 +753,7 @@ test('starlight save labels edit independently and the reward notice still expor
   await expect(slot.locator('svg text')).toHaveText(['セーブ 01', '星降る丘']);
   await slot.click();
   await expect.poll(() => objectCount(page)).toBe(3);
-  const canvas = page.locator('canvas.upper-canvas');
-  const bounds = await canvas.boundingBox();
-  if (!bounds) throw new Error('Missing editor canvas');
-  await canvas.dblclick({ position: { x: bounds.width * 0.62, y: bounds.height * 0.467 } });
-  await expect(page.locator('textarea[data-fabric-hiddentextarea]')).toBeFocused();
-  await page.keyboard.press('ControlOrMeta+a');
-  await page.keyboard.insertText('セーブ 02');
-  await page.keyboard.press('Escape');
+  await editPresetLabel(page, 0.62, 0.467, 'セーブ 02');
   const edited = await checkDownloads(page);
   expect(edited).toContain('セーブ 02');
   expect(edited).toContain('星降る丘');

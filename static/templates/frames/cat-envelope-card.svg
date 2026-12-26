@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 180"><g stroke="#512d20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#f4ca8a" d="M18 52 25 16q0-5 5-2l31 27h134l31-27q5-3 5 2l7 36Z"/><rect x="12" y="43" width="232" height="125" rx="20" fill="#fff3d8"/><path fill="#f9d8bb" d="m14 54 98 69q16 11 32 0l98-69"/><path fill="none" stroke="#e9a0ac" d="m25 153 61-46m145 46-61-46"/></g></svg>
+<!-- Open airmail envelope with a kitten behind the note and room for the original message. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 180" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#d66161" stroke="#582e39" stroke-width="4" d="M11 82L106 22Q128 10 150 22L245 82V152Q245 172 225 172H31Q11 172 11 152Z"/>
+  <path fill="#ffbf71" stroke="#582e39" stroke-width="3.8" d="M86 47L89 13Q90 6 96 10L112 21Q128 16 144 21L160 10Q166 6 167 13L170 47Q170 62 128 62Q86 62 86 47Z"/>
+  <path fill="#f5867d" d="M94 28L95 14L106 23ZM150 23L161 14L162 28Z"/>
+  <path fill="#fff2cc" d="M116 47Q128 24 140 47L147 55H109Z"/>
+  <path fill="none" stroke="#592d37" stroke-width="3" d="M105 36Q110 29 115 36M141 36Q146 29 151 36M122 41Q125 45 128 40Q131 45 134 41M126 39H130M80 35L90 38M166 38L176 35"/>
+  <path d="M102 42H109M147 42H154" stroke="#ee8080" stroke-width="5"/>
+  <rect x="30" y="49" width="196" height="100" rx="10" fill="#fff8e4" stroke="#633841" stroke-width="3"/>
+  <path d="M45 61H211M53 100H203" fill="none" stroke="#edb882" stroke-width="2.4" stroke-dasharray="4 6"/>
+  <path d="M84 52C84 41 102 41 102 52C102 62 84 62 84 52ZM154 52C154 41 172 41 172 52C172 62 154 62 154 52Z" fill="#fff3d5" stroke="#582e39" stroke-width="3"/>
+  <path d="M91 54V57M165 54V57" stroke="#ab6552" stroke-width="2"/>
+  <path fill="#f4887c" stroke="#582e39" stroke-width="4" d="M11 82L128 142L245 82V152Q245 172 225 172H31Q11 172 11 152Z"/>
+  <path fill="#ffc1a5" stroke="#944750" stroke-width="3" d="M18 162L110 116Q128 108 146 116L238 162Q234 170 218 170H38Q22 170 18 162Z"/>
+  <path d="M37 160H219" stroke="#fff4d5" stroke-width="5" stroke-dasharray="9 9"/>
+  <path d="M46 160H219" stroke="#73658b" stroke-width="5" stroke-dasharray="5 31"/>
+  <path d="M64 160H219" stroke="#d15960" stroke-width="5" stroke-dasharray="5 31"/>
+  <circle cx="128" cy="127" r="20" fill="#d95664" stroke="#663344" stroke-width="3"/>
+  <circle cx="128" cy="126" r="15" fill="#f48079" stroke="#ffb595" stroke-width="2"/>
+  <path fill="#fff3c6" d="M128 122C116 112 112 128 128 136C144 128 140 112 128 122Z"/>
+  <path fill="#ffcb5d" stroke="#a7593f" stroke-width="2" d="M49 70L52 77L59 80L52 83L49 90L46 83L39 80L46 77ZM207 70L210 77L217 80L210 83L207 90L204 83L197 80L204 77Z"/>
+</svg>
