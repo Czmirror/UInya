@@ -17,3 +17,5 @@ UInyaは猫モチーフのゲームUI素材を作るSVGエディター。主な�
 - `.harness/` は開発ルールと検証設定を保持する。
 
 製品の説明は `README.md`、既存の仕様とデザイン方針は `CLAUDE.md` にある。既知の問題はGitHub Issueで管理する。
+
+アクセス解析の選択欄は `src/lib/components/AnalyticsNotice.svelte`、計測対象の判定とGoogleへの送信は `src/lib/analytics/` が担当する。
