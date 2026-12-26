@@ -95,6 +95,14 @@ test('consent gates views, artwork and downloads, including withdrawal', async (
     await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
   }
   const commands = await page.evaluate(() => JSON.stringify(Reflect.get(window, 'dataLayer')));
+  const startup = await page.evaluate(() => {
+    const queue: IArguments[] = Reflect.get(window, 'dataLayer');
+    return queue.map(args => args[0]);
+  });
+  expect(startup.slice(0, 4)).toEqual(['consent', 'set', 'js', 'config']);
+  expect(JSON.parse(commands)[1][1]).toMatchObject({
+    send_page_view: false, page_location: site, page_referrer: '', cookie_path: '/UInya/', cookie_prefix: 'uinya'
+  });
   expect(commands).toContain('hero-cat-health');
   expect(commands).not.toContain('private');
   const expected = ['page_view', 'asset_select', 'design_generate', 'design_remake', 'export_svg', 'export_png'];
@@ -102,6 +110,9 @@ test('consent gates views, artwork and downloads, including withdrawal', async (
   await button(page, 'アクセス解析の設定').click();
   await button(page, '許可しない').click();
   await Promise.all([page.waitForEvent('download'), button(page, 'SVG').click()]);
+  expect(await events(page)).toEqual(expected);
+  await button(page, 'アクセス解析の設定').click();
+  await button(page, '許可する').click();
   expect(await events(page)).toEqual(expected);
   expect(count()).toBe(1);
 });

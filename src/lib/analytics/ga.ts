@@ -26,18 +26,22 @@ function tag(..._args: unknown[]) {
   (window as TagWindow).dataLayer?.push(arguments);
 }
 
-function openPage() {
-  if (!allowed || !current || status !== 'ready' || viewed === current.page_location) return;
-  tag('config', measurementId, {
-    ...current, page_referrer: sourceOrigin(document.referrer), send_page_view: false,
+function settings(page: Page) {
+  return {
+    ...page, page_referrer: sourceOrigin(document.referrer), send_page_view: false,
     allow_google_signals: false, allow_ad_personalization_signals: false,
     cookie_prefix: cookiePrefix, cookie_path: '/UInya/', cookie_domain: 'none'
-  });
+  };
+}
+
+function openPage() {
+  if (!allowed || !current || status !== 'ready' || viewed === current.page_location) return;
+  tag('set', settings(current));
   tag('event', 'page_view', { ...current, send_to: measurementId });
   viewed = current.page_location;
 }
 
-function loadTag() {
+function loadTag(page: Page) {
   status = 'loading';
   const script = document.createElement('script');
   script.async = true;
@@ -65,20 +69,24 @@ function loadTag() {
     ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
     analytics_storage: 'granted'
   });
+  // Some Google tags start collecting while the script itself runs. Configure the
+  // global defaults before 'js' so even that first hit cannot use the raw URL.
+  const initial = settings(page);
+  tag('set', initial);
   tag('js', new Date());
+  tag('config', measurementId, initial);
   document.head.append(script);
 }
 
 function syncTag() {
   try {
-    current = publishedPage(new URL(window.location.href));
-    const active = allowed && current !== null;
-    (window as TagWindow)[disableKey] = !active;
-    if (!active) {
-      viewed = undefined;
-      return;
-    }
-    if (status === 'idle') loadTag();
+    const next = publishedPage(new URL(window.location.href));
+    // Revisiting the consent controls is not a new page view.
+    if (current?.page_location !== next?.page_location) viewed = undefined;
+    current = next;
+    (window as TagWindow)[disableKey] = !allowed || !current;
+    if (!allowed || !current) return;
+    if (status === 'idle') loadTag(current);
     else openPage();
   } catch {
     status = 'failed';
