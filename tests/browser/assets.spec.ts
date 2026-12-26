@@ -69,6 +69,17 @@ async function checkDownloads(page: Page) {
   const header = new DataView(png.buffer, png.byteOffset, png.byteLength);
   expect(header.getUint32(16)).toBe(511);
   expect(header.getUint32(20)).toBe(129);
+  // A valid PNG header alone cannot distinguish artwork from a blank export.
+  const hasInk = await page.evaluate(async bytes => {
+    const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }));
+    const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    if (!ctx) throw new Error('Missing PNG verification canvas');
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    const pixels = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height).data;
+    return pixels.some((value, index) => index % 4 === 3 && value > 0);
+  }, Array.from(png));
+  expect(hasInk).toBe(true);
   return svg;
 }
 
@@ -636,4 +647,72 @@ test('adventure shelf gauges and kittens place and export with bilingual labels'
     await language.click();
   }
   await checkDownloads(page);
+});
+
+test('starlight and refreshed designs place from bilingual shelves and export', async ({ page }) => {
+  const shelf = page.getByRole('complementary').first();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  await shelf.getByRole('button', { name: 'アクセント', exact: true }).click();
+  for (const [tab, ja, en] of [
+    ['パーツ', '星あつめの小びん', 'Stardust Bottle'],
+    ['パーツ', '流れ星のヘアピン', 'Shooting Star Hair Clip'],
+    ['パーツ', '星', 'Star'],
+    ['パーツ', '月', 'Moon'],
+    ['テンプレート', '三日月ねこのセーブ枠', 'Moon Kitten Save Frame'],
+    ['テンプレート', '肉球のごほうびカード', 'Paw Reward Card'],
+    ['シルエット', '星を抱く子猫', 'Star-Hugging Kitten'],
+    ['シルエット', '丸まって眠る', 'Curled-up Kitten']
+  ]) {
+    await shelf.getByRole('button', { name: tab, exact: true }).click();
+    await addPart(page, ja, 1, shelf);
+    await language.click();
+    await expect(shelf.getByRole('button', { name: en, exact: true })).toBeVisible();
+    await language.click();
+
+    // Test each in isolation so another asset or the SVG background cannot mask a missing shape.
+    const svg = await checkDownloads(page);
+    expect(svg, ja).toContain('<path ');
+    if (tab === 'シルエット') {
+      const shape = await page.evaluate(() => {
+        const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
+        const { type, fillRule } = saved.canvas.fabricJson.objects[0];
+        return { type, fillRule };
+      });
+      expect(shape).toEqual({ type: 'path', fillRule: 'evenodd' });
+    }
+    await page.getByRole('button', { name: '全消去', exact: true }).click();
+  }
+});
+
+test('starlight save labels edit independently and the reward notice still exports', async ({ page }) => {
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  await language.click();
+  await expect(page.getByRole('button', { name: /^Starlight Save Slot/ }))
+    .toHaveAccessibleName(/editable slot number and location/);
+  await expect(page.getByRole('button', { name: /^Reward Notice/ })).toBeVisible();
+  await language.click();
+  const slot = page.getByRole('button', { name: /^星空のセーブスロット/ });
+  await expect(slot).toHaveAccessibleName(/編集できるセーブ番号・地名/);
+  await expect(slot.locator('svg text')).toHaveText(['セーブ 01', '星降る丘']);
+  await slot.click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  const canvas = page.locator('canvas.upper-canvas');
+  const bounds = await canvas.boundingBox();
+  if (!bounds) throw new Error('Missing editor canvas');
+  await canvas.dblclick({ position: { x: bounds.width * 0.62, y: bounds.height * 0.467 } });
+  await expect(page.locator('textarea[data-fabric-hiddentextarea]')).toBeFocused();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.insertText('セーブ 02');
+  await page.keyboard.press('Escape');
+  const edited = await checkDownloads(page);
+  expect(edited).toContain('セーブ 02');
+  expect(edited).toContain('星降る丘');
+
+  await page.getByRole('button', { name: '全消去', exact: true }).click();
+  await page.getByRole('button', { name: /^ごほうび通知/ }).click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  const reward = await checkDownloads(page);
+  expect(reward).toContain('ごほうび！');
+  expect(reward).toContain('+100');
 });

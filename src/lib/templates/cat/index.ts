@@ -146,6 +146,11 @@ const adventureGauges: CatTemplate[] = [
 
 export const featuredTemplates: CatTemplate[] = [
   {
+    id: 'cat-moon-save', name: 'Moon Kitten Save Frame', nameJa: '三日月ねこのセーブ枠',
+    category: 'frame', svgFile: '/templates/frames/cat-moon-save.svg',
+    thumbnail: '/templates/frames/cat-moon-save.svg', description: '',
+  },
+  {
     id: 'cat-trail-journal', name: 'Cat Trail Journal', nameJa: 'ねこ足あとのクエスト手帳',
     category: 'frame', svgFile: '/templates/frames/cat-trail-journal.svg',
     thumbnail: '/templates/frames/cat-trail-journal.svg', description: '',

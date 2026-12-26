@@ -1,0 +1,20 @@
+<!-- Stardust in a cat-eared glass bottle, on the 100 by 100 part grid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#cf8452" stroke="#59364a" stroke-width="3.5" d="M39 24L36 10Q35 5 40 5H60Q65 5 64 10L61 24Z"/>
+  <path d="M40 9H58" stroke="#ffcb84" stroke-width="3"/>
+  <path d="M46 13V15M57 15V17" stroke="#8d4d43" stroke-width="2.5"/>
+  <path fill="#deb8e0" stroke="#50334b" stroke-width="4" d="M37 24H63V36L67 38L79 31Q84 28 84 34L83 50C97 79 80 95 50 95C20 95 3 79 17 50L16 34Q16 28 21 31L33 38L37 36Z"/>
+  <path fill="#fff4e9" d="M39 28H61V38L67 41L81 33L80 52C92 76 73 89 50 89C27 89 8 76 20 52L19 33L33 41L39 38Z"/>
+  <path fill="#ec9193" d="M23 40L30 44L23 49ZM77 40L70 44L77 49Z"/>
+  <path fill="#8763a1" d="M21 58Q30 50 49 57T79 54C91 78 70 89 50 89Q13 89 21 58Z"/>
+  <path fill="#c18acf" d="M22 74Q32 79 50 73T80 71Q75 89 50 89Q30 89 22 74Z"/>
+  <path fill="#ffd261" stroke="#693749" stroke-width="3" d="M46 46Q49 40 52 46L57 55L68 57Q74 58 70 63L62 70L63 80Q64 86 59 84L49 79L39 84Q33 86 35 80L36 70L28 63Q24 58 30 57L41 55Z"/>
+  <path fill="#fff2a4" d="M49 47L52 61L32 60L43 58Z"/>
+  <path d="M43 65V67M55 65V67M47 70Q49 73 51 70" fill="none" stroke="#592f41" stroke-width="3"/>
+  <path d="M25 52Q20 59 21 65M77 74L74 77" fill="none" stroke="#fff" stroke-width="4"/>
+  <rect x="32" y="17" width="36" height="11" rx="5" fill="#fff3e1" stroke="#50334b" stroke-width="3.5"/>
+  <path fill="#f08288" stroke="#60354b" stroke-width="3" d="M36 28H64V36H36Z"/>
+  <path fill="#f08288" stroke="#60354b" stroke-width="3" d="M58 34Q76 13 75 33Q76 47 58 34ZM58 34Q39 51 40 34Q38 16 58 34Z"/>
+  <circle cx="58" cy="34" r="5.5" fill="#ffc973" stroke="#60354b" stroke-width="2.5"/>
+  <path fill="#ffce5d" stroke="#975145" stroke-width="2" d="M17 8L20 16L27 19L20 22L17 29L14 22L7 19L14 16ZM86 11L88 16L93 18L88 20L86 25L84 20L79 18L84 16Z"/>
+</svg>
