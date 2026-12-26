@@ -1,4 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 180">
-<g stroke="#512d20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<rect x="13" y="40" width="230" height="127" rx="32" fill="#efd1a0"/><rect x="13" y="32" width="230" height="127" rx="32" fill="#fff3d8"/><path d="M33 113h190" stroke="#e6c69d"/><g transform="translate(78 0)"><path d="M39 24q-7-7 0-14M55 24q-7-7 0-14" fill="none" stroke="#bd8870"/><path d="M72 43h8q17 0 12 17-3 9-18 9" fill="#f4c17c"/><path d="M20 34l8-12 11 12h23l11-12 5 12v36q-2 17-29 17T20 70Z" fill="#fff3d8"/><ellipse cx="49" cy="37" rx="26" ry="6" fill="#ad7555"/><path d="M32 56q4-5 8 0m18 0q4-5 8 0M44 65q5 7 10 0" fill="none"/><ellipse cx="30" cy="65" rx="5" ry="3" fill="#efb0aa" stroke="none"/><ellipse cx="66" cy="65" rx="5" ry="3" fill="#efb0aa" stroke="none"/></g><path d="M36 133h184" stroke="#df9298" stroke-width="12"/>
-</g></svg>
+<!-- Winter cafe sign with a steaming mug and two clear bands for editable labels. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 180" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="42" width="236" height="131" rx="28" fill="#a95f49" stroke="#56302d" stroke-width="4"/>
+  <rect x="10" y="35" width="236" height="131" rx="28" fill="#ffc46d" stroke="#56302d" stroke-width="4"/>
+  <rect x="19" y="44" width="218" height="113" rx="21" fill="#fff3d7" stroke="#985640" stroke-width="2.5"/>
+  <path d="M28 110V67Q28 53 42 53H214Q228 53 228 67V110" fill="none" stroke="#e9a26b" stroke-dasharray="4 6" stroke-width="2.6"/>
+  <path d="M34 122Q44 119 60 120V145L34 144L41 133ZM222 122Q212 119 196 120V145L222 144L215 133Z" fill="#d65f61" stroke="#723334" stroke-width="2.6"/>
+  <rect x="51" y="117" width="154" height="29" rx="9" fill="#ffb49f" stroke="#763330" stroke-width="2.8"/>
+  <path d="M62 122H194" stroke="#ffe3ba" stroke-width="2.5"/>
+  <path fill="#fff3bc" d="M68 126L73 132L68 138L63 132ZM188 126L193 132L188 138L183 132Z"/>
+  <ellipse cx="128" cy="80" rx="52" ry="8" fill="#edb275" stroke="#a15a3c" stroke-width="2.6"/>
+  <path d="M83 78Q128 88 173 78" fill="none" stroke="#fff9e2" stroke-width="4"/>
+  <path d="M48 79V97M40 84L56 92M40 92L56 84M208 79V97M200 84L216 92M200 92L216 84" fill="none" stroke="#ba6944" stroke-width="3"/>
+  <path d="M65 56L69 64L77 68L69 72L65 80L61 72L53 68L61 64ZM191 56L195 64L203 68L195 72L191 80L187 72L179 68L187 64Z" fill="#ffcc5d" stroke="#9c533d" stroke-width="2"/>
+  <g transform="translate(90 2) scale(.85)">
+    <path fill="none" stroke="#b56d51" stroke-width="3.5" d="M31 24C21 16 36 15 30 8M48 21C41 15 55 11 49 5"/>
+    <path fill="#e77e72" stroke="#613333" stroke-width="3.8" fill-rule="evenodd" d="M70 35C106 28 103 79 69 75ZM75 45C92 39 93 64 75 66Z"/>
+    <path fill="#d36364" stroke="#613333" stroke-width="4" d="M11 37L14 21Q15 17 19 19L32 30H56L69 19Q74 16 75 22L78 37V65Q78 92 45 92Q11 92 11 65Z"/>
+    <path fill="#fa9b87" d="M13 38L16 22Q17 19 20 22L30 32H58L70 21Q72 20 73 23L76 38V62Q76 84 45 84Q13 84 13 62Z"/>
+    <ellipse cx="44.5" cy="37" rx="31" ry="8" fill="#88412c" stroke="#ffe5b9" stroke-width="3"/>
+    <path fill="#fff9e1" stroke="#803e35" stroke-width="2.5" d="M24 35L26 28Q27 26 30 27L38 29L35 40L26 39Q23 38 24 35ZM47 36L45 29Q44 26 47 25L56 23L60 35L50 38Q48 39 47 36Z"/>
+    <path fill="#fff1d0" d="M30 70C29 60 37 55 45 59C53 55 61 60 60 70C57 79 33 79 30 70Z"/>
+    <path fill="none" stroke="#5e312a" stroke-width="3.5" d="M24 57Q29 49 34 57M55 57Q60 49 65 57M38 67Q41 71 45 65Q49 71 52 67M43 63H47"/>
+    <path d="M20 65L26 66M63 66L69 65" stroke="#dc5266" stroke-width="5"/>
+    <path d="M19 46V53" stroke="#fff7d6" stroke-width="3.5"/>
+    <path fill="#ffcd68" stroke="#aa563b" stroke-width="2" d="M85 10L88 17L95 20L88 23L85 30L82 23L75 20L82 17Z"/>
+  </g>
+</svg>

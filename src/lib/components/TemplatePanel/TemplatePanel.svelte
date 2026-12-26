@@ -35,16 +35,18 @@
     activeCategory = id as TemplateCategory | 'all';
   }
 
-  // Shelf labels sit inside the artwork. Crop the surrounding canvas only for a single frame.
+  // Labels sit inside the artwork. Fit every SVG, including movable items above the frame.
   function shelfViewBox(preset: UIPreset): string {
-    const frames = preset.elements.filter(element => 'svgFile' in element);
-    if (frames.length !== 1) return '0 0 512 512';
-    const frame = frames[0];
+    const images = preset.elements.filter(element => 'svgFile' in element);
+    if (images.length === 0) return '0 0 512 512';
     const padding = 16;
-    const width = frame.scaleRatio * 512;
+    const left = Math.min(...images.map(image => image.xRatio));
+    const top = Math.min(...images.map(image => image.yRatio));
+    const right = Math.max(...images.map(image => image.xRatio + image.scaleRatio));
+    const bottom = Math.max(...images.map(image => image.yRatio + image.scaleRatio * image.aspectHeight));
     return [
-      frame.xRatio * 512 - padding, frame.yRatio * 512 - padding,
-      width + 2 * padding, width * frame.aspectHeight + 2 * padding
+      left * 512 - padding, top * 512 - padding,
+      (right - left) * 512 + 2 * padding, (bottom - top) * 512 + 2 * padding
     ].join(' ');
   }
 

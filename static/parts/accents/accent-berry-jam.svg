@@ -1,0 +1,16 @@
+<!-- Strawberry preserve with a gingham cover and a paper fruit label. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ffcdb3" stroke="#643338" stroke-width="4" d="M22 27H78V37Q87 42 87 54V79Q87 94 70 94H30Q13 94 13 79V54Q13 42 22 37Z"/>
+  <rect x="18" y="40" width="64" height="49" rx="12" fill="#c94759"/>
+  <path fill="#eb6a66" d="M18 50Q35 41 48 50T82 50V71Q59 80 41 73T18 74Z"/>
+  <path fill="#fff0c5" stroke="#853740" stroke-width="2.5" d="M34 45H66Q74 45 74 54V73Q74 82 66 82H34Q26 82 26 73V54Q26 45 34 45Z"/>
+  <path fill="#f26662" stroke="#87353c" stroke-width="2.5" d="M50 56C64 49 70 63 54 75Q50 78 46 75C30 63 36 49 50 56Z"/>
+  <path d="M50 57L40 59L45 53L42 49L50 52L57 48L56 54L61 58Z" fill="#70a775" stroke="#4c5539" stroke-width="2"/>
+  <path d="M45 63H46M54 63H55M50 69H51" stroke="#ffe79f" stroke-width="3"/>
+  <path d="M19 52V65M22 79L24 81" stroke="#fff7df" stroke-width="3.5"/>
+  <path fill="#fff0ce" stroke="#643338" stroke-width="4" d="M10 31L21 14Q22 8 31 8H69Q78 8 79 14L90 31Q95 43 76 37Q65 46 54 37Q45 46 34 37Q23 45 16 37Q6 38 10 31Z"/>
+  <path d="M31 11L23 37M50 11L49 38M68 11L76 34M19 20H81M13 31H87" stroke="#ef8a7e" stroke-width="6" fill="none"/>
+  <path d="M19 24Q50 29 81 24" fill="none" stroke="#69362d" stroke-width="4"/>
+  <path fill="#ffce6a" stroke="#683333" stroke-width="3" d="M50 26Q28 9 30 29Q30 40 50 29Q70 40 70 29Q72 9 50 26Z"/>
+  <circle cx="50" cy="27" r="5" fill="#fff2a5" stroke="#683333" stroke-width="2.5"/>
+</svg>

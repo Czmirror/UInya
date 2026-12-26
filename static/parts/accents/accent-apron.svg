@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <path d="M30 41Q32 23 50 23Q68 23 70 41" fill="none" stroke="#f4b960" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 39H68L82 79Q49 91 18 79Z" fill="#f6cd87" stroke="#512d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M40 60H60V71Q50 77 40 71Z" fill="#fff2d8" stroke="#512d20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Honey apron with bow ties, a scalloped hem and a paw pocket. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="none" stroke="#613327" stroke-width="10" d="M32 36Q30 9 50 9Q70 9 68 36"/>
+  <path fill="none" stroke="#feaa64" stroke-width="4" d="M32 36Q30 9 50 9Q70 9 68 36"/>
+  <path fill="#e97667" stroke="#613327" stroke-width="3" d="M29 49C4 26 0 51 16 53L6 64L16 63L17 71L29 53ZM71 49C96 26 100 51 84 53L94 64L84 63L83 71L71 53Z"/>
+  <path fill="#fff2cf" stroke="#613327" stroke-width="3.6" d="M17 78Q11 91 26 87Q31 97 42 91Q50 99 58 91Q69 97 74 87Q89 91 83 78Z"/>
+  <path fill="#ffc66b" stroke="#613327" stroke-width="3.6" d="M30 28Q50 34 70 28Q67 46 74 51L84 79Q50 92 16 79L26 51Q33 46 30 28Z"/>
+  <path d="M33 39Q50 44 67 39M23 76Q50 85 77 76" fill="none" stroke="#fff4c1" stroke-width="3" stroke-dasharray="3 5"/>
+  <path d="M27 52Q50 57 73 52" stroke="#bd6348" stroke-width="3" fill="none"/>
+  <path fill="#fff3cd" stroke="#793c2b" stroke-width="3" d="M34 50L66 50V65Q64 76 50 76Q36 76 34 65Z"/>
+  <path fill="#d65e56" d="M43 66Q50 54 57 66Q58 71 50 69Q42 71 43 66Z"/>
+  <g fill="#d65e56">
+    <circle cx="41" cy="60" r="2.4"/>
+    <circle cx="47" cy="56" r="2.5"/>
+    <circle cx="53" cy="56" r="2.5"/>
+    <circle cx="59" cy="60" r="2.4"/>
+  </g>
 </svg>
