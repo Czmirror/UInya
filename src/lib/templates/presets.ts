@@ -24,6 +24,14 @@ export interface UIPreset {
 
 export const uiPresets: UIPreset[] = [
   {
+    id: 'star-post-inbox',
+    elements: [
+      { svgFile: '/templates/buttons/cat-star-post.svg', aspectHeight: 128 / 280, xRatio: 0.08, yRatio: 0.308, scaleRatio: 0.84, idPrefix: 'preset-post' },
+      { text: '受信箱', xRatio: 0.533, yRatio: 0.518, scaleRatio: 0.065, idPrefix: 'preset-text' },
+      { text: '3', xRatio: 0.794, yRatio: 0.518, scaleRatio: 0.06, idPrefix: 'preset-text' },
+    ],
+  },
+  {
     id: 'starlight-save',
     elements: [
       { svgFile: '/templates/frames/cat-moon-save.svg', aspectHeight: 128 / 280, xRatio: 0.08, yRatio: 0.308, scaleRatio: 0.84, idPrefix: 'preset-starlight' },

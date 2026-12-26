@@ -1,0 +1,13 @@
+<!-- Perforated postage stamp with a swimming goldfish on the shared part grid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ffefc8" stroke="#5d3340" stroke-width="3.5" d="M12 6H22Q26 15 30 6H40Q44 15 48 6H58Q62 15 66 6H76Q80 15 84 6H88V16Q79 20 88 24V34Q79 38 88 42V52Q79 56 88 60V70Q79 74 88 78V94H78Q74 85 70 94H60Q56 85 52 94H42Q38 85 34 94H24Q20 85 16 94H12V84Q21 80 12 76V66Q21 62 12 58V48Q21 44 12 40V30Q21 26 12 22Z"/>
+  <rect x="22" y="17" width="56" height="66" rx="4" fill="#aee2d6" stroke="#754044" stroke-width="3"/>
+  <path fill="#6fb9b1" d="M24 64Q36 56 50 64T76 64V81H24Z"/>
+  <path fill="none" stroke="#fff1c5" stroke-width="3" d="M29 72Q34 67 40 72T51 72T62 72T72 72"/>
+  <path fill="#ff9c65" stroke="#633541" stroke-width="3" d="M28 49Q42 25 61 43L72 36L70 49L72 61L60 55Q42 70 28 49Z"/>
+  <path d="M46 39Q52 49 46 59M54 41Q60 49 54 56" stroke="#fff4cd" stroke-width="4" fill="none"/>
+  <circle cx="39" cy="47" r="2.8" fill="#593043"/>
+  <circle cx="31" cy="35" r="3" fill="#fffbef"/>
+  <circle cx="39" cy="26" r="4" fill="#fffbef"/>
+  <path fill="#ffdc75" stroke="#975242" stroke-width="1.6" d="M61 21L64 27L70 29L64 31L61 37L58 31L52 29L58 27Z"/>
+</svg>

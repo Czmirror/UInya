@@ -1,0 +1,15 @@
+<!-- A star courier's peaked cap, sized for use as a separate accessory. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#53527c" stroke="#432939" stroke-width="4" d="M14 61C1 52 0 35 17 27L44 15Q50 12 56 15L83 27C100 35 99 52 86 61Z"/>
+  <path fill="#7474a0" d="M9 43Q10 33 24 27L47 16Q51 15 56 17L83 29Q91 33 91 41Q54 28 9 43Z"/>
+  <path d="M17 34L32 27M39 24L41 23" stroke="#c5bad4" stroke-width="4"/>
+  <path fill="#332f50" stroke="#432939" stroke-width="4" d="M14 57H86L88 69Q78 88 50 88Q22 88 12 69Z"/>
+  <path d="M18 71Q50 90 82 71" stroke="#777096" stroke-width="3.5" fill="none"/>
+  <path d="M14 53Q50 42 86 53V67Q50 56 14 67Z" fill="#ffbc59" stroke="#432939" stroke-width="3.5"/>
+  <path d="M23 56Q50 49 77 56" stroke="#ffed99" stroke-width="3.5" fill="none"/>
+  <path fill="#ed7879" stroke="#432939" stroke-width="3" d="M47 52Q11 17 18 41Q21 55 44 56ZM53 52Q89 17 82 41Q79 55 56 56Z"/>
+  <path fill="#ffda66" stroke="#573140" stroke-width="3.5" d="M47 29Q50 23 53 29L58 38L69 40Q73 41 69 45L61 53L63 64L50 58L37 64L39 53L31 45Q27 41 31 40L42 38Z"/>
+  <path fill="#fff8bf" d="M50 32L52 45L36 43L44 41Z"/>
+  <circle cx="14" cy="62" r="5.5" fill="#f49959" stroke="#432939" stroke-width="3"/>
+  <circle cx="86" cy="62" r="5.5" fill="#f49959" stroke="#432939" stroke-width="3"/>
+</svg>
