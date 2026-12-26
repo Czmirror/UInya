@@ -69,6 +69,17 @@ async function checkDownloads(page: Page) {
   const header = new DataView(png.buffer, png.byteOffset, png.byteLength);
   expect(header.getUint32(16)).toBe(511);
   expect(header.getUint32(20)).toBe(129);
+  // A valid PNG header alone cannot distinguish artwork from a blank export.
+  const hasInk = await page.evaluate(async bytes => {
+    const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }));
+    const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    if (!ctx) throw new Error('Missing PNG verification canvas');
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    const pixels = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height).data;
+    return pixels.some((value, index) => index % 4 === 3 && value > 0);
+  }, Array.from(png));
+  expect(hasInk).toBe(true);
   return svg;
 }
 
@@ -642,7 +653,7 @@ test('starlight and refreshed designs place from bilingual shelves and export', 
   const shelf = page.getByRole('complementary').first();
   const language = page.getByRole('button', { name: 'JA EN', exact: true });
   await shelf.getByRole('button', { name: 'アクセント', exact: true }).click();
-  for (const [index, [tab, ja, en]] of [
+  for (const [tab, ja, en] of [
     ['パーツ', '星あつめの小びん', 'Stardust Bottle'],
     ['パーツ', '流れ星のヘアピン', 'Shooting Star Hair Clip'],
     ['パーツ', '星', 'Star'],
@@ -651,22 +662,26 @@ test('starlight and refreshed designs place from bilingual shelves and export', 
     ['テンプレート', '肉球のごほうびカード', 'Paw Reward Card'],
     ['シルエット', '星を抱く子猫', 'Star-Hugging Kitten'],
     ['シルエット', '丸まって眠る', 'Curled-up Kitten']
-  ].entries()) {
+  ]) {
     await shelf.getByRole('button', { name: tab, exact: true }).click();
-    await addPart(page, ja, index + 1, shelf);
+    await addPart(page, ja, 1, shelf);
     await language.click();
     await expect(shelf.getByRole('button', { name: en, exact: true })).toBeVisible();
     await language.click();
+
+    // Test each in isolation so another asset or the SVG background cannot mask a missing shape.
+    const svg = await checkDownloads(page);
+    expect(svg, ja).toContain('<path ');
+    if (tab === 'シルエット') {
+      const shape = await page.evaluate(() => {
+        const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
+        const { type, fillRule } = saved.canvas.fabricJson.objects[0];
+        return { type, fillRule };
+      });
+      expect(shape).toEqual({ type: 'path', fillRule: 'evenodd' });
+    }
+    await page.getByRole('button', { name: '全消去', exact: true }).click();
   }
-  // Keep each silhouette recolorable as one shape, including its whiskers.
-  const silhouettes = await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
-    return saved.canvas.fabricJson.objects.slice(-2).map(
-      ({ type, fillRule }: { type: string; fillRule: string }) => [type, fillRule]
-    );
-  });
-  expect(silhouettes).toEqual([['path', 'evenodd'], ['path', 'evenodd']]);
-  await checkDownloads(page);
 });
 
 test('starlight save labels edit independently and the reward notice still exports', async ({ page }) => {
