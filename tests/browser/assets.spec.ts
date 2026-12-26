@@ -311,6 +311,9 @@ test('quest shelf previews and toolbar hints fit a narrow viewport', async ({ pa
   await expect(quest.locator('svg image')).toBeVisible();
   const image = await quest.locator('svg image').boundingBox();
   expect(image?.width).toBeGreaterThan(110);
+  const bakery = page.getByRole('button', { name: /^ねこパン屋の値札/ }).locator('svg image');
+  await expect(bakery).toHaveCount(2);
+  expect((await bakery.first().boundingBox())?.width).toBeGreaterThan(110);
   const cropped = await previews.evaluateAll(items => items.flatMap(svg => {
     const card = svg.getBoundingClientRect();
     return [...svg.querySelectorAll('image, text')].filter(child => {
@@ -764,4 +767,65 @@ test('starlight save labels edit independently and the reward notice still expor
   const reward = await checkDownloads(page);
   expect(reward).toContain('ごほうび！');
   expect(reward).toContain('+100');
+});
+
+test('bakery and refreshed cafe artwork have bilingual names and export individually', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['パーツ', 'バターのせねこ食パン', 'Buttered Cat Toast'],
+    ['パーツ', 'いちごジャムの小びん', 'Strawberry Jam Jar'],
+    ['パーツ', 'パン職人の帽子', 'Baker’s Hat'],
+    ['パーツ', 'ねこ耳のココアマグ', 'Cat Cocoa Mug'],
+    ['パーツ', 'ねこのティーカップ', 'Tea Cup'],
+    ['パーツ', 'はちみつ色のエプロン', 'Honey Apron'],
+    ['テンプレート', 'はちみつベーカリーの商品カード', 'Honey Bakery Card'],
+    ['テンプレート', 'ほっとココアのねこボタン', 'Cozy Cocoa Button'],
+    ['シルエット', 'バゲットを抱く子猫', 'Baguette Kitten'],
+    ['シルエット', 'ひょっこり', 'Peeking Kitten']
+  ]);
+});
+
+test('bakery price tag has a movable product and an independently editable price', async ({ page }) => {
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  await language.click();
+  await expect(page.getByRole('button', { name: /^Kitten Bakery Price Tag/ }))
+    .toHaveAccessibleName(/Move the toast or edit the item name and price/);
+  await expect(page.getByRole('button', { name: /^Winter Cat Cafe Menu/ })).toBeVisible();
+  await language.click();
+  const tag = page.getByRole('button', { name: /^ねこパン屋の値札/ });
+  await expect(tag).toHaveAccessibleName(/商品名と価格も編集/);
+  await expect(tag.locator('svg text')).toHaveText(['ねこ食パン', '120 G']);
+  await tag.click();
+  await expect.poll(() => objectCount(page)).toBe(4);
+
+  const positions = () => page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
+    return saved.canvas.fabricJson.objects.map(({ left, top }: { left: number; top: number }) => [left, top]);
+  });
+  const before = await positions();
+  const bounds = await page.locator('canvas.upper-canvas').boundingBox();
+  if (!bounds) throw new Error('Missing editor canvas');
+  const x = bounds.x + bounds.width * 0.29;
+  const y = bounds.y + bounds.height * 0.562;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y - 24, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => objectCount(page)).toBe(4);
+  const after = await positions();
+  expect(after[1][1]).toBeLessThan(before[1][1]);
+  expect([after[0], after[2], after[3]]).toEqual([before[0], before[2], before[3]]);
+
+  await editPresetLabel(page, 0.635, 0.629, '250 G');
+  const edited = await checkDownloads(page);
+  expect(edited).toContain('ねこ食パン');
+  expect(edited).toContain('250 G');
+  expect(edited).not.toContain('120 G');
+
+  await page.getByRole('button', { name: '全消去', exact: true }).click();
+  await page.getByRole('button', { name: /^冬ねこの休憩メニュー/ }).click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  const cafe = await checkDownloads(page);
+  expect(cafe).toContain('冬ねこカフェ');
+  expect(cafe).toContain('ひとやすみ');
 });

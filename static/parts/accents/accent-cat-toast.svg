@@ -1,0 +1,12 @@
+<!-- A movable slice of cat toast with melting butter on the shared part grid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M10 45L7 22Q6 9 17 10Q26 11 34 22Q50 14 66 22Q74 11 83 10Q94 9 93 22L90 45Q98 54 88 64V80Q88 93 75 93H25Q12 93 12 80V64Q2 54 10 45Z" fill="#c76c36" stroke="#622f20" stroke-width="4.5"/>
+  <path d="M12 44L9 21Q8 10 18 13L33 25Q49 18 67 25L82 13Q92 10 91 21L88 44Q96 53 86 61V77Q86 87 74 87H26Q14 87 14 77V61Q4 53 12 44Z" fill="#efa34d"/>
+  <path d="M19 46L16 23Q17 19 20 22L32 33Q50 24 68 33L80 22Q83 19 84 23L81 46Q91 53 79 58V74Q79 80 73 80H27Q21 80 21 74V58Q9 53 19 46Z" fill="#ffe0a0"/>
+  <path d="M29 49V54M71 49V54M43 57Q46 61 50 56Q54 61 57 57M48 54H52" stroke="#683020" stroke-width="4" fill="none"/>
+  <path d="M23 59H29M71 59H77" stroke="#f59176" stroke-width="6"/>
+  <path fill="#d37b35" d="M29 36Q34 26 50 26Q70 25 72 34Q74 39 66 41V46Q62 52 59 46V41Q52 44 41 41Q27 43 29 36Z"/>
+  <path d="M36 28L55 23L64 30V36L44 41L36 34Z" fill="#ffca38" stroke="#83421e" stroke-width="2.7"/>
+  <path d="M37 28L55 24L63 30L45 35Z" fill="#fff69c"/>
+  <path d="M30 72L34 70M65 74L69 72" stroke="#e7a653" stroke-width="3.5"/>
+</svg>

@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<g stroke="#512d20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M39 24q-7-7 0-14M55 24q-7-7 0-14" fill="none" stroke="#bd8870"/><path d="M72 43h8q17 0 12 17-3 9-18 9" fill="#f4c17c"/><path d="M20 34l8-12 11 12h23l11-12 5 12v36q-2 17-29 17T20 70Z" fill="#fff3d8"/><ellipse cx="49" cy="37" rx="26" ry="6" fill="#ad7555"/><path d="M32 56q4-5 8 0m18 0q4-5 8 0M44 65q5 7 10 0" fill="none"/><ellipse cx="30" cy="65" rx="5" ry="3" fill="#efb0aa" stroke="none"/><ellipse cx="66" cy="65" rx="5" ry="3" fill="#efb0aa" stroke="none"/>
-</g></svg>
+<!-- A pink cat mug with marshmallows, chocolate and a curl of steam. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="none" stroke="#b56d51" stroke-width="3.5" d="M31 24C21 16 36 15 30 8M48 21C41 15 55 11 49 5"/>
+  <path fill="#e77e72" stroke="#613333" stroke-width="3.8" fill-rule="evenodd" d="M70 35C106 28 103 79 69 75ZM75 45C92 39 93 64 75 66Z"/>
+  <path fill="#d36364" stroke="#613333" stroke-width="4" d="M11 37L14 21Q15 17 19 19L32 30H56L69 19Q74 16 75 22L78 37V65Q78 92 45 92Q11 92 11 65Z"/>
+  <path fill="#fa9b87" d="M13 38L16 22Q17 19 20 22L30 32H58L70 21Q72 20 73 23L76 38V62Q76 84 45 84Q13 84 13 62Z"/>
+  <ellipse cx="44.5" cy="37" rx="31" ry="8" fill="#88412c" stroke="#ffe5b9" stroke-width="3"/>
+  <path fill="#fff9e1" stroke="#803e35" stroke-width="2.5" d="M24 35L26 28Q27 26 30 27L38 29L35 40L26 39Q23 38 24 35ZM47 36L45 29Q44 26 47 25L56 23L60 35L50 38Q48 39 47 36Z"/>
+  <path fill="#fff1d0" d="M30 70C29 60 37 55 45 59C53 55 61 60 60 70C57 79 33 79 30 70Z"/>
+  <path fill="none" stroke="#5e312a" stroke-width="3.5" d="M24 57Q29 49 34 57M55 57Q60 49 65 57M38 67Q41 71 45 65Q49 71 52 67M43 63H47"/>
+  <path d="M20 65L26 66M63 66L69 65" stroke="#dc5266" stroke-width="5"/>
+  <path d="M19 46V53" stroke="#fff7d6" stroke-width="3.5"/>
+  <path fill="#ffcd68" stroke="#aa563b" stroke-width="2" d="M85 10L88 17L95 20L88 23L85 30L82 23L75 20L82 17Z"/>
+</svg>

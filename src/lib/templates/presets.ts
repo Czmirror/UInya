@@ -24,6 +24,15 @@ export interface UIPreset {
 
 export const uiPresets: UIPreset[] = [
   {
+    id: 'honey-bakery',
+    elements: [
+      { svgFile: '/templates/frames/cat-bakery-stall.svg', aspectHeight: 176 / 280, xRatio: 0.08, yRatio: 0.236, scaleRatio: 0.84, idPrefix: 'preset-bakery' },
+      { svgFile: '/parts/accents/accent-cat-toast.svg', aspectHeight: 1, xRatio: 0.183, yRatio: 0.455, scaleRatio: 0.214, idPrefix: 'preset-toast' },
+      { text: 'ねこ食パン', xRatio: 0.635, yRatio: 0.512, scaleRatio: 0.051, idPrefix: 'preset-text' },
+      { text: '120 G', xRatio: 0.635, yRatio: 0.629, scaleRatio: 0.054, idPrefix: 'preset-text' },
+    ],
+  },
+  {
     id: 'star-post-inbox',
     elements: [
       { svgFile: '/templates/buttons/cat-star-post.svg', aspectHeight: 128 / 280, xRatio: 0.08, yRatio: 0.308, scaleRatio: 0.84, idPrefix: 'preset-post' },

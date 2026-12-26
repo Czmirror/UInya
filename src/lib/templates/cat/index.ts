@@ -146,6 +146,11 @@ const adventureGauges: CatTemplate[] = [
 
 export const featuredTemplates: CatTemplate[] = [
   {
+    id: 'cat-bakery-stall', name: 'Honey Bakery Card', nameJa: 'はちみつベーカリーの商品カード',
+    category: 'frame', svgFile: '/templates/frames/cat-bakery-stall.svg',
+    thumbnail: '/templates/frames/cat-bakery-stall.svg', description: '',
+  },
+  {
     id: 'cat-star-post', name: 'Star Cat Inbox Button', nameJa: '星ねこの受信箱ボタン',
     category: 'button', svgFile: '/templates/buttons/cat-star-post.svg',
     thumbnail: '/templates/buttons/cat-star-post.svg', description: '',

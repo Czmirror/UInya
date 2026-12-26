@@ -1,0 +1,10 @@
+<!-- Puffy baker's toque with a honey band and a wheat sprig. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ffebca" stroke="#633326" stroke-width="4" d="M21 62C-10 54 5 12 31 23C36 2 68 4 72 23C100 14 107 58 79 62L76 83Q50 93 24 83Z"/>
+  <path fill="#fffaf0" d="M22 55C-2 47 12 14 33 26C39 4 67 7 70 26C93 16 103 51 77 55Q50 50 22 55Z"/>
+  <path d="M28 32C11 25 8 48 23 52M43 22Q48 16 55 19M32 46L37 63M51 42V61M70 46L64 63" stroke="#efcb98" stroke-width="4" fill="none"/>
+  <path fill="#ffbf60" stroke="#633326" stroke-width="4" d="M21 63Q50 55 79 63L77 84Q50 93 23 84Z"/>
+  <path d="M28 69L71 69M29 81L71 81" stroke="#fff3ba" stroke-width="3" stroke-dasharray="3 6"/>
+  <path d="M50 54Q59 46 63 58Q75 60 67 70Q72 82 58 80Q50 90 43 80Q30 82 34 70Q26 60 39 58Q41 47 50 54Z" fill="#ee776c" stroke="#633326" stroke-width="2.8"/>
+  <path d="M43 76L57 59M46 71Q39 69 41 62Q48 63 46 71M50 66Q49 58 54 57Q58 63 50 66M49 72Q55 66 61 70Q56 77 49 72" fill="#ffe395" stroke="#fff0b7" stroke-width="2.3"/>
+</svg>
