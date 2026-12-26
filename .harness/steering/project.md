@@ -13,6 +13,7 @@ UInyaは猫モチーフのゲームUI素材を作るSVGエディター。主な�
 - `static/templates/collections/` は素材棚で切り替えられる3つのSVGコレクションを保持する。
 - `static/templates/buttons/cat-cocoa-button.svg` と `static/parts/accents/` のカフェ素材、`static/silhouettes/cat-cocoa-hug.svg` は冬ねこのカフェセット。仕様と出典は `docs/specs/cozy-winter-cafe.md` にある。
 - `static/templates/frames/cat-trail-journal.svg`、`static/parts/accents/accent-cat-trail-compass.svg`、`static/silhouettes/cat-reading-map.svg`は足あと探しのクエスト素材。[仕様と出典](../../docs/specs/cat-trail-quest.md)を参照。
+- 星あつめのセーブ枠は `static/templates/frames/cat-moon-save.svg`。小びん、ヘアピン、星を抱く子猫と合わせた[仕様と出典](../../docs/specs/all-shelf-expansion.md)を参照。
 - `src/lib/templates/randomCatUi.ts` は現在の棚から生成する案を選ぶ。用途の選択肢もこのファイルで定義する。用途別生成の計画は `docs/work/generation-purpose/plan.md`、生成の操作と履歴の仕様は `docs/specs/generation-quality.md` にある。
 - `static/brand/` はエディターのマスコット画像を保持する。
 - `.harness/` は開発ルールと検証設定を保持する。

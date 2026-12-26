@@ -24,6 +24,14 @@ export interface UIPreset {
 
 export const uiPresets: UIPreset[] = [
   {
+    id: 'starlight-save',
+    elements: [
+      { svgFile: '/templates/frames/cat-moon-save.svg', aspectHeight: 128 / 280, xRatio: 0.08, yRatio: 0.308, scaleRatio: 0.84, idPrefix: 'preset-starlight' },
+      { text: 'セーブ 01', xRatio: 0.62, yRatio: 0.467, scaleRatio: 0.055, idPrefix: 'preset-text' },
+      { text: '星降る丘', xRatio: 0.62, yRatio: 0.554, scaleRatio: 0.041, idPrefix: 'preset-text' },
+    ],
+  },
+  {
     id: 'cat-trail-quest',
     elements: [
       { svgFile: '/templates/frames/cat-trail-journal.svg', aspectHeight: 158 / 256, xRatio: 0.12, yRatio: 0.27, scaleRatio: 0.76, idPrefix: 'preset-trail' },

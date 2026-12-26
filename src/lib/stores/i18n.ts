@@ -209,6 +209,8 @@ const dict = {
     'tplDesc.cat-icon-frame': 'キャラクターアイコン用の猫耳付き丸フレーム',
 
     // Preset names
+    'preset.starlight-save': '星空のセーブスロット',
+    'presetDesc.starlight-save': '三日月ねこの枠と編集できるセーブ番号・地名',
     'preset.cat-trail-quest': '足あと探しのクエスト',
     'presetDesc.cat-trail-quest': 'クエスト手帳と編集できる見出し・進捗',
     'preset.winter-cafe-menu': '冬ねこの休憩メニュー',
@@ -415,6 +417,8 @@ const dict = {
     'tplDesc.whisker-textbox': 'Text box decorated with cat whiskers',
     'tplDesc.cat-icon-frame': 'Round frame with cat ears for character icons',
 
+    'preset.starlight-save': 'Starlight Save Slot',
+    'presetDesc.starlight-save': 'Moon kitten frame with an editable slot number and location',
     'preset.cat-trail-quest': 'Pawprint Trail Quest',
     'presetDesc.cat-trail-quest': 'Quest journal with an editable title and progress counter',
     'preset.winter-cafe-menu': 'Winter Cat Cafe Menu',

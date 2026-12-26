@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor">
-  <!-- Crescent moon -->
-  <path d="M60,10 A38,38 0 1,0 60,90 A30,30 0 1,1 60,10Z"/>
-  <!-- Small stars -->
-  <circle cx="28" cy="25" r="2" opacity="0.5"/>
-  <circle cx="20" cy="42" r="1.5" opacity="0.35"/>
-  <circle cx="35" cy="15" r="1.2" opacity="0.3"/>
+<!-- Honey crescent and two small glints on the 100 by 100 part grid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round">
+  <path fill="#ffb14b" stroke="#743e33" stroke-width="4" d="M46 8Q52 8 48 13C17 48 58 84 89 59Q95 54 93 62C81 111 5 102 6 50Q7 14 46 8Z"/>
+  <path fill="#ffdb6e" d="M47 10C13 46 55 91 91 60C67 100 9 87 9 48Q11 16 47 10Z"/>
+  <path d="M30 23Q16 31 16 48M17 57L19 62" fill="none" stroke="#fff7c1" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#ffe28b" stroke="#743e33" stroke-width="3" d="M66 11Q69 26 83 29Q69 32 66 47Q63 32 49 29Q63 26 66 11ZM88 36L91 42L97 45L91 48L88 54L85 48L79 45L85 42Z"/>
 </svg>

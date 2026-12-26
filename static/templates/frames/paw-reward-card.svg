@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 180"><g stroke="#512d20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="27" width="232" height="141" rx="24" fill="#fff3d8"/><path fill="#f4ca8a" d="M12 55h232V41q0-14-24-14H36Q12 27 12 41Z"/><path fill="#e9a0ac" d="M104 34q0-13 24-22 24 9 24 22 0 12-24 7-24 5-24-7Z"/><g fill="#e9a0ac"><ellipse cx="99" cy="17" rx="7" ry="9"/><ellipse cx="119" cy="9" rx="6" ry="7"/><ellipse cx="137" cy="9" rx="6" ry="7"/><ellipse cx="157" cy="17" rx="7" ry="9"/></g></g><path fill="none" stroke="#efbd85" stroke-width="3" stroke-dasharray="4 5" d="M24 68v74q0 14 15 14h178q15 0 15-14V68"/></svg>
+<!-- A ribboned paw medal above the reward title and amount. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 180" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="9" y="30" width="238" height="145" rx="25" fill="#cf6861" stroke="#603440" stroke-width="4"/>
+  <rect x="9" y="25" width="238" height="144" rx="24" fill="#ffb69a" stroke="#603440" stroke-width="4"/>
+  <rect x="18" y="34" width="220" height="126" rx="17" fill="#fff8e4" stroke="#b55b58" stroke-width="2.5"/>
+  <path d="M39 42H217Q230 42 230 55V139Q230 152 217 152H39Q26 152 26 139V55Q26 42 39 42Z" fill="none" stroke="#efbd8f" stroke-width="2" stroke-dasharray="3 6"/>
+  <rect x="70" y="118" width="116" height="37" rx="18.5" fill="#ffdf95" stroke="#b86b47" stroke-width="2.5"/>
+  <path d="M78 132Q81 124 91 124H165" fill="none" stroke="#fff1c9" stroke-width="3"/>
+  <path fill="#fff8df" d="M88 130L94 137L88 143L82 137ZM168 130L174 137L168 143L162 137Z"/>
+  <path fill="#df686d" stroke="#603440" stroke-width="3.5" d="M111 41L81 55L56 54L66 39L55 23Q77 27 97 16L111 27ZM145 41L175 55L200 54L190 39L201 23Q179 27 159 16L145 27Z"/>
+  <path fill="#ff9791" stroke="#603440" stroke-width="3" d="M108 27Q76 5 75 19V50Q78 38 110 51ZM148 27Q180 5 181 19V50Q178 38 146 51Z"/>
+  <path d="M88 30L105 36M168 30L151 36" stroke="#c15162" stroke-width="3"/>
+  <circle cx="128" cy="36" r="32" fill="#ffca55" stroke="#603440" stroke-width="4"/>
+  <circle cx="128" cy="35" r="25" fill="#fff0ae" stroke="#d98441" stroke-width="2"/>
+  <g fill="#f38483" stroke="#763946" stroke-width="2.5">
+    <ellipse cx="113" cy="32" rx="4" ry="5"/>
+    <ellipse cx="122" cy="24" rx="4.2" ry="5.4"/>
+    <ellipse cx="134" cy="24" rx="4.2" ry="5.4"/>
+    <ellipse cx="143" cy="32" rx="4" ry="5"/>
+    <path d="M116 44Q128 23 140 44Q144 54 132 51Q128 49 124 51Q112 54 116 44Z"/>
+  </g>
+  <path fill="#ffcf63" stroke="#b4663c" stroke-width="2" d="M49 71Q51 82 60 84Q51 86 49 97Q47 86 38 84Q47 82 49 71ZM207 71Q209 82 218 84Q209 86 207 97Q205 86 196 84Q205 82 207 71Z"/>
+  <path fill="#f38982" d="M61 99L66 105L61 111L56 105ZM195 99L200 105L195 111L190 105Z"/>
+</svg>

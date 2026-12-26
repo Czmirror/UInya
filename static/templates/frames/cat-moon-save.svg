@@ -1,0 +1,31 @@
+<!-- Moon kitten medallion with an open panel for two save labels. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 128" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="32" y="18" width="243" height="100" rx="25" fill="#905678" stroke="#542f40" stroke-width="4"/>
+  <rect x="32" y="13" width="243" height="99" rx="24" fill="#ffcb67" stroke="#542f40" stroke-width="4"/>
+  <path d="M96 17H249Q269 17 271 36" fill="none" stroke="#fff3ae" stroke-width="4"/>
+  <rect x="42" y="22" width="224" height="81" rx="17" fill="#fffae7" stroke="#9c5452" stroke-width="2.5"/>
+  <path d="M121 68H171M189 68H239" fill="none" stroke="#ecb978" stroke-width="2"/>
+  <path fill="#e99a48" d="M180 63L185 68L180 73L175 68Z"/>
+  <path fill="#e79a63" d="M242 29Q243 37 250 38Q243 40 242 47Q240 40 234 38Q240 36 242 29ZM251 78Q252 83 257 84Q252 85 251 91Q250 85 245 84Q250 83 251 78Z"/>
+  <circle cx="61" cy="65" r="56" fill="#eda55b" stroke="#542f40" stroke-width="4"/>
+  <circle cx="61" cy="62" r="54" fill="#ffdf84" stroke="#542f40" stroke-width="3"/>
+  <circle cx="61" cy="62" r="47" fill="#695084" stroke="#884851" stroke-width="2.5"/>
+  <path fill="#ffed9b" d="M57 20L60 26L66 28L60 30L57 37L55 30L48 28L55 26ZM94 47L96 52L101 54L96 56L94 61L92 56L87 54L92 52Z"/>
+  <circle cx="71" cy="24" r="2" fill="#fff6d2"/>
+  <circle cx="95" cy="67" r="1.7" fill="#fff6d2"/>
+  <path fill="#fff2d6" stroke="#512d32" stroke-width="3" d="M34 62L38 40Q39 35 44 38L54 46Q62 43 69 46L80 39Q85 36 86 42L88 61Q96 83 64 85Q28 83 34 62Z"/>
+  <path fill="#f2a260" d="M36 62L39.5 41Q40 37 44 40L53 47Q50 60 36 62Z"/>
+  <path fill="#ad7371" d="M70 47L81 40Q84 39 84.5 43L86 57Q77 56 70 47Z"/>
+  <path fill="#f5908d" d="M41 50L42 42L48 47ZM76 47L82 43L83 50Z"/>
+  <path d="M45 60Q49 66 54 60M69 60Q73 66 78 60M58 68Q60 70 62 67Q64 70 66 68" fill="none" stroke="#512d32" stroke-width="2.6"/>
+  <path d="M60 65H64L62 67Z" fill="#512d32" stroke="#512d32" stroke-width="1.5"/>
+  <ellipse cx="46" cy="68" rx="5" ry="3" fill="#f5a19c"/>
+  <ellipse cx="80" cy="68" rx="5" ry="3" fill="#f5a19c"/>
+  <path fill="#ffbd4d" stroke="#512d32" stroke-width="3" d="M37 26Q41 24 39 29C17 75 62 94 96 73Q101 70 99 76C77 122 14 102 18 55Q19 36 37 26Z"/>
+  <path fill="#ffe584" d="M36 29C13 77 64 96 97 75C69 111 18 93 20 54Q21 39 36 29Z"/>
+  <path d="M26 44Q22 55 26 65M29 72L31 75" fill="none" stroke="#fffbd1" stroke-width="4"/>
+  <path fill="#fff2d6" stroke="#512d32" stroke-width="2.7" d="M43 77C43 69 57 69 57 78C57 86 43 85 43 77ZM69 79C69 71 83 70 83 78C83 86 69 87 69 79Z"/>
+  <path d="M48 79V82M74 80V83" stroke="#a56658" stroke-width="1.8"/>
+  <path d="M101 90V103" stroke="#542f40" stroke-width="3"/>
+  <path d="M101 98L105 105L113 107L107 113L108 121L101 117L94 121L95 113L89 107L97 105Z" fill="#ffce5d" stroke="#542f40" stroke-width="3"/>
+</svg>

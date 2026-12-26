@@ -1,0 +1,14 @@
+<!-- A gold barrette with a shooting star and three enamel trails. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ec9557" stroke="#572d39" stroke-width="4" d="M22 57Q56 60 85 32Q93 24 95 33C101 62 63 96 26 85Q5 82 22 57Z"/>
+  <path d="M39 81Q74 77 87 49" stroke="#fff1a3" stroke-width="4" fill="none"/>
+  <path fill="#f78d93" stroke="#572d39" stroke-width="3.5" d="M29 37Q64 44 84 19C91 11 96 18 93 28Q86 61 32 74Z"/>
+  <path fill="#ffda89" stroke="#572d39" stroke-width="3" d="M34 49Q73 47 92 22Q86 56 34 69Z"/>
+  <path fill="#fff4da" stroke="#572d39" stroke-width="3" d="M36 60Q73 54 92 31Q78 65 34 74Z"/>
+  <path fill="#e99445" stroke="#572d39" stroke-width="4" d="M21 41L24 26Q26 18 33 25L43 37L59 37Q68 38 62 46L52 58L57 73Q59 82 50 79L34 73L21 83Q14 88 14 79L15 62L5 53Q0 46 9 44Z"/>
+  <path fill="#ffda65" d="M23 43L26 27Q27 22 32 27L42 39H59Q64 39 60 44L47 55L52 71Q53 75 48 73L33 67L20 77Q16 80 17 75L18 60L7 51Q4 47 10 46Z"/>
+  <path d="M29 33L27 46L17 49" fill="none" stroke="#fff7bd" stroke-width="4"/>
+  <path d="M25 54V56M41 50V52M31 57Q35 61 37 55" fill="none" stroke="#572d39" stroke-width="3.5"/>
+  <path d="M23 61L26 60M43 56L46 55" stroke="#fa887d" stroke-width="3.5"/>
+  <path fill="#ffce5e" stroke="#915040" stroke-width="2.5" d="M56 9L59 17L67 20L59 23L56 31L53 23L45 20L53 17ZM82 70L84 76L90 78L84 80L82 86L80 80L74 78L80 76Z"/>
+</svg>
