@@ -1,0 +1,24 @@
+<!-- Supplies the editable quest journal frame in a 256 by 158 viewBox. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 158">
+  <g stroke="#294e43" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 29h200q14 0 14 14v89q0 14-14 14H28q-14 0-14-14V43q0-14 14-14Z" fill="#4e7860"/>
+    <path d="M28 22h200q14 0 14 14v89q0 14-14 14H28q-14 0-14-14V36q0-14 14-14Z" fill="#adc89a"/>
+    <path d="M73 32h151q8 0 8 8v80q0 8-8 8H73Z" fill="#fff1d0"/>
+    <path d="M73 22v117" fill="none"/>
+    <path d="M29 37l-2-21q0-4 4-2l9 7q5-2 11 0l9-7q4-2 4 2l-2 21q-1 11-17 11T29 37Z" fill="#f5c77e"/>
+    <path d="M37 33h.1m15 0h.1M42 38q3 4 6 0" fill="none" stroke-width="2.5"/>
+    <path d="M27 118c17-6 36-18 32-37" fill="none" stroke="#527a62" stroke-width="2" stroke-dasharray="2 5"/>
+  </g>
+  <g fill="#365e4e">
+    <path d="M39 94c-3 4-8 1-6-2 1-2 5-6 8-5 3 2 2 5-2 7Z"/>
+    <ellipse cx="31" cy="86" rx="2" ry="2.7" transform="rotate(-28 31 86)"/>
+    <ellipse cx="35" cy="82" rx="2" ry="2.7" transform="rotate(-20 35 82)"/>
+    <ellipse cx="41" cy="82" rx="2" ry="2.7" transform="rotate(18 41 82)"/>
+    <path d="M54 71c-3 4-8 1-6-2 1-2 5-6 8-5 3 2 2 5-2 7Z"/>
+    <ellipse cx="46" cy="63" rx="2" ry="2.7" transform="rotate(-28 46 63)"/>
+    <ellipse cx="50" cy="59" rx="2" ry="2.7" transform="rotate(-20 50 59)"/>
+    <ellipse cx="56" cy="59" rx="2" ry="2.7" transform="rotate(18 56 59)"/>
+  </g>
+  <path d="M88 45h34m70 0h24m-128 70h128" fill="none" stroke="#d6aa6c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M157 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#af7d45"/>
+</svg>

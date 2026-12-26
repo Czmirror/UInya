@@ -225,6 +225,69 @@ test('cozy winter cafe designs work across four shelves', async ({ page }) => {
   await checkDownloads(page);
 });
 
+test('the trail quest has four localized shelf designs and exports its editable layout', async ({ page }) => {
+  await page.getByRole('button', { name: 'アクセント', exact: true }).click();
+  await addPart(page, 'ねこ耳の探検コンパス', 1);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Cat-Ear Trail Compass', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: 'テンプレート', exact: true }).click();
+  await addPart(page, 'ねこ足あとのクエスト手帳', 2);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Cat Trail Journal', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: 'シルエット', exact: true }).click();
+  await page.getByRole('button', { name: 'クラシック', exact: true }).click();
+  await addPart(page, '地図を読む猫', 3);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Map-Reading Cat', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: '全消去', exact: true }).click();
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const quest = page.getByRole('button', { name: /^足あと探しのクエスト/ });
+  await expect(quest).toHaveAccessibleName(/編集できる見出し・進捗/);
+  await quest.click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+
+  const savedObjects = () => page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
+    return saved.canvas.fabricJson.objects.map(({ type, text }: { type: string; text?: string }) => ({ type, text }));
+  });
+  expect(await savedObjects()).toEqual([
+    { type: 'group' },
+    { type: 'i-text', text: '足あと探し' },
+    { type: 'i-text', text: '2 / 5' },
+  ]);
+  // The preset places progress at 57.5% across and 55.2% down the canvas.
+  const canvas = page.locator('canvas.upper-canvas');
+  const { width, height } = await canvas.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return { width: bounds.width, height: bounds.height };
+  });
+  await canvas.dblclick({ position: { x: width * 0.575, y: height * 0.552 } });
+  await expect(page.locator('textarea[data-fabric-hiddentextarea]')).toBeFocused();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.insertText('3 / 5');
+  await page.keyboard.press('Escape');
+  await expect.poll(async () => {
+    await objectCount(page);
+    return savedObjects();
+  }).toContainEqual({ type: 'i-text', text: '3 / 5' });
+
+  await test.info().attach('Trail quest editor canvas', {
+    body: await page.locator('canvas.lower-canvas').screenshot(), contentType: 'image/png'
+  });
+
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Pawprint Trail Quest/ }))
+    .toHaveAccessibleName(/editable title and progress counter/);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await checkDownloads(page);
+});
+
 test('generation clearly adds or replaces a colored design and survives undo', async ({ page }) => {
   const add = page.getByRole('button', { name: '別の案を追加', exact: true });
   const remake = page.getByRole('button', { name: '直前の案を作り直す', exact: true });

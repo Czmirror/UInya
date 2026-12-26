@@ -144,7 +144,12 @@ const adventureGauges: CatTemplate[] = [
   { id: 'paw-coin-counter', name: 'Paw Coin Counter', nameJa: '肉球コインカウンター', category: 'gauge', svgFile: '/templates/gauges/paw-coin-counter.svg', thumbnail: '/templates/gauges/paw-coin-counter.svg', description: '' },
 ];
 
-export const featuredTemplates = [
+export const featuredTemplates: CatTemplate[] = [
+  {
+    id: 'cat-trail-journal', name: 'Cat Trail Journal', nameJa: 'ねこ足あとのクエスト手帳',
+    category: 'frame', svgFile: '/templates/frames/cat-trail-journal.svg',
+    thumbnail: '/templates/frames/cat-trail-journal.svg', description: '',
+  },
   ...adventureGauges,
   ...holidayTemplates,
   christmasWreath,

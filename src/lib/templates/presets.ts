@@ -24,6 +24,14 @@ export interface UIPreset {
 
 export const uiPresets: UIPreset[] = [
   {
+    id: 'cat-trail-quest',
+    elements: [
+      { svgFile: '/templates/frames/cat-trail-journal.svg', aspectHeight: 158 / 256, xRatio: 0.12, yRatio: 0.27, scaleRatio: 0.76, idPrefix: 'preset-trail' },
+      { text: '足あと探し', xRatio: 0.575, yRatio: 0.475, scaleRatio: 0.047, idPrefix: 'preset-text' },
+      { text: '2 / 5', xRatio: 0.575, yRatio: 0.552, scaleRatio: 0.037, idPrefix: 'preset-text' },
+    ],
+  },
+  {
     id: 'winter-cafe-menu',
     elements: [
       { svgFile: '/templates/buttons/cat-cocoa-button.svg', aspectHeight: 180 / 256, xRatio: 0.1, yRatio: 0.18, scaleRatio: 0.8, idPrefix: 'preset-cafe' },
