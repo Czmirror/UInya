@@ -13,7 +13,14 @@
   import { generateRandomLayout } from '$lib/templates/randomCatUi';
   import type { RandomResult, GenerationPurpose, GeneratedPurpose } from '$lib/templates/randomCatUi';
 
-  const dispatch = createEventDispatcher<{ ready: void; backgroundChange: string; generationChange: { busy: boolean; canRegenerate: boolean; purpose: GeneratedPurpose | null }; generationError: void }>();
+  const dispatch = createEventDispatcher<{
+    assetSelect: string;
+    generated: { id: string; replace: boolean };
+    ready: void;
+    backgroundChange: string;
+    generationChange: { busy: boolean; canRegenerate: boolean; purpose: GeneratedPurpose | null };
+    generationError: void;
+  }>();
 
   // スナップ閾値（px）— 調整しやすいよう定数化
   const SNAP_THRESHOLD = 8;
@@ -663,6 +670,7 @@
 
   export async function loadTemplate(template: CatTemplate) {
     if (!canvas || !fabricModule) return;
+    dispatch('assetSelect', template.id);
     const { fabric } = fabricModule;
 
     try {
@@ -706,6 +714,7 @@
   /** 新規猫パーツ規格: viewBox 0 0 100 100 のSVGをキャンバスに配置 */
   export async function loadPart(part: CatPart) {
     if (!canvas || !fabricModule) return;
+    dispatch('assetSelect', part.id);
     const { fabric } = fabricModule;
 
     try {
@@ -753,6 +762,7 @@
   /** シルエットSVGをキャンバスに配置（パーツと同じ方式） */
   export async function loadSilhouette(sil: CatSilhouette) {
     if (!canvas || !fabricModule) return;
+    dispatch('assetSelect', sil.id);
     const { fabric } = fabricModule;
 
     try {
@@ -796,6 +806,7 @@
   /** 用途別UIプリセットをキャンバスへ追加 */
   export async function createPreset(preset: UIPreset) {
     if (!canvas || !fabricModule || generationBusy || isBatchOperation || isRestoring) return;
+    dispatch('assetSelect', preset.id);
     const { fabric } = fabricModule;
     const canvasW = canvas.getWidth();
     const canvasH = canvas.getHeight();
@@ -1093,6 +1104,7 @@
         isBatchOperation = false;
       }
       saveState();
+      dispatch('generated', { id: result.variantId, replace });
     } catch {
       if (epoch === generationEpoch) dispatch('generationError');
     } finally {

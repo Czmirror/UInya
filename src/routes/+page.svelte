@@ -1,5 +1,7 @@
 <!-- Connects the editor panels to the canvas and handles asset downloads. -->
 <script lang="ts">
+  import AnalyticsNotice from '$lib/components/AnalyticsNotice.svelte';
+  import { record } from '$lib/analytics/ga';
   import TemplatePanel from '$lib/components/TemplatePanel/TemplatePanel.svelte';
   import type { GeneratedPurpose } from '$lib/templates/randomCatUi';
   import Toolbar from '$lib/components/Toolbar/Toolbar.svelte';
@@ -16,6 +18,7 @@
   import { DEFAULT_ARTBOARD_COLOR } from '$lib/stores/editorStore';
   import HeaderLogo from '$lib/components/HeaderLogo.svelte';
 
+  let analyticsNotice: AnalyticsNotice;
   let fabricCanvas: FabricCanvas;
   let toolbar: Toolbar;
   let generationBusy = false;
@@ -54,6 +57,7 @@
     if (!svgStr) return;
     const blob = new Blob([svgStr], { type: 'image/svg+xml' });
     downloadBlob(blob, 'uinya-export.svg');
+    record('export_svg');
   }
 
   function handleExportPng() {
@@ -64,6 +68,7 @@
     link.href = dataUrl;
     link.download = 'uinya-export.png';
     link.click();
+    record('export_png');
   }
 
   function handleSaveCanvas() {
@@ -133,6 +138,7 @@
     />
     </div>
   </header>
+  <AnalyticsNotice bind:this={analyticsNotice} language={$locale} />
 
   <!-- ツールバー -->
   <Toolbar
@@ -171,7 +177,10 @@
     <TemplatePanel {generationBusy} on:select={handleTemplateSelect} on:selectPart={handlePartSelect} on:selectPreset={handlePresetSelect} on:selectSilhouette={handleSilhouetteSelect} />
 
     <!-- 中央: キャンバスエディタ -->
-    <FabricCanvas bind:this={fabricCanvas} on:backgroundChange={(e) => backgroundColor = e.detail}
+    <FabricCanvas bind:this={fabricCanvas}
+      on:assetSelect={(e) => record('asset_select', e.detail)}
+      on:generated={(e) => record(e.detail.replace ? 'design_remake' : 'design_generate', e.detail.id)}
+      on:backgroundChange={(e) => backgroundColor = e.detail}
       on:generationChange={(e) => { generationBusy = e.detail.busy; canRegenerate = e.detail.canRegenerate; lastGenerationPurpose = e.detail.purpose; }}
       on:generationError={() => toolbar?.showToast($t.generationFailed)} />
 
@@ -188,6 +197,9 @@
     <span>·</span>
     <span class="text-editor-muted">Generated images are free to use, including commercial use.</span>
     <a href="{base}/{$locale === 'en' ? 'en/' : ''}christmas/" target="_blank" rel="noopener noreferrer" class="font-bold text-editor-focus underline underline-offset-2">{$locale === 'ja' ? '冬のねこ素材特集（別タブ）' : 'Winter cat collection (new tab)'}</a>
+    <button class="font-bold text-editor-focus underline underline-offset-2" on:click={(event) => analyticsNotice.open(event.currentTarget)}>
+      {$locale === 'ja' ? 'アクセス解析の設定' : 'Analytics settings'}
+    </button>
     <details class="relative">
       <summary class="cursor-pointer text-editor-focus">UInyaについて</summary>
       <div class="absolute bottom-full right-0 z-50 mb-2 w-72 rounded-xl border border-editor-line bg-editor-panel p-4 shadow-lg">

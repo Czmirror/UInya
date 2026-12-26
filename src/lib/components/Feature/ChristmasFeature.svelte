@@ -1,8 +1,10 @@
 <!-- Displays the static bilingual winter collection using the same SVG assets as the editor. -->
 <script lang="ts">
+  import AnalyticsNotice from '$lib/components/AnalyticsNotice.svelte';
   import { base } from '$app/paths';
   import { winterAssets, featureCopy, type FeatureLanguage } from '$lib/content/christmasFeature';
   import PresetArtwork from '$lib/components/TemplatePanel/PresetArtwork.svelte';
+  let analyticsNotice: AnalyticsNotice;
   export let language: FeatureLanguage;
   $: copy = featureCopy[language];
   $: canonical = `https://czmirror.github.io/UInya/${language === 'en' ? 'en/' : ''}christmas/`;
@@ -40,6 +42,7 @@
       </nav>
     </div>
   </header>
+  <AnalyticsNotice bind:this={analyticsNotice} language={language} />
   <main id="content" class="mx-auto max-w-6xl px-6">
     <section class="grid items-center gap-10 py-14 md:grid-cols-2 md:py-20" aria-labelledby="feature-title">
       <div>
@@ -129,6 +132,9 @@
   <footer class="border-t border-editor-line bg-editor-panel px-6 py-6">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 text-sm text-editor-muted">
       <a href="{base}/" class="flex items-center gap-3 font-bold"><img src="{base}/brand/sleeping-cat.png" width="60" height="40" alt="" class="h-10 w-auto" />UInya · {copy.footer}</a>
+      <button class="font-bold text-editor-focus underline underline-offset-2" on:click={(event) => analyticsNotice.open(event.currentTarget)}>
+        {language === 'ja' ? 'アクセス解析の設定' : 'Analytics settings'}
+      </button>
       <a href="https://github.com/Czmirror/UInya/blob/main/LICENSE" class="underline underline-offset-4">© 2026 Cz_mirror · MIT License</a>
     </div>
   </footer>
