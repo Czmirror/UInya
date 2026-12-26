@@ -1,5 +1,5 @@
 <!-- Mint teacup with a kitten peeking out of the foam and a matching saucer. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linejoin="round" stroke-linecap="round">
   <path fill="none" stroke="#b66a48" stroke-width="3" d="M15 33C5 26 20 23 13 15M74 30C64 23 79 19 73 12"/>
   <path fill="#91c3a1" stroke="#54362c" stroke-width="4" fill-rule="evenodd" d="M70 40C105 29 104 75 69 71ZM74 50C91 42 92 61 74 63Z"/>
   <ellipse cx="44" cy="81" rx="40" ry="10" fill="#b2ddbd" stroke="#54362c" stroke-width="3.6"/>
