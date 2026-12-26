@@ -316,7 +316,14 @@ test('quest shelf previews and toolbar hints fit a narrow viewport', async ({ pa
     await page.getByRole('combobox', { name: language === 'ja' ? '追加する素材' : 'Artwork to add' }).focus();
     await page.keyboard.press('Tab');
     await expect(add).toBeFocused();
-    await expect(add.locator('#generation-add-help')).toBeInViewport({ ratio: 1 });
+    const hint = add.locator('#generation-add-help');
+    await expect(hint).toBeInViewport({ ratio: 1 });
+    const redo = page.getByRole('button', { name: language === 'ja' ? 'やり直す' : 'Redo', exact: true });
+    await redo.hover();
+    await expect(hint).toBeVisible();
+    await expect(redo.locator('.tooltip')).toBeHidden();
+    await add.press('Shift+Tab');
+    await expect(redo.locator('.tooltip')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
   }
 });
