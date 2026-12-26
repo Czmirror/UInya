@@ -1,0 +1,44 @@
+<!-- Supplies the editable quest journal frame in a 256 by 158 viewBox. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 158">
+  <g stroke="#294e43" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <rect x="10" y="25" width="236" height="122" rx="15" fill="#436e56"/>
+    <rect x="17" y="26" width="224" height="115" rx="12" fill="#edc68c" stroke-width="2.5"/>
+    <rect x="10" y="20" width="236" height="115" rx="15" fill="#7eae85"/>
+    <path d="M22 26H75V129H22Q16 129 16 122V33Q16 26 22 26Z" fill="#b8d9a1" stroke="none"/>
+    <path d="M74 20V135M68 26V129" fill="none" stroke-width="2"/>
+    <path d="M80 27H226Q238 27 238 39V116Q238 128 226 128H80Z" fill="#ffdf9f" stroke-width="2"/>
+    <path d="M81 28H226Q237 28 237 39V116Q237 127 226 127H81Q86 78 81 28Z" fill="#fff5d9" stroke="none"/>
+    <path d="M205 18H223V51L214 44L205 51Z" fill="#e87358" stroke-width="2.5"/>
+    <path d="M210 23V38" stroke="#ffb589" stroke-width="2"/>
+  </g>
+  <g fill="#bc7941">
+    <path d="M153 35L156 42L163 45L156 48L153 55L150 48L143 45L150 42Z"/>
+    <path d="M111 45H134M172 45H195M99 116H207" stroke="#e2b470" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="137" cy="45" r="1.5"/>
+    <circle cx="169" cy="45" r="1.5"/>
+  </g>
+  <rect x="120" y="84" width="66" height="22" rx="11" fill="#ffdfa3"/>
+  <path d="M111 98Q101 99 97 90Q107 89 111 98ZM114 95Q106 91 109 84Q116 87 114 95ZM195 98Q205 99 209 90Q199 89 195 98ZM192 95Q200 91 197 84Q190 87 192 95Z" fill="#699474"/>
+  <g stroke="#523126" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 32L17 10Q17 5 22 8L36 17Q44 15 52 17L65 8Q70 5 70 11L71 32C83 54 64 61 44 61S5 54 16 32Z" fill="#fff4d9" stroke-width="3.5"/>
+    <path d="M18 32L19 10L35 20Q34 34 15 39Z" fill="#f6aa53" stroke="none"/>
+    <path d="M51 19L54 18L68 10L69 33L71 38Q54 36 51 19Z" fill="#77514a" stroke="none"/>
+    <path d="M22 26L22 15L30 21ZM65 26L65 15L57 21Z" fill="#f38c79" stroke="none"/>
+    <path d="M26 37Q30 30 34 37M53 37Q57 30 61 37M38 42Q40 47 44 42Q48 47 50 42M44 42V40" fill="none" stroke-width="2.7"/>
+    <path d="M41 38Q44 37 47 38Q44 43 41 38Z" fill="#523126" stroke="none"/>
+    <path d="M23 43H28M59 43H64" stroke="#f29384" stroke-width="4"/>
+    <path d="M9 42L17 43M12 51L19 48M71 43L79 42M69 48L76 51" fill="none" stroke-width="2.4"/>
+    <path d="M19 58C19 45 37 45 37 58Q37 64 28 64T19 58ZM50 58C50 45 68 45 68 58Q68 64 59 64T50 58Z" fill="#fff4d9" stroke-width="2.7"/>
+    <path d="M25 58V62M31 58V62M56 58V62M62 58V62" stroke-width="1.7"/>
+  </g>
+  <g fill="#396953">
+    <path d="M37 83Q38 75 44 79L49 82Q52 88 47 88Q42 86 38 89Q34 89 37 83Z"/>
+    <circle cx="33" cy="79" r="2.6"/><circle cx="38" cy="73" r="2.8"/>
+    <circle cx="45" cy="72" r="2.8"/><circle cx="51" cy="76" r="2.6"/>
+    <path d="M25 104Q27 96 33 100L37 104Q40 111 34 110Q30 108 26 110Q20 110 25 104Z"/>
+    <circle cx="21" cy="99" r="2.6"/><circle cx="26" cy="93" r="2.8"/>
+    <circle cx="33" cy="94" r="2.8"/><circle cx="39" cy="98" r="2.6"/>
+    <path d="M29 117Q37 123 46 116" fill="none" stroke="#396953" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  </g>
+  <path d="M50 105L60 115M60 105L50 115" fill="none" stroke="#b54e37" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

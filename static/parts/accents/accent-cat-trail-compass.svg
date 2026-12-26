@@ -1,0 +1,20 @@
+<!-- Supplies a compass accent in the shared 100 by 100 part viewBox. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g stroke="#294e43" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="13" r="8" fill="#ffce72"/>
+    <circle cx="50" cy="13" r="3.5" fill="#294e43" stroke="none"/>
+    <path d="M20 32L19 12Q19 7 24 10L39 19Q50 16 61 19L76 10Q81 7 81 12L80 32A38 38 0 1 1 20 32Z" fill="#d68e48"/>
+    <path d="M21 33L21 11L39 21Q50 18 61 21L79 11V33A35 35 0 1 1 21 33Z" fill="#ffd481" stroke="none"/>
+    <path d="M25 27L25 17L34 22ZM75 27V17L66 22Z" fill="#d4694e" stroke="none"/>
+    <path d="M20 40Q26 28 41 24M67 25L71 28" fill="none" stroke="#fff1bb" stroke-width="3"/>
+    <circle cx="50" cy="54" r="30" fill="#416d5a" stroke-width="2.5"/>
+    <circle cx="50" cy="54" r="25.5" fill="#fff3cd" stroke="none"/>
+    <path d="M50 31V36M73 54H68M50 77V72M27 54H32M34 38L36 40M66 70L64 68" fill="none" stroke-width="2.5"/>
+    <path d="M50 38L54 50L66 54L54 58L50 70L46 58L34 54L46 50Z" fill="#f1c078" stroke="none"/>
+    <path d="M65 38L57 61L35 70L43 47Z" fill="#77b69e" stroke-width="2.8"/>
+    <path d="M65 38L57 61L43 47Z" fill="#f26a53" stroke-width="2.8"/>
+    <path d="M50 54L63 40L56 58Z" fill="#bd4534" stroke="none"/>
+    <circle cx="50" cy="54" r="4.5" fill="#ffdb83" stroke-width="2.5"/>
+    <circle cx="49" cy="53" r="1.5" fill="#fff8d6" stroke="none"/>
+  </g>
+</svg>

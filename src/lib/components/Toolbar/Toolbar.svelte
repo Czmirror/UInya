@@ -51,7 +51,7 @@
   }
 </script>
 
-<div class="[&_button:disabled]:opacity-40 [&_button:disabled]:cursor-not-allowed flex flex-wrap shrink-0 items-center gap-x-1 gap-y-2 px-3 py-2 bg-editor-panel border-b border-editor-line">
+<div class="toolbar [&_button:disabled]:opacity-40 [&_button:disabled]:cursor-not-allowed flex flex-wrap shrink-0 items-center gap-x-1 gap-y-2 px-3 py-2 bg-editor-panel border-b border-editor-line">
   <!-- 図形追加ツール -->
   <div class="flex items-center gap-1 shrink-0 border-r border-editor-line pr-2">
     <span class="text-editor-muted text-xs mr-1 whitespace-nowrap">{$t.add}</span>
@@ -408,15 +408,25 @@
     @apply p-1.5 rounded-lg text-editor-muted hover:text-editor-ink hover:bg-editor-card transition-colors relative;
   }
   .tooltip {
-    @apply invisible absolute left-1/2 -translate-x-1/2 top-full mt-2
+    @apply hidden absolute left-1/2 -translate-x-1/2 top-full mt-2
       px-2 py-1 rounded text-xs whitespace-nowrap z-50
       bg-editor-ink text-editor-paper pointer-events-none;
   }
-  button:hover .tooltip,
-  button:focus-visible .tooltip,
-  .tool-btn:hover .tooltip,
-  .tool-btn:focus-visible .tooltip {
-    @apply visible;
+  button:focus-visible .tooltip {
+    @apply block;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover .tooltip {
+      @apply block;
+    }
+  }
+  @media (max-width: 639px) {
+    .toolbar:has(button:focus-visible .tooltip) button:not(:focus-visible) .tooltip {
+      @apply hidden;
+    }
+    .tooltip {
+      @apply fixed inset-x-3 bottom-3 top-auto mx-auto w-fit max-w-[90vw] translate-x-0 whitespace-normal;
+    }
   }
   @keyframes fade-in {
     from { opacity: 0; transform: translate(-50%, -8px); }

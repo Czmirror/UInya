@@ -35,6 +35,19 @@
     activeCategory = id as TemplateCategory | 'all';
   }
 
+  // Shelf labels sit inside the artwork. Crop the surrounding canvas only for a single frame.
+  function shelfViewBox(preset: UIPreset): string {
+    const frames = preset.elements.filter(element => 'svgFile' in element);
+    if (frames.length !== 1) return '0 0 512 512';
+    const frame = frames[0];
+    const padding = 16;
+    const width = frame.scaleRatio * 512;
+    return [
+      frame.xRatio * 512 - padding, frame.yRatio * 512 - padding,
+      width + 2 * padding, width * frame.aspectHeight + 2 * padding
+    ].join(' ');
+  }
+
   function lookup(d: Record<string, string>, key: string, fallback: string): string {
     return d[key] ?? fallback;
   }
@@ -91,16 +104,16 @@
     <div class="grid flex-1 auto-rows-max grid-cols-2 gap-2.5 overflow-y-auto p-3">
       {#each uiPresets as preset (preset.id)}
         <button
-          class="w-full rounded-xl overflow-hidden bg-editor-card border border-editor-line
-            hover:border-editor-focus/60 transition-all group text-left"
+          class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-editor-line bg-editor-panel
+            text-center shadow-sm transition-colors hover:border-editor-focus focus-visible:outline-offset-[-3px]"
           disabled={generationBusy}
           class:opacity-40={generationBusy}
           class:cursor-not-allowed={generationBusy}
           on:click={() => dispatch('selectPreset', preset)}
         >
-          <PresetArtwork {preset} viewBox="0 50 512 412" className="block h-24 w-full bg-editor-paper" />
-          <div class="px-2 py-2 text-center">
-            <p class="text-editor-ink font-semibold text-sm">{lookup(dict, `preset.${preset.id}`, preset.id)}</p>
+          <PresetArtwork {preset} viewBox={shelfViewBox(preset)} className="block h-24 w-full shrink-0 bg-gradient-to-b from-editor-paper to-editor-panel" />
+          <div class="w-full px-2 pb-3 pt-1 text-balance">
+            <p class="break-words text-[13px] font-semibold leading-snug text-editor-ink">{lookup(dict, `preset.${preset.id}`, preset.id)}</p>
             <p class="text-editor-muted text-xs mt-1 leading-tight">{lookup(dict, `presetDesc.${preset.id}`, '')}</p>
           </div>
         </button>

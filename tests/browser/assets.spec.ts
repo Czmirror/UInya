@@ -69,6 +69,7 @@ async function checkDownloads(page: Page) {
   const header = new DataView(png.buffer, png.byteOffset, png.byteLength);
   expect(header.getUint32(16)).toBe(511);
   expect(header.getUint32(20)).toBe(129);
+  return svg;
 }
 
 test.beforeEach(async ({ page, baseURL }) => {
@@ -223,6 +224,108 @@ test('cozy winter cafe designs work across four shelves', async ({ page }) => {
   await expect.poll(() => objectCount(page)).toBe(8);
   await test.info().attach('Winter cafe canvas', { body: await page.screenshot(), contentType: 'image/png' });
   await checkDownloads(page);
+});
+
+test('the trail quest has four localized shelf designs and exports its editable layout', async ({ page }) => {
+  await page.getByRole('button', { name: 'アクセント', exact: true }).click();
+  await addPart(page, 'ねこ耳の探検コンパス', 1);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Cat-Ear Trail Compass', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: 'テンプレート', exact: true }).click();
+  await addPart(page, 'ねこ足あとのクエスト手帳', 2);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Cat Trail Journal', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: 'シルエット', exact: true }).click();
+  await page.getByRole('button', { name: 'クラシック', exact: true }).click();
+  await addPart(page, '地図を読む猫', 3);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Map-Reading Cat', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+
+  await page.getByRole('button', { name: '全消去', exact: true }).click();
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const quest = page.getByRole('button', { name: /^足あと探しのクエスト/ });
+  await expect(quest).toHaveAccessibleName(/編集できる見出し・進捗/);
+  await quest.click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+
+  const savedObjects = () => page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
+    return saved.canvas.fabricJson.objects.map(({ type, text }: { type: string; text?: string }) => ({ type, text }));
+  });
+  expect(await savedObjects()).toEqual([
+    { type: 'group' },
+    { type: 'i-text', text: '足あと探し' },
+    { type: 'i-text', text: '2 / 5' },
+  ]);
+  // The preset places progress at 57.5% across and 55.2% down the canvas.
+  const canvas = page.locator('canvas.upper-canvas');
+  const { width, height } = await canvas.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return { width: bounds.width, height: bounds.height };
+  });
+  await canvas.dblclick({ position: { x: width * 0.575, y: height * 0.552 } });
+  await expect(page.locator('textarea[data-fabric-hiddentextarea]')).toBeFocused();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.insertText('3 / 5');
+  await page.keyboard.press('Escape');
+  await expect.poll(async () => {
+    await objectCount(page);
+    return savedObjects();
+  }).toContainEqual({ type: 'i-text', text: '3 / 5' });
+
+  await test.info().attach('Trail quest editor canvas', {
+    body: await page.locator('canvas.lower-canvas').screenshot(), contentType: 'image/png'
+  });
+
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Pawprint Trail Quest/ }))
+    .toHaveAccessibleName(/editable title and progress counter/);
+  await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+  const svg = await checkDownloads(page);
+  expect(svg).toContain('足あと探し');
+  expect(svg).toContain('3 / 5');
+});
+
+test('quest shelf previews and toolbar hints fit a narrow viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 830 });
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const quest = page.getByRole('button', { name: /^足あと探しのクエスト/ });
+  const previews = page.locator('aside button > svg:has(image)');
+  expect(await previews.count()).toBeGreaterThan(1);
+  await expect(quest.locator('svg image')).toBeVisible();
+  const image = await quest.locator('svg image').boundingBox();
+  expect(image?.width).toBeGreaterThan(110);
+  const cropped = await previews.evaluateAll(items => items.flatMap(svg => {
+    const card = svg.getBoundingClientRect();
+    return [...svg.querySelectorAll('image, text')].filter(child => {
+      const box = child.getBoundingClientRect();
+      return box.left < card.left - 1 || box.right > card.right + 1 ||
+        box.top < card.top - 1 || box.bottom > card.bottom + 1;
+    }).map(child => child.getAttribute('href') ?? child.textContent);
+  }));
+  expect(cropped).toEqual([]);
+  for (const language of ['ja', 'en']) {
+    if (language === 'en') await page.getByRole('button', { name: 'JA EN', exact: true }).click();
+    const add = page.getByRole('button', { name: language === 'ja' ? '別の案を追加' : 'Add another design', exact: true });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+    await page.getByRole('combobox', { name: language === 'ja' ? '追加する素材' : 'Artwork to add' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(add).toBeFocused();
+    const hint = add.locator('#generation-add-help');
+    await expect(hint).toBeInViewport({ ratio: 1 });
+    const redo = page.getByRole('button', { name: language === 'ja' ? 'やり直す' : 'Redo', exact: true });
+    await redo.hover();
+    await expect(hint).toBeVisible();
+    await expect(redo.locator('.tooltip')).toBeHidden();
+    await add.press('Shift+Tab');
+    await expect(redo.locator('.tooltip')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  }
 });
 
 test('generation clearly adds or replaces a colored design and survives undo', async ({ page }) => {
