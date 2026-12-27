@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <g stroke="#512d20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
-    <path fill="none" d="M37 28q0-13 13-13t13 13" />
-    <path fill="#e9a83b" d="M24 65q8-9 8-23 0-18 18-18t18 18q0 14 8 23l-5 6H29Z" />
-    <path fill="#f7e8c8" d="M29 65h42q-2 12-21 12T29 65Z" />
-    <path fill="#e8a0a0" d="M43 77q7 5 14 0l-2 7q-5 5-10 0Z" />
-    <circle fill="#e9a83b" cx="50" cy="84" r="5" />
-  </g>
-  <path fill="none" stroke="#f7e8c8" stroke-linecap="round" stroke-width="3" d="M40 37q-2 10-3 18" />
+<!-- Honey bell with a plum-red bow, glossy rim and a swinging clapper. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#562c22" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <circle cx="50" cy="76" r="11" fill="#f19539"/>
+  <path fill="#ffbd47" d="M19 67Q27 57 27 45C27 14 73 14 73 45Q73 57 81 67Z"/>
+  <path fill="#ffdf76" stroke="none" d="M29 56Q36 27 59 31Q67 34 68 47Q56 62 29 56Z"/>
+  <path d="M36 47Q37 40 43 38" fill="none" stroke="#fffbe2" stroke-width="5"/>
+  <path d="M23 63Q50 59 77 63C87 64 87 76 77 76H23C13 76 13 64 23 63Z" fill="#ffe079"/>
+  <path d="M25 68L43 67" stroke="#fff9d8" stroke-width="3"/>
+  <path fill="#fa776d" d="M50 20C28 2 18 12 25 29Q28 36 50 25Q72 36 75 29C82 12 72 2 50 20Z"/>
+  <path d="M34 21L43 23M66 21L57 23" stroke="#b64249" stroke-width="3"/>
+  <circle cx="50" cy="23" r="8" fill="#ffe47d"/>
+  <path d="M80 39L85 35M83 49H91M20 39L15 35M17 49H9" stroke="#cf7639" stroke-width="3.5"/>
 </svg>

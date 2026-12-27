@@ -1,0 +1,12 @@
+<!-- Vermilion daruma kitten with gold whiskers and a painted flower. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f36556" stroke="#572d25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 32L15 11Q15 5 21 8L34 16Q50 11 66 16L79 8Q85 5 85 11L86 32C103 63 90 94 66 94H34C10 94 -3 63 14 32Z"/>
+  <path d="M12 64Q50 106 88 64Q84 91 65 91H35Q16 91 12 64" fill="#d24341" stroke="none"/>
+  <path fill="#ffc66e" stroke="none" d="M21 15L22 26L29 21ZM79 15L78 26L71 21Z"/>
+  <path fill="#fff4d8" stroke-width="3" d="M17 43C17 16 83 16 83 43C83 72 17 72 17 43Z"/>
+  <path d="M28 36L35 33M72 36L65 33M32 42V45M68 42V45M44 47Q47 52 50 47Q53 52 56 47" fill="none" stroke-width="3.5"/>
+  <path d="M27 51H33M67 51H73" stroke="#ff9783"/>
+  <path d="M19 66L25 75M28 66L34 79M81 66L75 75M72 66L66 79" stroke="#ffda79"/>
+  <path fill="#ffdc75" stroke="#973a2f" stroke-width="2" d="M44 72C44 64 56 64 56 72C65 70 65 81 57 81C60 90 50 90 50 85C45 92 37 87 42 81C33 80 36 69 44 72Z"/>
+  <circle cx="50" cy="77" r="3" fill="#ed6655" stroke="none"/>
+</svg>
