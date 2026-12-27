@@ -1,0 +1,21 @@
+<!-- Wooden ema with a knotted cord, plum blossoms and space for a fortune. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 172" stroke="#582b23" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+  <path fill="#be6645" d="M6 70Q6 60 16 57L132 22Q140 19 148 22L264 57Q274 60 274 70V151Q274 166 258 166H22Q6 166 6 151Z"/>
+  <path fill="#ffcd86" d="M6 62Q6 52 16 49L132 14Q140 11 148 14L264 49Q274 52 274 62V142Q274 157 258 157H22Q6 157 6 142Z"/>
+  <path fill="#fff2ce" stroke="#d88a49" stroke-width="2.5" d="M15 65Q15 59 21 57L140 22L259 57Q265 59 265 65V139Q265 148 256 148H24Q15 148 15 139Z"/>
+  <path d="M25 66L97 45M184 45L255 66M24 139H42M232 139H255" fill="none" stroke="#f2ba71" stroke-width="3"/>
+  <circle cx="140" cy="35" r="7" fill="#a05b39"/>
+  <path d="M140 21C99 45 107 -13 140 18C173 -13 181 45 140 21M140 20L119 43M140 20L161 43" stroke-width="10" fill="none"/>
+  <path d="M140 21C99 45 107 -13 140 18C173 -13 181 45 140 21M140 20L119 43M140 20L161 43" stroke="#ed635a" stroke-width="5" fill="none"/>
+  <circle cx="140" cy="20" r="7" fill="#ffcf59" stroke-width="3"/>
+  <circle cx="69" cy="98" r="45" fill="#ffded0" stroke="#db846a" stroke-width="2"/>
+  <circle cx="69" cy="98" r="40" fill="none" stroke="#fffaf0" stroke-width="2.5" stroke-dasharray="3 6"/>
+  <rect x="125" y="89" width="124" height="46" rx="14" fill="#ffb395" stroke="#a64938" stroke-width="3"/>
+  <rect x="131" y="95" width="112" height="34" rx="10" fill="#fff7df" stroke="none"/>
+  <path d="M143 105L147 112L143 119L139 112ZM231 105L235 112L231 119L227 112Z" stroke="none" fill="#e19142"/>
+  <g fill="#fd887c" stroke="#a74838" stroke-width="2">
+    <path d="M121 66C113 59 122 51 128 59C134 50 144 58 136 66C147 70 140 81 131 75C131 86 117 83 121 73C110 77 108 64 121 66Z"/>
+    <path d="M244 128C236 121 245 113 251 121C257 112 267 120 259 128C270 132 263 143 254 137C254 148 240 145 244 135C233 139 231 126 244 128Z"/>
+  </g>
+  <path d="M127 67H128M250 129H251" stroke="#ffe698" stroke-width="7"/>
+</svg>

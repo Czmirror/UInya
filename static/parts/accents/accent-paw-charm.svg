@@ -1,0 +1,11 @@
+<!-- Brocade charm with a knotted loop and a paw medallion. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#552c2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="none" d="M50 30C17 -3 83 -3 50 30Z"/>
+  <path fill="#c94b59" d="M19 37L33 22H67L81 37V88Q81 94 75 94H25Q19 94 19 88Z"/>
+  <path fill="#fb8276" stroke="#ffe18b" stroke-width="2.5" d="M26 40L37 29H63L74 40V87H26Z"/>
+  <path fill="#ffe07b" stroke-width="3" d="M50 29C21 7 22 43 50 32C78 43 79 7 50 29Z"/>
+  <circle cx="50" cy="30" r="6" fill="#fff8d1" stroke-width="3"/>
+  <circle cx="50" cy="62" r="19" fill="#fff4d7" stroke="#b54147" stroke-width="2.5"/>
+  <path d="M40 60V61M46 54V56M54 54V56M60 60V61" stroke="#cb5454" stroke-width="5"/>
+  <path d="M42 69Q50 54 58 69Q60 76 50 72Q40 76 42 69" stroke="none" fill="#cb5454"/>
+</svg>

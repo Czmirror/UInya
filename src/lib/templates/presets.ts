@@ -24,6 +24,15 @@ export interface UIPreset {
 
 export const uiPresets: UIPreset[] = [
   {
+    id: 'lucky-shrine',
+    elements: [
+      { svgFile: '/templates/frames/cat-ema.svg', aspectHeight: 172 / 280, xRatio: 0.08, yRatio: 0.242, scaleRatio: 0.84, idPrefix: 'preset-ema' },
+      { svgFile: '/parts/accents/accent-daruma.svg', aspectHeight: 1, xRatio: 0.184, yRatio: 0.433, scaleRatio: 0.206, idPrefix: 'preset-daruma' },
+      { text: '今日の運勢', xRatio: 0.641, yRatio: 0.449, scaleRatio: 0.05, idPrefix: 'preset-text' },
+      { text: '大吉', xRatio: 0.641, yRatio: 0.578, scaleRatio: 0.072, idPrefix: 'preset-text' },
+    ],
+  },
+  {
     id: 'kitten-fishing',
     elements: [
       { svgFile: '/templates/frames/cat-catch.svg', aspectHeight: 150 / 280, xRatio: 0.08, yRatio: 0.275, scaleRatio: 0.84, idPrefix: 'preset-catch' },

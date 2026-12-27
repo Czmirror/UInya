@@ -859,3 +859,34 @@ test('fishing record keeps the fish name when editing the length', async ({ page
   expect(svg).toContain('32 cm');
   expect(svg).not.toContain('18 cm');
 });
+
+test('shrine artwork and both bells have bilingual names and export individually', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['パーツ', '福を呼ぶねこだるま', 'Lucky Daruma Cat'],
+    ['パーツ', '肉球のお守り', 'Paw Amulet'],
+    ['パーツ', '鈴つき首輪', 'Bell Collar'],
+    ['パーツ', 'はちみつ鈴', 'Honey Bell'],
+    ['テンプレート', '梅結びの絵馬', 'Plum Blossom Ema'],
+    ['シルエット', '福を招く子猫', 'Beckoning Kitten']
+  ]);
+});
+
+test('shrine fortune changes independently of the title and daruma', async ({ page }) => {
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  await language.click();
+  await expect(page.getByRole('button', { name: /^Lucky Cat Fortune/ }))
+    .toHaveAccessibleName(/Edit the title and fortune/);
+  await language.click();
+  const fortune = page.getByRole('button', { name: /^招き猫のおみくじ/ });
+  await expect(fortune.locator('svg image')).toHaveCount(2);
+  await expect(fortune.locator('svg text')).toHaveText(['今日の運勢', '大吉']);
+  await fortune.click();
+  await expect.poll(() => objectCount(page)).toBe(4);
+  await editPresetLabel(page, 0.641, 0.578, '中吉');
+  await expect.poll(() => objectCount(page)).toBe(4);
+  const svg = await checkDownloads(page);
+  expect(svg).toContain('今日の運勢');
+  expect(svg).toContain('中吉');
+  expect(svg).not.toContain('大吉');
+});

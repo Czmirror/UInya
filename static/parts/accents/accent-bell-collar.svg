@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <path d="M18 46Q49 62 82 46L78 57Q49 72 22 57Z" fill="#f5a5ac" stroke="#512d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M47 61H53L56 67Q60 77 50 78Q40 77 44 67Z" fill="#f4b960" stroke="#512d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M45 72H55" fill="none" stroke="#512d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Curved stitched collar with brass studs and a round jingle bell. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke="#552a26" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ea605d" d="M13 40Q50 58 87 40L83 56Q50 72 17 56Z"/>
+  <path d="M19 47Q50 60 81 47" fill="none" stroke="#ffe9bb" stroke-width="2" stroke-dasharray="3 5"/>
+  <circle cx="26" cy="55" r="3" fill="#ffcb59" stroke-width="2"/>
+  <circle cx="74" cy="55" r="3" fill="#ffcb59" stroke-width="2"/>
+  <rect x="44" y="50" width="12" height="15" rx="4" fill="#ffe08a" stroke-width="3"/>
+  <circle cx="50" cy="73" r="13" fill="#ffbe49"/>
+  <path d="M36 72H64M50 79V85" stroke-width="3"/>
+  <circle cx="50" cy="78" r="3" fill="#552a26" stroke="none"/>
+  <path d="M43 68L47 65" stroke="#fff7c3"/>
 </svg>
