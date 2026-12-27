@@ -209,6 +209,8 @@ const dict = {
     'tplDesc.cat-icon-frame': 'キャラクターアイコン用の猫耳付き丸フレーム',
 
     // Preset names
+    'preset.kitten-fishing': 'ねこの釣果記録',
+    'presetDesc.kitten-fishing': '釣った魚の名前とサイズを編集できます',
     'preset.honey-bakery': 'ねこパン屋の値札',
     'presetDesc.honey-bakery': 'パンの絵を動かせて、商品名と価格も編集できます',
     'preset.star-post-inbox': '星ねこ郵便の受信箱',
@@ -421,6 +423,8 @@ const dict = {
     'tplDesc.whisker-textbox': 'Text box decorated with cat whiskers',
     'tplDesc.cat-icon-frame': 'Round frame with cat ears for character icons',
 
+    'preset.kitten-fishing': 'Kitten Catch Record',
+    'presetDesc.kitten-fishing': 'Edit the fish name and length',
     'preset.honey-bakery': 'Kitten Bakery Price Tag',
     'presetDesc.honey-bakery': 'Move the toast or edit the item name and price',
     'preset.star-post-inbox': 'Star Post Inbox',

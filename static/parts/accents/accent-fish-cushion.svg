@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<g stroke="#512d20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<path fill="#f4ca8a" d="M12 52q15-30 48-19l14 10 14-15-2 24 2 24-14-15-14 10q-33 11-48-19Z"/>
-<path fill="none" stroke="#b87a50" stroke-width="2" stroke-dasharray="3 4" d="M21 52q12-21 36-12l17 12-17 12q-24 9-36-12Z"/>
-<path fill="none" stroke-width="3" d="M29 50q4-5 8 0"/>
-<path fill="#e9a0ac" stroke="none" d="M29 58q4-4 8 0-4 5-8 0Z"/>
-</g>
+<!-- Plush fish with blanket stitches, a heart patch and a tied tail. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#603332" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#f68f97" d="M66 51C80 22 105 31 91 51C105 72 81 81 66 51Z"/>
+  <path fill="#ffc3ac" d="M6 51C6 26 44 7 73 51C45 96 6 76 6 51Z"/>
+  <path fill="none" stroke="#bc655b" stroke-width="2" stroke-dasharray="3 4" d="M12 51C12 33 43 16 66 51C43 86 12 69 12 51Z"/>
+  <path fill="#fa7980" stroke-width="2" d="M47 59C30 48 43 40 47 47C55 39 63 50 47 59Z"/>
+  <path d="M21 50Q26 44 31 50" stroke-width="3" fill="none"/>
+  <path stroke="#f58882" d="M23 56H28"/>
+  <rect x="66" y="43" width="10" height="16" rx="4" fill="#ffd976" stroke-width="3"/>
 </svg>

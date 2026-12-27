@@ -1,0 +1,9 @@
+<!-- Coral fishing bobber with a kitten face and two ripples. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#572e26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="#58ac98" d="M20 70C-9 75 12 87 48 87S111 77 81 70M33 94H65"/>
+  <rect x="45" y="7" width="10" height="24" rx="5" fill="#ffca59"/>
+  <path fill="#ff806e" d="M21 50L20 22Q20 16 25 19L39 28Q50 25 61 28L75 19Q80 16 80 22L79 50Q76 79 50 79Q24 79 21 50Z"/>
+  <path fill="#fff7da" d="M21 50Q50 62 79 50Q77 79 50 79Q23 79 21 50Z"/>
+  <path d="M36 39V42M64 39V42M45 44Q47 48 50 44Q53 48 55 44" stroke-width="3"/>
+  <path stroke="#ffdf9b" d="M28 29L32 32M72 29L68 32M34 64Q38 69 44 69"/>
+</svg>

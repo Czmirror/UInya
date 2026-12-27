@@ -829,3 +829,33 @@ test('bakery price tag has a movable product and an independently editable price
   expect(cafe).toContain('冬ねこカフェ');
   expect(cafe).toContain('ひとやすみ');
 });
+
+test('fishing artwork and refreshed fish have bilingual names and export individually', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['パーツ', 'おひさま金魚', 'Sunny Goldfish'],
+    ['パーツ', 'ねこ耳の浮き', 'Cat Ear Bobber'],
+    ['パーツ', 'おさかなのおもちゃ', 'Fish Toy'],
+    ['パーツ', 'おさかなクッション', 'Fish Cushion'],
+    ['テンプレート', 'ねこの釣果カード', 'Kitten Catch Card'],
+    ['シルエット', '大漁こねこ', 'Lucky Angler Kitten']
+  ]);
+});
+
+test('fishing record keeps the fish name when editing the length', async ({ page }) => {
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  await language.click();
+  await expect(page.getByRole('button', { name: /^Kitten Catch Record/ }))
+    .toHaveAccessibleName(/Edit the fish name and length/);
+  await language.click();
+  const record = page.getByRole('button', { name: /^ねこの釣果記録/ });
+  await expect(record.locator('svg image')).toHaveCount(2);
+  await expect(record.locator('svg text')).toHaveText(['おひさま金魚', '18 cm']);
+  await record.click();
+  await expect.poll(() => objectCount(page)).toBe(4);
+  await editPresetLabel(page, 0.638, 0.575, '32 cm');
+  const svg = await checkDownloads(page);
+  expect(svg).toContain('おひさま金魚');
+  expect(svg).toContain('32 cm');
+  expect(svg).not.toContain('18 cm');
+});

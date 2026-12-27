@@ -4,6 +4,7 @@ UInyaは猫モチーフのゲームUI素材を作るSVGエディター。主な�
 
 ## ソースの地図
 
+- ねこの釣果記録には `static/templates/frames/cat-catch.svg` と `static/parts/accents/accent-gilt-fish.svg` を使う。[素材仕様](../../docs/specs/all-shelf-expansion.md)を参照。
 - `src/routes/+page.svelte` はエディター画面の入口。
 - `src/routes/christmas/` と `src/routes/en/christmas/` は冬素材の特集ページ。掲載文と素材選定は `src/lib/content/christmasFeature.ts`、共通表示は `src/lib/components/Feature/` にある。
 - `src/hooks.server.ts` と `src/lib/i18n/routeLanguage.ts` は静的HTMLと言語切り替え後の文書言語を揃える。

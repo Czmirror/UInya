@@ -1,0 +1,20 @@
+<!-- Fishing derby card with a porthole for the catch and a blank length plaque. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" stroke="#542e24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="35" width="268" height="110" rx="29" fill="#bb6552"/>
+  <rect x="6" y="28" width="268" height="110" rx="29" fill="#ffc66e"/>
+  <rect x="14" y="36" width="252" height="94" rx="22" fill="#fff4d9" stroke="#c27d46" stroke-width="2"/>
+  <path fill="#89d4bf" stroke="none" d="M15 104Q26 94 37 104T59 104T81 104T103 104T125 104T147 104T169 104T191 104T213 104T235 104T257 104L265 100V108Q265 129 244 129H36Q15 129 15 108Z"/>
+  <circle cx="66" cy="82" r="47" fill="#ff917c" stroke-width="3"/>
+  <circle cx="66" cy="82" r="41" fill="#fffcee" stroke="#fffcee" stroke-width="7" stroke-dasharray="20 44.4" stroke-dashoffset="10"/>
+  <circle cx="66" cy="82" r="37" fill="#c0ede1" stroke-width="2.5"/>
+  <path fill="#ffdda0" d="M159 39Q151 34 155 22L154 7Q154 3 159 5L172 13Q183 10 194 13L207 5Q212 3 212 8L211 22Q215 34 207 39Z"/>
+  <path fill="#ff9078" stroke="none" d="M159 11L160 20L167 16ZM207 11L206 20L199 16Z"/>
+  <path d="M178 14V18M185 14V19M192 14V17" stroke="#d58042" stroke-width="3"/>
+  <path d="M166 26Q170 20 174 26M192 26Q196 20 200 26M179 30Q181 33 183 30Q185 33 187 30" fill="none" stroke-width="2.6"/>
+  <path d="M164 31H168M198 31H202" stroke="#eb846c" stroke-width="3"/>
+  <path fill="#fff2cf" stroke-width="3" d="M153 42C146 42 146 31 156 31S168 42 161 42ZM205 42C198 42 198 31 208 31S220 42 213 42Z"/>
+  <path d="M129 50L132 57L138 60L132 63L129 70L126 63L120 60L126 57ZM243 44L246 51L252 54L246 57L243 64L240 57L234 54L240 51Z" fill="#ffcb62" stroke="#b46939" stroke-width="2"/>
+  <rect x="130" y="82" width="112" height="36" rx="18" fill="#fff9dc" stroke="#925238" stroke-width="3"/>
+  <path d="M145 100H150M222 100H227" stroke="#ee9970"/>
+  <path d="M123 132V127M134 132V129M145 132V127M156 132V129M167 132V127M178 132V129M189 132V127M200 132V129M211 132V127M222 132V129M233 132V127" stroke="#417b6b" stroke-width="2"/>
+</svg>

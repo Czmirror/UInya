@@ -24,6 +24,15 @@ export interface UIPreset {
 
 export const uiPresets: UIPreset[] = [
   {
+    id: 'kitten-fishing',
+    elements: [
+      { svgFile: '/templates/frames/cat-catch.svg', aspectHeight: 150 / 280, xRatio: 0.08, yRatio: 0.275, scaleRatio: 0.84, idPrefix: 'preset-catch' },
+      { svgFile: '/parts/accents/accent-gilt-fish.svg', aspectHeight: 1, xRatio: 0.179, yRatio: 0.422, scaleRatio: 0.198, idPrefix: 'preset-fish' },
+      { text: 'おひさま金魚', xRatio: 0.638, yRatio: 0.46, scaleRatio: 0.044, idPrefix: 'preset-text' },
+      { text: '18 cm', xRatio: 0.638, yRatio: 0.575, scaleRatio: 0.054, idPrefix: 'preset-text' },
+    ],
+  },
+  {
     id: 'honey-bakery',
     elements: [
       { svgFile: '/templates/frames/cat-bakery-stall.svg', aspectHeight: 176 / 280, xRatio: 0.08, yRatio: 0.236, scaleRatio: 0.84, idPrefix: 'preset-bakery' },

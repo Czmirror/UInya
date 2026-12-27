@@ -1,0 +1,11 @@
+<!-- Sun goldfish with a fan tail and pearl highlights. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#663323" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#fd8460" d="M62 50Q77 24 94 27Q98 41 87 51Q99 62 93 77Q73 76 62 57ZM26 32Q27 9 53 13L62 35ZM35 69Q44 91 64 79L58 65Z"/>
+  <path fill="#ffbf43" d="M6 50C6 22 51 8 73 51C58 90 6 83 6 50Z"/>
+  <path fill="#fff0a5" stroke="none" d="M10 57Q34 69 67 57C51 80 19 79 10 57Z"/>
+  <path fill="#ff9260" stroke-width="3" d="M42 52Q65 38 55 61Q50 67 42 52Z"/>
+  <path d="M20 34Q26 29 34 30M77 43L84 37M77 60L84 66" fill="none" stroke="#fff7ce"/>
+  <path d="M23 45V49M31 48Q34 53 37 48" fill="none"/>
+  <path stroke="#ee8060" stroke-width="5" d="M20 55H25"/>
+  <path fill="#fff9d5" stroke="none" d="M47 29L50 36L57 39L50 42L47 49L44 42L37 39L44 36Z"/>
+</svg>
