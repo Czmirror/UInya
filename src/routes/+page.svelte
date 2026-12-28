@@ -51,6 +51,12 @@
     fabricCanvas?.loadSilhouette(e.detail);
   }
 
+  async function handleButtonStrip() {
+    const result = await fabricCanvas.exportButtonStrip();
+    if (typeof result === 'string') return result;
+    downloadBlob(result, 'uinya-button-states.png');
+  }
+
   function handleExportSvg() {
     if (!fabricCanvas) return;
     const svgStr = fabricCanvas.exportSvg();
@@ -174,7 +180,7 @@
   <!-- メインコンテンツ -->
   <div class="flex flex-1 flex-col lg:min-h-0 lg:flex-row lg:overflow-hidden">
     <!-- 左パネル: テンプレート -->
-    <TemplatePanel {generationBusy} on:select={handleTemplateSelect} on:selectPart={handlePartSelect} on:selectPreset={handlePresetSelect} on:selectSilhouette={handleSilhouetteSelect} />
+    <TemplatePanel {generationBusy} onExportStrip={handleButtonStrip} on:select={handleTemplateSelect} on:selectPart={handlePartSelect} on:selectPreset={handlePresetSelect} on:selectSilhouette={handleSilhouetteSelect} />
 
     <!-- 中央: キャンバスエディタ -->
     <FabricCanvas bind:this={fabricCanvas}

@@ -1,6 +1,6 @@
 <!-- Presents the asset library and dispatches the chosen template or part to the editor. -->
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, tick } from 'svelte';
   import { templateCollections, templateCollectionIds, templateCategories } from '$lib/templates/cat';
   import { actionPresets, actionStates, standardPresets, type ActionState } from '$lib/templates/presets';
   import type { CatTemplate, CatPart, TemplateCategory } from '$lib/types/ui';
@@ -13,7 +13,30 @@
   import PresetArtwork from './PresetArtwork.svelte';
   import SilhouettePanel from './SilhouettePanel.svelte';
 
+  import type { StripError } from '../Editor/buttonStrip';
+
   export let generationBusy = false;
+  export let onExportStrip: () => Promise<StripError | undefined>;
+  let stripHelp: HTMLDivElement | undefined;
+  let exporting = false;
+  let stripError: StripError | undefined;
+
+  async function exportStrip() {
+    if (exporting || generationBusy) return;
+    exporting = true;
+    stripError = undefined;
+    try {
+      stripError = await onExportStrip();
+    } catch {
+      stripError = 'stripFailed';
+    } finally {
+      exporting = false;
+    }
+    if (stripError) {
+      await tick();
+      stripHelp?.scrollIntoView({ block: 'nearest' });
+    }
+  }
 
   const dispatch = createEventDispatcher<{ select: CatTemplate; selectPart: CatPart; selectPreset: UIPreset; selectSilhouette: CatSilhouette }>();
 
@@ -99,13 +122,13 @@
   {#if activeTab === 'silhouettes'}
     <SilhouettePanel on:selectSilhouette />
   {:else if activeTab === 'presets'}
-    <div class="p-4 border-b border-editor-line">
+    <div class="p-2 lg:p-4 border-b border-editor-line">
       <h2 class="text-editor-ink font-bold text-sm uppercase tracking-wider">
         {dict.presetHeader}
       </h2>
       <p class="text-editor-muted text-xs mt-1">{dict.presetDesc}</p>
     </div>
-    <div class="grid flex-1 auto-rows-max grid-cols-2 gap-2.5 overflow-y-auto p-3">
+    <div class="grid flex-1 auto-rows-max grid-cols-2 gap-2 overflow-y-auto p-3 lg:gap-2.5">
       <div class="col-span-full">
         <h3 class="mb-2 text-xs font-bold text-editor-ink">{dict.actionButtons}</h3>
         <div class="flex gap-1" role="group" aria-label={dict.actionButtons}>
@@ -121,14 +144,32 @@
       </div>
       {#each buttons as preset (preset.id)}
         <button
-          class="min-w-0 rounded-xl border border-editor-line bg-editor-paper py-1 shadow-sm hover:border-editor-focus disabled:opacity-40"
+          class="min-w-0 rounded-xl border border-editor-line bg-editor-paper py-0.5 lg:py-1 shadow-sm hover:border-editor-focus disabled:opacity-40"
           aria-label={preset.label + ' · ' + dict[actionState]}
           disabled={generationBusy}
-          on:click={() => dispatch('selectPreset', preset)}
+          on:click={() => { stripError = undefined; dispatch('selectPreset', preset); }}
         >
-          <PresetArtwork {preset} viewBox={shelfViewBox(preset)} className="block h-16 w-full" />
+          <PresetArtwork {preset} viewBox={shelfViewBox(preset)} className="block h-12 w-full lg:h-16" />
         </button>
       {/each}
+      <button
+        class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-editor-line bg-cat-peach px-1 py-2 text-xs font-bold text-editor-ink shadow-sm focus-visible:outline-offset-[-3px] disabled:opacity-50"
+        disabled={generationBusy || exporting}
+        aria-describedby="strip-help"
+        on:click={exportStrip}
+      >
+        <span class="flex items-center gap-1">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+          </svg>
+          {exporting ? dict.stripBusy : dict.stripExport}
+        </span>
+        <span class="font-normal">560×200 × 3</span>
+      </button>
+      <div bind:this={stripHelp} id="strip-help" class="col-span-full border-b border-editor-line pb-3 text-xs leading-relaxed text-editor-ink">
+        <p>{dict.stripHelp}</p>
+        <p role="status" class="font-bold text-red-800">{stripError ? dict[stripError] : ''}</p>
+      </div>
       {#each standardPresets as preset (preset.id)}
         <button
           class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-editor-line bg-editor-panel

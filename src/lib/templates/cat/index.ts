@@ -188,6 +188,11 @@ export const featuredTemplates: CatTemplate[] = [
     thumbnail: '/templates/frames/cat-moon-save.svg', description: '',
   },
   {
+    id: 'cat-trail-signpost', name: 'Cat Trail Signpost', nameJa: 'ねこの道しるべ',
+    category: 'frame', svgFile: '/templates/frames/cat-trail-signpost.svg',
+    thumbnail: '/templates/frames/cat-trail-signpost.svg', description: '',
+  },
+  {
     id: 'cat-trail-journal', name: 'Cat Trail Journal', nameJa: 'ねこ足あとのクエスト手帳',
     category: 'frame', svgFile: '/templates/frames/cat-trail-journal.svg',
     thumbnail: '/templates/frames/cat-trail-journal.svg', description: '',

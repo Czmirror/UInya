@@ -4,6 +4,8 @@ UInyaは猫モチーフのゲームUI素材を作るSVGエディター。主な�
 
 ## ソースの地図
 
+- 用途別UIの出発ボタンと冒険の旗・道しるべ・子猫は[素材仕様](../../docs/specs/all-shelf-expansion.md)を参照。3状態のPNG合成は `src/lib/components/Editor/buttonStrip.ts` が担当する。
+
 - [アクションボタン](../../docs/specs/all-shelf-expansion.md)は `static/templates/buttons/action-*.svg` とパーツ、文字を組み合わせる。状態選択は `TemplatePanel.svelte`、配置は `presets.ts` が担当する。
 - 報酬の状態ラベルは `static/templates/frames/cat-status.svg` とパーツ、編集用文字を組み合わせる。[素材仕様](../../docs/specs/all-shelf-expansion.md)を参照。
 - ねこのログインボーナスは `static/templates/frames/cat-daily.svg` と金貨・宝石・福袋のパーツを使う。[素材仕様](../../docs/specs/all-shelf-expansion.md)を参照。
