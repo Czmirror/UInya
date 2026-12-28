@@ -209,6 +209,8 @@ const dict = {
     'tplDesc.cat-icon-frame': 'キャラクターアイコン用の猫耳付き丸フレーム',
 
     // Preset names
+    'preset.daily-treasures': 'ねこのログインボーナス',
+    'presetDesc.daily-treasures': '日数と金貨・宝石・福袋の数を個別に編集できます',
     'preset.lucky-shrine': '招き猫のおみくじ',
     'presetDesc.lucky-shrine': '見出しと運勢を書き換えられる絵馬',
     'preset.kitten-fishing': 'ねこの釣果記録',
@@ -425,6 +427,8 @@ const dict = {
     'tplDesc.whisker-textbox': 'Text box decorated with cat whiskers',
     'tplDesc.cat-icon-frame': 'Round frame with cat ears for character icons',
 
+    'preset.daily-treasures': 'Kitty Login Bonus',
+    'presetDesc.daily-treasures': 'Edit the day and each reward quantity',
     'preset.lucky-shrine': 'Lucky Cat Fortune',
     'presetDesc.lucky-shrine': 'Edit the title and fortune on the wooden plaque',
     'preset.kitten-fishing': 'Kitten Catch Record',
