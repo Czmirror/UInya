@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <g stroke="#512d20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#efb75c" d="M16 50c11-22 40-29 59-11l13-9-2 20 2 20-13-9C56 79 27 72 16 50Z"/>
-    <path fill="none" stroke="#fff4df" stroke-width="3" d="M33 39q10-6 21-5"/>
-    <path fill="none" d="M30 46q4 8 0 16"/>
-    <circle cx="48" cy="52" r="3" fill="#512d20"/>
-    <circle cx="60" cy="52" r="3" fill="#512d20"/>
+<!-- Honey enamel sewing button with twin thread holes. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#593025" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#cd743e" d="M6 52Q27 12 69 43L91 29L88 52L91 78L69 64Q27 95 6 52Z"/>
+  <path fill="#ffc65d" d="M6 47Q27 7 69 38L91 24L88 47L91 71L69 57Q27 88 6 47Z"/>
+  <path d="M30 34Q42 29 53 35M77 44L82 40M77 51L82 55" stroke="#fff4bd" fill="none"/>
+  <path d="M30 41Q35 47 30 55M20 44V46" fill="none"/>
+  <path d="M18 52H22" stroke="#ed865b"/>
+  <g fill="#623323" stroke="#f4a145" stroke-width="2">
+    <circle cx="45" cy="48" r="6"/><circle cx="60" cy="48" r="6"/>
   </g>
 </svg>

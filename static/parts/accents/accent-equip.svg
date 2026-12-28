@@ -1,0 +1,7 @@
+<!-- Enamel shield with a paw-shaped crest. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#542d25" stroke-linejoin="round" stroke-width="5">
+  <path fill="#ffc95c" d="M50 5Q72 17 91 18C92 59 81 78 50 95C19 78 8 59 9 18Q28 17 50 5Z"/>
+  <path fill="#8871b3" stroke-width="3" d="M50 17L79 27Q78 65 50 82Q22 65 21 27Z"/>
+  <path d="M33 44V46M44 35V38M56 35V38M67 44V46" stroke="#fff4d1" stroke-width="8" stroke-linecap="round"/>
+  <path fill="#fff4d1" stroke="none" d="M36 59Q50 37 64 59Q69 72 50 66Q31 72 36 59Z"/>
+</svg>

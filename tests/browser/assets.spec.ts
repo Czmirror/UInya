@@ -979,3 +979,63 @@ test('reward status labels retain the badge when edited and exported', async ({ 
     await page.getByRole('button', { name: '全消去', exact: true }).click();
   }
 });
+
+test('action button parts, frames, kitten and refreshed accents export individually', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['テンプレート', 'ねこボタン（通常）', 'Action Button (normal)'],
+    ['テンプレート', 'ねこボタン（押下）', 'Action Button (pressed)'],
+    ['テンプレート', 'ねこボタン（無効）', 'Action Button (disabled)'],
+    ['パーツ', '受取トレイ', 'Claim Tray'],
+    ['パーツ', '一括受取トレイ', 'Claim All Tray'],
+    ['パーツ', 'お買い物かご', 'Shopping Basket'],
+    ['パーツ', '肉球の盾', 'Paw Shield'],
+    ['シルエット', 'ボタンを押す子猫', 'Button Tap Kitten'],
+    ['パーツ', 'おさかなボタン', 'Fish-shaped Button'],
+    ['パーツ', '肉球ポケット', 'Paw Pocket']
+  ]);
+});
+
+for (const [state, file, english] of [
+  ['通常', 'normal', 'Normal'],
+  ['押下', 'pressed', 'Pressed'],
+  ['無効', 'disabled', 'Disabled']
+]) {
+  test('action button placement and editing in ' + file + ' state', async ({ page }) => {
+    const button = (name: string) => page.getByRole('button', { name, exact: true });
+    await button('用途別UI').click();
+    await button(state).click();
+    await expect(button(state)).toHaveAttribute('aria-pressed', 'true');
+    await button('JA EN').click();
+    const claimAll = button('Claim All · ' + english);
+    await expect(claimAll.locator('svg text')).toHaveText('Claim All');
+    await claimAll.press('Enter');
+    await button('JA EN').click();
+    await expect.poll(() => objectCount(page)).toBe(3);
+    const objects = () => page.evaluate(() =>
+      JSON.parse(localStorage.getItem('uinya:canvas:v1')!).canvas.fabricJson.objects);
+    expect((await objects())[2].text).toBe('Claim All');
+    await button('全消去').click();
+    for (const label of ['受け取る', '一括受取', '購入', '装備']) {
+      const card = button(label + ' · ' + state);
+      await expect(card.locator('svg image').first()).toHaveAttribute('href', new RegExp('action-' + file + '[.]svg$'));
+      await card.click();
+      await expect.poll(() => objectCount(page)).toBe(3);
+      const before = await objects();
+      expect(before[2].text).toBe(label);
+      const offset = state === '押下' ? 0.018 : 0;
+      expect(before[0].top).toBeCloseTo(512 * 0.35, 1);
+      expect(before[1].top).toBeCloseTo(512 * (0.404 + offset), 1);
+      expect(before[2].top).toBeCloseTo(512 * (0.485 + offset), 1);
+      for (const next of ['通常', '押下', '無効'].filter(value => value !== state)) {
+        await button(next).click();
+        await expect(button(next)).toHaveAttribute('aria-pressed', 'true');
+        expect(await objectCount(page)).toBe(3);
+        expect(await objects()).toEqual(before);
+        await button(state).click();
+      }
+      if (label === '受け取る') await editPresetLabel(page, 0.533, 0.485 + offset, '確認');
+      expect(await checkDownloads(page)).toContain(label === '受け取る' ? '確認' : label);
+      await button('全消去').click();
+    }
+  });
+}

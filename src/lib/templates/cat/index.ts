@@ -145,6 +145,13 @@ const adventureGauges: CatTemplate[] = [
 ];
 
 export const featuredTemplates: CatTemplate[] = [
+  ...(['normal', 'pressed', 'disabled'] as const).map((state): CatTemplate => ({
+    id: `action-${state}`,
+    name: `Action Button (${state})`,
+    nameJa: `ねこボタン（${{ normal: '通常', pressed: '押下', disabled: '無効' }[state]}）`,
+    category: 'button', svgFile: `/templates/buttons/action-${state}.svg`,
+    thumbnail: `/templates/buttons/action-${state}.svg`, description: '',
+  })),
   {
     id: 'cat-status', name: 'Kitten Status Frame', nameJa: 'ねこの状態ラベル枠',
     category: 'frame', svgFile: '/templates/frames/cat-status.svg',
