@@ -18,6 +18,7 @@ export type PresetElement = PresetPosition & (
 );
 
 export interface UIPreset {
+  actionState?: ActionState;
   id: string;
   elements: PresetElement[];
 }
@@ -179,15 +180,20 @@ const actions = [
   { id: 'claim-all', ja: '一括受取', en: 'Claim All' },
   { id: 'buy', ja: '購入', en: 'Buy' },
   { id: 'equip', ja: '装備', en: 'Equip' },
+  { id: 'flag', ja: '出発', en: 'Depart' },
 ] as const;
 
-// The face moves six units inside a fixed 280 × 100 frame. Move its contents with it.
+// The moving face and its contents share this offset in the 280 × 100 artwork.
+export function pressOffset(state: ActionState): number {
+  return state === 'pressed' ? 6 : 0;
+}
 export function actionPresets(state: ActionState, language: 'ja' | 'en'): (UIPreset & { label: string })[] {
   const unit = 0.003;
-  const centerY = 0.35 + (state === 'pressed' ? 51 : 45) * unit;
+  const centerY = 0.35 + (45 + pressOffset(state)) * unit;
   return actions.map(action => ({
     id: `action-${action.id}-${state}`,
     label: action[language],
+    actionState: state,
     elements: [
       { svgFile: `/templates/buttons/action-${state}.svg`, aspectHeight: 100 / 280, xRatio: 0.08, yRatio: 0.35, scaleRatio: 280 * unit, idPrefix: 'preset-button' },
       { svgFile: `/parts/accents/accent-${action.id}.svg`, aspectHeight: 1, xRatio: 0.08 + 20 * unit, yRatio: centerY - 27 * unit, scaleRatio: 54 * unit, idPrefix: 'preset-action' },

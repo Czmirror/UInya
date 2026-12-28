@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g stroke="#512d20" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path fill="#c6c98c" d="M20 72Q8 25 78 18q5 67-58 54Z"/><path fill="none" d="m17 83 47-47m-26 26-1-17m11 7 16-1"/><circle cx="23" cy="78" r="8" fill="#f4ca8a"/></g></svg>
+<!-- Supplies an enamel leaf brooch on the shared accent viewBox. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g stroke="#512d20" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 74Q12 48 32 32Q47 21 79 17Q85 69 32 77Z" fill="#e6bd78"/>
+    <path d="M24 69Q19 48 36 35Q48 25 75 22Q78 63 34 72Z" fill="#aab878" stroke="#77764f" stroke-width="2"/>
+    <path d="M24 68Q22 47 40 35Q55 25 75 22Q53 37 43 52Z" fill="#d1d99b" stroke="none"/>
+    <path d="M26 74Q44 51 66 34M39 59L39 44M50 49L64 48" fill="none" stroke="#596443" stroke-width="2.8"/>
+    <path d="M32 53Q35 45 42 40" fill="none" stroke="#edf0bd" stroke-width="2"/>
+    <path d="M21 76L16 84" fill="none" stroke-width="4"/>
+    <circle cx="24" cy="76" r="9" fill="#efb979"/>
+    <path d="M24 70L29 76L24 82L19 76Z" fill="#fff0bd" stroke="#a46e47" stroke-width="1.5"/>
+  </g>
+</svg>

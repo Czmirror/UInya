@@ -1,5 +1,6 @@
 <!-- Owns the Fabric canvas and exposes editing and export operations to the editor page. -->
 <script lang="ts">
+  import { renderButtonStrip } from './buttonStrip';
   import { isExportSize } from '$lib/types/exportDimensions';
   import { onMount, onDestroy, createEventDispatcher } from 'svelte';
   import { DEFAULT_ARTBOARD_COLOR, editorState, exportOptions, setSelectedObjectId, gridEnabled, snapEnabled } from '$lib/stores/editorStore';
@@ -49,6 +50,8 @@
   // Child-edit mode: tracks ungrouped children so they can be re-grouped on exit
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let childEditObjects: any[] | null = null;
+  // Preserve the member identity across Fabric's temporary ungroup/regroup operation.
+  let childButton: string | undefined;
 
   // Random Cat UI tracking: IDs of generated objects + last theme for shuffle
   let randomObjectIds: string[] = [];
@@ -88,7 +91,7 @@
   function saveState() {
     if (!canvas || isRestoring || isBatchOperation) return;
     dispatch('backgroundChange', canvas.backgroundColor || '');
-    const json = JSON.stringify(canvas.toJSON(['__id']));
+    const json = JSON.stringify(canvas.toJSON(['__id', '__button']));
     history = history.slice(0, historyIndex + 1);
     history.push({ json, randomObjectIds: [...randomObjectIds],
       themeId: lastRandomThemeId, variantId: lastRandomVariantId, purpose: lastRandomPurpose });
@@ -288,6 +291,7 @@
       const existingSet = new Set(canvas.getObjects());
 
       // Ungroup: use fabric's toActiveSelection to properly split with preserved transforms
+      childButton = active.__button;
       active.toActiveSelection();
       canvas.discardActiveObject();
       canvas.renderAll();
@@ -548,6 +552,7 @@
     if (surviving.length > 0) {
       // Remove children from canvas and create a new group
       const group = new fabric.Group(surviving, { });
+      if (childButton) group.__button = childButton;
       surviving.forEach((obj: any) => canvas.remove(obj));
       (group as { __id?: string }).__id = `group_${Date.now()}`;
       canvas.add(group);
@@ -814,6 +819,8 @@
     isBatchOperation = true;
     notifyGenerationState();
 
+    // A placement key keeps different copies of the same preset distinct after saving.
+    const button = preset.actionState ? Date.now() + '-' + Math.random().toString(36).slice(2) + '/' + preset.actionState : null;
     for (const elem of preset.elements) {
       // テキスト要素（svgFile が空の場合）
       if ('text' in elem) {
@@ -827,6 +834,7 @@
           fill: PRESET_TEXT_COLOR,
           fontWeight: '700'
         });
+        if (button) text.__button = button + '/label';
         (text as { __id?: string }).__id = `preset_text_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         canvas.add(text);
         continue;
@@ -850,6 +858,7 @@
               scaleX: scale,
               scaleY: scale
             });
+            if (button) group.__button = button + (elem.idPrefix === 'preset-button' ? '/frame' : '/icon');
             (group as { __id?: string }).__id = `${elem.idPrefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
             canvas.add(group);
             resolve();
@@ -1127,7 +1136,7 @@
           width: canvas.getWidth(),
           height: canvas.getHeight(),
           backgroundColor: canvas.backgroundColor ?? '',
-          fabricJson: canvas.toJSON()
+          fabricJson: canvas.toJSON(['__button'])
         }
       };
       localStorage.setItem(SAVE_KEY, JSON.stringify(data));
@@ -1238,6 +1247,12 @@
     if (historyIndex < history.length - 1) {
       restoreState(historyIndex + 1);
     }
+  }
+
+  /** Reads a single action placement without changing selection, history or export settings. */
+  export async function exportButtonStrip() {
+    if (!canvas || isBatchOperation || isRestoring || generationBusy) return 'stripFailed' as const;
+    return renderButtonStrip(base, canvas.getObjects(), canvas.getActiveObject());
   }
 
   /** Returns an SVG at the requested pixel size, or an empty string if the size is invalid. */

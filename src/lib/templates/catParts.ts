@@ -32,6 +32,7 @@ export const catParts: CatPart[] = [
   { id: 'accent-fish-stamp', name: 'Fish Postage Stamp', nameJa: 'おさかな切手', category: 'accent', svgFile: '/parts/accents/accent-fish-stamp.svg' },
   { id: 'accent-star-bottle', name: 'Stardust Bottle', nameJa: '星あつめの小びん', category: 'accent', svgFile: '/parts/accents/accent-star-bottle.svg' },
   { id: 'accent-shooting-star-pin', name: 'Shooting Star Hair Clip', nameJa: '流れ星のヘアピン', category: 'accent', svgFile: '/parts/accents/accent-shooting-star-pin.svg' },
+  { id: 'accent-flag', name: 'Adventure Flag', nameJa: '冒険の旗', category: 'accent', svgFile: '/parts/accents/accent-flag.svg' },
   { id: 'accent-cat-trail-compass', name: 'Cat-Ear Trail Compass', nameJa: 'ねこ耳の探検コンパス', category: 'accent', svgFile: '/parts/accents/accent-cat-trail-compass.svg' },
   { id: 'accent-paw-coin', name: 'Golden Paw Coin', nameJa: '肉球の金貨', category: 'accent', svgFile: '/parts/accents/accent-paw-coin.svg' },
   { id: 'accent-cat-key', name: 'Cat-Ear Key', nameJa: 'ねこ耳の鍵', category: 'accent', svgFile: '/parts/accents/accent-cat-key.svg' },

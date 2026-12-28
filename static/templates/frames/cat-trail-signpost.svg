@@ -1,0 +1,30 @@
+<!-- Supplies a destination sign frame with room for editable text on the arrow. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 158">
+  <g stroke="#654235" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M117 88H140V142Q129 149 117 142Z" fill="#af6f47" stroke-width="3.5"/>
+    <path d="M122 112V140" fill="none" stroke="#e3a56b" stroke-width="3"/>
+    <path d="M135 121V138" fill="none" stroke="#885439" stroke-width="2"/>
+    <path d="M12 61Q12 51 22 51H205Q210 51 214 55L245 78Q250 82 245 86L214 109Q210 113 205 113H22Q12 113 12 103Z" fill="#b8754b" stroke-width="3.5"/>
+    <path d="M12 54Q12 44 22 44H205Q210 44 214 48L245 71Q250 75 245 79L214 102Q210 106 205 106H22Q12 106 12 96Z" fill="#efbc83" stroke-width="3.5"/>
+    <path d="M21 56Q21 52 26 52H202Q206 52 209 55L235 75L209 95Q206 98 202 98H26Q21 98 21 94Z" fill="#fff0c9" stroke="#d29a64" stroke-width="2"/>
+    <path d="M215 70L222 75L215 80" fill="none" stroke="#b67d52" stroke-width="2.5"/>
+    <path d="M28 58H53M166 92H199" fill="none" stroke="#ebc58d" stroke-width="2"/>
+    <circle cx="34" cy="90" r="3" fill="#db9e60" stroke-width="1.5"/>
+    <path d="M40 29L40 11Q40 7 44 9L57 17Q66 15 74 17L86 8Q90 6 91 11L92 28C107 49 87 53 66 53C45 53 26 48 40 29Z" fill="#fff2d6" stroke-width="3.5"/>
+    <path d="M42 27V12L56 20Q55 28 48 33L39 35Z" fill="#e89d5f" stroke="none"/>
+    <path d="M76 19L88 11L90 28L94 34Q80 32 76 19Z" fill="#bd805b" stroke="none"/>
+    <path d="M44 24V15L51 20ZM87 23L86 15L80 20Z" fill="#ed9d95" stroke="none"/>
+    <path d="M48 33Q51 29 55 33M77 33Q80 29 84 33M60 39Q62 44 66 39Q70 44 72 39" fill="none" stroke-width="2.4"/>
+    <path d="M63 35Q66 34 69 35L66 39Z" fill="#654235" stroke="none"/>
+    <path d="M43 40H47M86 40H90" stroke="#eb9d92" stroke-width="3.5"/>
+    <path d="M38 40L32 38M38 44L33 45M94 40L100 38M94 44L99 45" fill="none" stroke-width="2"/>
+    <path d="M44 50C43 41 58 41 58 50Q58 55 51 55Q45 55 44 50ZM75 50C74 41 89 41 89 50Q89 55 82 55Q76 55 75 50Z" fill="#fff2d6" stroke-width="2.5"/>
+    <path d="M49 50V52M53 50V52M80 50V52M84 50V52" fill="none" stroke-width="1.3"/>
+  </g>
+  <g fill="#74916e">
+    <path d="M117 145Q101 143 103 130Q115 131 117 145ZM115 145Q107 147 100 142Q107 138 115 145Z"/>
+    <path d="M139 145Q142 134 151 134Q151 144 139 145ZM143 145Q150 140 157 144Q151 150 143 145Z"/>
+  </g>
+  <path d="M148 32Q153 28 153 22Q153 28 159 32Q153 35 153 41Q153 35 148 32Z" fill="#df9d61"/>
+  <circle cx="165" cy="27" r="2.4" fill="#df9d61"/>
+</svg>

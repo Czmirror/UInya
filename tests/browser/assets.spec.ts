@@ -1039,3 +1039,135 @@ for (const [state, file, english] of [
     }
   });
 }
+
+test('button strip adventure assets export from bilingual shelves', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['パーツ', '冒険の旗', 'Adventure Flag'],
+    ['パーツ', 'ねこ耳のおでかけバッグ', 'Cat Outing Bag'],
+    ['パーツ', '葉っぱのブローチ', 'Leaf Brooch'],
+    ['テンプレート', 'ねこの道しるべ', 'Cat Trail Signpost'],
+    ['シルエット', '旗を持つ子猫', 'Flag-Carrying Kitten']
+  ]);
+});
+
+async function buttonStrip(page: Page) {
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: /^3状態PNG/ }).press('Enter');
+  const file = await download;
+  expect(file.suggestedFilename()).toBe('uinya-button-states.png');
+  return downloadBytes(file);
+}
+
+test('button strip keeps edited lettering and offsets from every source state', async ({ page }) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await button('用途別UI').click();
+  for (const state of ['通常', '押下', '無効']) {
+    await button(state).click();
+    await button('出発 · ' + state).click();
+    await expect.poll(() => objectCount(page)).toBe(3);
+    const original = await buttonStrip(page);
+    await editPresetLabel(page, 0.533, state === '押下' ? 0.503 : 0.485, 'GO!');
+    const snapshot = async () => {
+      expect(await objectCount(page)).toBe(3);
+      return page.evaluate(() => JSON.parse(localStorage.getItem('uinya:canvas:v1')!).canvas);
+    };
+    const before = await snapshot();
+    const edited = await buttonStrip(page);
+    expect(await snapshot()).toEqual(before);
+    const cells = await page.evaluate(async ([a, b]) => {
+      const bitmap = (bytes: number[]) => createImageBitmap(new Blob([new Uint8Array(bytes)]));
+      const [first, second] = await Promise.all([bitmap(a), bitmap(b)]);
+      const ctx = new OffscreenCanvas(second.width, second.height).getContext('2d')!;
+      const pixels = (im: ImageBitmap) => {
+        ctx.clearRect(0, 0, im.width, im.height);
+        ctx.drawImage(im, 0, 0);
+        return ctx.getImageData(0, 0, im.width, im.height).data;
+      };
+      const old = pixels(first);
+      const now = pixels(second);
+      const stats = [0, 560, 1120].map(left => {
+        const at = (x: number, y: number) => (y * second.width + left + x) * 4;
+        let changed = 0;
+        let top = 200;
+        for (let y = 0; y < 200; y++) {
+          for (let x = 190; x < 415; x++) {
+            if (old[at(x, y)] !== now[at(x, y)]) changed++;
+            if (now[at(x, y)] < 110 && now[at(x, y) + 3] && y > 40 && y < 150) top = Math.min(top, y);
+          }
+        }
+        return { changed, top, alpha: now[at(0, 0) + 3], face: now[at(200, 80)] };
+      });
+      return { size: [second.width, second.height], stats };
+    }, [Array.from(original), Array.from(edited)]);
+    expect(cells.size).toEqual([1680, 200]);
+    expect(cells.stats.map(s => s.alpha)).toEqual([0, 0, 0]);
+    expect(cells.stats.map(s => s.face)).toEqual([255, 255, 235]);
+    expect(cells.stats.every(s => s.changed > 100)).toBe(true);
+    const [normal, pressed, disabled] = cells.stats;
+    expect(pressed.top - normal.top).toBe(12);
+    expect(disabled.top).toBe(normal.top);
+    expect(Math.abs(normal.top - 72)).toBeLessThan(10);
+    await button('全消去').click();
+  }
+});
+
+test('button strip handles missing, ambiguous and restored buttons and retries failed frames', async ({ page }) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await button('用途別UI').click();
+  const strip = page.getByRole('button', { name: /^3状態PNG/ });
+  const help = page.locator('#strip-help');
+  await strip.click();
+  await expect(help).toContainText('追加してください');
+  await button('装備 · 通常').click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  await button('全消去').click();
+  await button('読み込み').click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  const original = await buttonStrip(page);
+  // The shelf may already have cached the frame. Fail decoding once, independent of HTTP caching.
+  await page.evaluate(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = function () {
+      HTMLImageElement.prototype.decode = decode;
+      return Promise.reject(new Error('Broken frame'));
+    };
+  });
+  await strip.click();
+  await expect(help).toContainText('もう一度');
+  expect(await buttonStrip(page)).toEqual(original);
+  await button('購入 · 通常').click();
+  await expect.poll(() => objectCount(page)).toBe(6);
+  await strip.click();
+  await expect(help).toContainText('どれか1つ');
+  const canvas = page.locator('canvas.upper-canvas');
+  const box = (await canvas.boundingBox())!;
+  await canvas.click({ position: { x: box.width * 0.533, y: box.height * 0.485 } });
+  expect(await buttonStrip(page)).not.toEqual(original);
+  await page.keyboard.press('Delete');
+  await expect.poll(() => objectCount(page)).toBe(5);
+  await button('元に戻す').click();
+  await expect.poll(() => objectCount(page)).toBe(6);
+  await canvas.click({ position: { x: box.width * 0.533, y: box.height * 0.485 } });
+  await buttonStrip(page);
+});
+
+test('button strip ignores editor viewport when a restored button is offscreen', async ({ page }) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await button('用途別UI').click();
+  await button('出発 · 通常').click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  await button('全消去').click();
+  await button('読み込み').click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  const original = await buttonStrip(page);
+  await page.evaluate(() => {
+    const key = 'uinya:canvas:v1';
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    for (const object of saved.canvas.fabricJson.objects) object.left += 1024;
+    localStorage.setItem(key, JSON.stringify(saved));
+  });
+  await button('全消去').click();
+  await button('読み込み').click();
+  await expect.poll(() => objectCount(page)).toBe(3);
+  expect(await buttonStrip(page)).toEqual(original);
+});
