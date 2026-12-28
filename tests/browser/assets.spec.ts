@@ -916,6 +916,13 @@ test('daily reward quantities and login day edit independently', async ({ page }
   await bonus.click();
   await expect.poll(() => objectCount(page)).toBe(8);
   await editPresetLabel(page, 0.5, 0.6455, '×25');
+  await expect.poll(() => objectCount(page)).toBe(8);
+  const savedLabels = await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
+    return saved.canvas.fabricJson.objects.flatMap((item: { text?: string }) => item.text ?? []);
+  });
+  expect(savedLabels).toEqual(['ログイン 7日目', '×100', '×25', '×1']);
+
   await editPresetLabel(page, 0.506, 0.321, 'ログイン 8日目');
   await expect.poll(() => objectCount(page)).toBe(8);
   const svg = await checkDownloads(page);
