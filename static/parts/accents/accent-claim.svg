@@ -1,0 +1,7 @@
+<!-- Down arrow entering an open reward tray. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#523027" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#ffc550" d="M38 7H62V31H81L50 62L19 31H38Z"/>
+  <path d="M46 15V33" stroke="#fff5b1"/>
+  <path fill="#75ceb2" d="M8 51H25V72H75V51H92V82Q92 91 83 91H17Q8 91 8 82Z"/>
+  <path d="M17 60V71M34 80H55" stroke="#dfffe5" stroke-width="4"/>
+</svg>

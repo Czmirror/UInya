@@ -34,7 +34,7 @@ function statusLabel(id: string, icon: string, text: string): UIPreset {
   };
 }
 
-export const uiPresets: UIPreset[] = [
+export const standardPresets: UIPreset[] = [
   statusLabel('status-claimed', 'claimed', '受取済み'),
   statusLabel('status-locked', 'locked', '未解放'),
   statusLabel('status-new', 'sparkle', 'NEW'),
@@ -169,4 +169,35 @@ export const uiPresets: UIPreset[] = [
       { svgFile: '/templates/collections/strawberry/avatar.svg', aspectHeight: 204 / 256, xRatio: 0.1, yRatio: 0.18, scaleRatio: 0.8, idPrefix: 'preset-iconframe' },
     ],
   },
+];
+
+export const actionStates = ['normal', 'pressed', 'disabled'] as const;
+export type ActionState = (typeof actionStates)[number];
+
+const actions = [
+  { id: 'claim', ja: '受け取る', en: 'Claim' },
+  { id: 'claim-all', ja: '一括受取', en: 'Claim All' },
+  { id: 'buy', ja: '購入', en: 'Buy' },
+  { id: 'equip', ja: '装備', en: 'Equip' },
+] as const;
+
+// The face moves six units inside a fixed 280 × 100 frame. Move its contents with it.
+export function actionPresets(state: ActionState, language: 'ja' | 'en'): (UIPreset & { label: string })[] {
+  const unit = 0.003;
+  const centerY = 0.35 + (state === 'pressed' ? 51 : 45) * unit;
+  return actions.map(action => ({
+    id: `action-${action.id}-${state}`,
+    label: action[language],
+    elements: [
+      { svgFile: `/templates/buttons/action-${state}.svg`, aspectHeight: 100 / 280, xRatio: 0.08, yRatio: 0.35, scaleRatio: 280 * unit, idPrefix: 'preset-button' },
+      { svgFile: `/parts/accents/accent-${action.id}.svg`, aspectHeight: 1, xRatio: 0.08 + 20 * unit, yRatio: centerY - 27 * unit, scaleRatio: 54 * unit, idPrefix: 'preset-action' },
+      { text: action[language], xRatio: 0.08 + 151 * unit, yRatio: centerY, scaleRatio: 24 * unit, idPrefix: 'preset-text' },
+    ],
+  }));
+}
+
+// Catalog consumers need every stable ID, including states hidden by the shelf selector.
+export const uiPresets: UIPreset[] = [
+  ...standardPresets,
+  ...actionStates.flatMap(state => actionPresets(state, 'ja')),
 ];

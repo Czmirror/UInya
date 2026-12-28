@@ -2,7 +2,7 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import { templateCollections, templateCollectionIds, templateCategories } from '$lib/templates/cat';
-  import { uiPresets } from '$lib/templates/presets';
+  import { actionPresets, actionStates, standardPresets, type ActionState } from '$lib/templates/presets';
   import type { CatTemplate, CatPart, TemplateCategory } from '$lib/types/ui';
   import type { UIPreset } from '$lib/templates/presets';
   import type { CatSilhouette } from '$lib/templates/catSilhouettes';
@@ -19,6 +19,8 @@
 
   let activeTab: 'templates' | 'parts' | 'presets' | 'silhouettes' = 'templates';
   let activeCollection: TemplateCollection = 'featured';
+  let actionState: ActionState = 'normal';
+  $: buttons = actionPresets(actionState, $locale);
   let activeCategory: TemplateCategory | 'all' = 'all';
 
   $: dict = $t;
@@ -104,7 +106,30 @@
       <p class="text-editor-muted text-xs mt-1">{dict.presetDesc}</p>
     </div>
     <div class="grid flex-1 auto-rows-max grid-cols-2 gap-2.5 overflow-y-auto p-3">
-      {#each uiPresets as preset (preset.id)}
+      <div class="col-span-full">
+        <h3 class="mb-2 text-xs font-bold text-editor-ink">{dict.actionButtons}</h3>
+        <div class="flex gap-1" role="group" aria-label={dict.actionButtons}>
+          {#each actionStates as state}
+            <button
+              class="min-h-9 flex-1 rounded-lg border border-editor-line text-xs font-bold
+                {actionState === state ? 'bg-cat-peach text-editor-ink underline underline-offset-2' : 'bg-editor-paper text-editor-muted hover:bg-editor-card'}"
+              aria-pressed={actionState === state}
+              on:click={() => (actionState = state)}
+            >{dict[state]}</button>
+          {/each}
+        </div>
+      </div>
+      {#each buttons as preset (preset.id)}
+        <button
+          class="min-w-0 rounded-xl border border-editor-line bg-editor-paper py-1 shadow-sm hover:border-editor-focus disabled:opacity-40"
+          aria-label={preset.label + ' · ' + dict[actionState]}
+          disabled={generationBusy}
+          on:click={() => dispatch('selectPreset', preset)}
+        >
+          <PresetArtwork {preset} viewBox={shelfViewBox(preset)} className="block h-16 w-full" />
+        </button>
+      {/each}
+      {#each standardPresets as preset (preset.id)}
         <button
           class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-editor-line bg-editor-panel
             text-center shadow-sm transition-colors hover:border-editor-focus focus-visible:outline-offset-[-3px]"

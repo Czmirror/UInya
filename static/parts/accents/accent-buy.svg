@@ -1,0 +1,8 @@
+<!-- Coral market basket with a folding golden handle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#562e24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#ff8975" d="M12 40H88L79 81Q78 88 70 88H30Q22 88 21 81Z"/>
+  <path fill="#ffd166" d="M16 36L36 8Q42 3 47 13L30 38ZM84 36L64 8Q58 3 53 13L70 38Z"/>
+  <rect x="6" y="32" width="88" height="17" rx="7" fill="#ffd471"/>
+  <path d="M33 60L36 76M50 60V76M67 60L64 76" stroke="#fff0cd" stroke-width="7"/>
+  <path d="M17 40H34" stroke="#fff5ce" stroke-width="4"/>
+</svg>

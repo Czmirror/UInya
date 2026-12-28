@@ -99,6 +99,7 @@ export const catSilhouettes: CatSilhouette[] = [
 ];
 
 export const roundCatSilhouettes: CatSilhouette[] = [
+  { id: 'round-tap', name: 'Button Tap Kitten', nameJa: 'ボタンを押す子猫', svgFile: '/silhouettes/round-tap.svg' },
   { id: 'round-check', name: 'Checkmark Kitten', nameJa: 'チェックを抱く子猫', svgFile: '/silhouettes/round-check.svg' },
   { id: 'round-prize', name: 'Gift-Hugging Kitten', nameJa: '贈りものを抱く子猫', svgFile: '/silhouettes/round-prize.svg' },
   { id: 'round-beckon', name: 'Beckoning Kitten', nameJa: '福を招く子猫', svgFile: '/silhouettes/round-beckon.svg' },

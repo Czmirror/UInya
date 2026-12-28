@@ -7,6 +7,10 @@ import type { CatPart, CatPartCategory } from '$lib/types/ui';
  * - SVGファイルは static/parts/<category>/ に配置
  */
 export const catParts: CatPart[] = [
+  { id: 'accent-claim', name: 'Claim Tray', nameJa: '受取トレイ', category: 'accent', svgFile: '/parts/accents/accent-claim.svg' },
+  { id: 'accent-claim-all', name: 'Claim All Tray', nameJa: '一括受取トレイ', category: 'accent', svgFile: '/parts/accents/accent-claim-all.svg' },
+  { id: 'accent-buy', name: 'Shopping Basket', nameJa: 'お買い物かご', category: 'accent', svgFile: '/parts/accents/accent-buy.svg' },
+  { id: 'accent-equip', name: 'Paw Shield', nameJa: '肉球の盾', category: 'accent', svgFile: '/parts/accents/accent-equip.svg' },
   { id: 'accent-claimed', name: 'Claimed Check', nameJa: '受取済みチェック', category: 'accent', svgFile: '/parts/accents/accent-claimed.svg' },
   { id: 'accent-locked', name: 'Locked Padlock', nameJa: '未解放の錠前', category: 'accent', svgFile: '/parts/accents/accent-locked.svg' },
   { id: 'accent-new-tag', name: 'NEW Ribbon', nameJa: 'NEWリボン', category: 'accent', svgFile: '/parts/accents/accent-new-tag.svg' },
