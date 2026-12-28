@@ -1006,15 +1006,20 @@ for (const [state, file, english] of [
     await button(state).click();
     await expect(button(state)).toHaveAttribute('aria-pressed', 'true');
     await button('JA EN').click();
-    await expect(button('Claim All · ' + english).locator('svg text')).toHaveText('Claim All');
+    const claimAll = button('Claim All · ' + english);
+    await expect(claimAll.locator('svg text')).toHaveText('Claim All');
+    await claimAll.press('Enter');
     await button('JA EN').click();
+    await expect.poll(() => objectCount(page)).toBe(3);
+    const objects = () => page.evaluate(() =>
+      JSON.parse(localStorage.getItem('uinya:canvas:v1')!).canvas.fabricJson.objects);
+    expect((await objects())[2].text).toBe('Claim All');
+    await button('全消去').click();
     for (const label of ['受け取る', '一括受取', '購入', '装備']) {
       const card = button(label + ' · ' + state);
       await expect(card.locator('svg image').first()).toHaveAttribute('href', new RegExp('action-' + file + '[.]svg$'));
       await card.click();
       await expect.poll(() => objectCount(page)).toBe(3);
-      const objects = () => page.evaluate(() =>
-        JSON.parse(localStorage.getItem('uinya:canvas:v1')!).canvas.fabricJson.objects);
       const before = await objects();
       expect(before[2].text).toBe(label);
       const offset = state === '押下' ? 0.018 : 0;
