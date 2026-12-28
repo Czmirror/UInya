@@ -1026,10 +1026,13 @@ for (const [state, file, english] of [
       expect(before[0].top).toBeCloseTo(512 * 0.35, 1);
       expect(before[1].top).toBeCloseTo(512 * (0.404 + offset), 1);
       expect(before[2].top).toBeCloseTo(512 * (0.485 + offset), 1);
-      await button(state === '通常' ? '押下' : '通常').click();
-      expect(await objectCount(page)).toBe(3);
-      expect(await objects()).toEqual(before);
-      await button(state).click();
+      for (const next of ['通常', '押下', '無効'].filter(value => value !== state)) {
+        await button(next).click();
+        await expect(button(next)).toHaveAttribute('aria-pressed', 'true');
+        expect(await objectCount(page)).toBe(3);
+        expect(await objects()).toEqual(before);
+        await button(state).click();
+      }
       if (label === '受け取る') await editPresetLabel(page, 0.533, 0.485 + offset, '確認');
       expect(await checkDownloads(page)).toContain(label === '受け取る' ? '確認' : label);
       await button('全消去').click();
