@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <g stroke="#613529" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-    <circle cx="48" cy="54" r="37" fill="#e69243"/>
-    <circle cx="48" cy="48" r="37" fill="#ffe89b"/>
-    <circle cx="48" cy="48" r="28" fill="#ffca59" stroke="#c37632" stroke-width="2.5"/>
-    <path d="M16 40Q20 24 37 18" fill="none" stroke="#fff9dc"/>
-    <g fill="#a15529" stroke="none">
-      <ellipse cx="31" cy="46" rx="4.5" ry="6"/>
-      <ellipse cx="42" cy="36" rx="5" ry="7"/>
-      <ellipse cx="55" cy="36" rx="5" ry="7"/>
-      <ellipse cx="65" cy="46" rx="4.5" ry="6"/>
-      <path d="M34 57Q48 32 62 57C68 69 55 66 48 64C41 66 28 69 34 57"/>
-    </g>
-    <path d="M80 6Q82 18 92 20Q82 22 80 34Q78 22 68 20Q78 18 80 6Z" fill="#fffbea" stroke-width="2.5"/>
+<!-- Embossed paw coin with milled edge, light bevel and twin sparkles. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#64321c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="47" cy="54" r="40" fill="#e68a31"/>
+  <path d="M21 75V82M33 84V90M47 86V92M61 84V90M73 75V82" stroke="#9c5021" stroke-width="3"/>
+  <circle cx="47" cy="46" r="40" fill="#ffde6c"/>
+  <circle cx="47" cy="46" r="31" fill="#f4a134" stroke="#bb621e" stroke-width="3"/>
+  <path fill="#ffc844" stroke="none" d="M18 47Q46 51 72 31C87 64 35 99 18 47Z"/>
+  <path d="M15 31Q21 15 42 11M64 76L71 71" stroke="#fffad0" fill="none"/>
+  <g stroke="#8f401e" stroke-width="10">
+    <path d="M29 44V46M40 32V35M54 32V35M65 44V46"/>
   </g>
+  <path d="M32 59C36 50 42 44 47 44S60 52 62 59C65 70 54 67 47 65C40 67 28 70 32 59Z" stroke="none" fill="#8f401e"/>
+  <path d="M80 5L84 16L95 20L84 24L80 35L76 24L65 20L76 16Z" fill="#fffbe6" stroke-width="3"/>
+  <path d="M19 60L22 66L28 69L22 72L19 78L16 72L10 69L16 66Z" fill="#fffbe6" stroke="none"/>
 </svg>

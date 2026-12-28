@@ -890,3 +890,45 @@ test('shrine fortune changes independently of the title and daruma', async ({ pa
   expect(svg).toContain('中吉');
   expect(svg).not.toContain('大吉');
 });
+
+test('daily reward art and refreshed prizes have bilingual names and export individually', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['パーツ', 'ねこ耳の福袋', 'Kitty Lucky Bag'],
+    ['パーツ', 'いちご色の宝石', 'Strawberry Gem'],
+    ['パーツ', '肉球の交換券', 'Paw Exchange Ticket'],
+    ['パーツ', '肉球の金貨', 'Golden Paw Coin'],
+    ['パーツ', '肉球のプレゼント箱', 'Paw Gift Box'],
+    ['テンプレート', 'ねこの三連報酬枠', 'Triple Reward Frame'],
+    ['シルエット', '贈りものを抱く子猫', 'Gift-Hugging Kitten']
+  ]);
+});
+
+test('daily reward quantities and login day edit independently', async ({ page }) => {
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  await language.click();
+  await expect(page.getByRole('button', { name: /^Kitty Login Bonus/ }))
+    .toHaveAccessibleName(/Edit the day and each reward quantity/);
+  await language.click();
+  const bonus = page.getByRole('button', { name: /^ねこのログインボーナス/ });
+  await expect(bonus.locator('svg image')).toHaveCount(4);
+  await expect(bonus.locator('svg text')).toHaveText(['ログイン 7日目', '×100', '×5', '×1']);
+  await bonus.click();
+  await expect.poll(() => objectCount(page)).toBe(8);
+  await editPresetLabel(page, 0.5, 0.6455, '×25');
+  await expect.poll(() => objectCount(page)).toBe(8);
+  const savedLabels = await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
+    return saved.canvas.fabricJson.objects.flatMap((item: { text?: string }) => item.text ?? []);
+  });
+  expect(savedLabels).toEqual(['ログイン 7日目', '×100', '×25', '×1']);
+
+  await editPresetLabel(page, 0.506, 0.321, 'ログイン 8日目');
+  await expect.poll(() => objectCount(page)).toBe(8);
+  const svg = await checkDownloads(page);
+  const labels = await page.evaluate(source => {
+    const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+    return [...doc.querySelectorAll('tspan')].map(node => node.textContent);
+  }, svg);
+  expect(labels).toEqual(['ログイン 8日目', '×100', '×25', '×1']);
+});

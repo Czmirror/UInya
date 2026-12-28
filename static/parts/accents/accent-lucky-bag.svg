@@ -1,0 +1,12 @@
+<!-- A vermilion lucky bag with a cat face, gold cord and plum charm. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#562925" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#ed5e50" d="M32 31L21 13Q19 6 27 7L42 12Q50 1 58 12L73 7Q81 6 79 13L68 31C103 56 99 94 70 94H30C1 94 -3 56 32 31Z"/>
+  <path fill="#bd3e43" stroke="none" d="M13 72Q46 96 87 71Q85 92 68 92H31Q15 92 13 72Z"/>
+  <path d="M39 18L42 25M61 18L58 25" stroke="#ffc28c"/>
+  <rect x="27" y="25" width="46" height="11" rx="5" fill="#ffda72" stroke-width="3"/>
+  <path fill="#fff3d2" stroke-width="3" d="M26 61L25 45Q25 41 29 43L40 49Q50 46 60 49L71 43Q75 41 75 45L74 61C81 87 19 87 26 61Z"/>
+  <path d="M35 62Q38 57 41 62M59 62Q62 57 65 62M45 66Q47 70 50 66Q53 70 55 66" stroke-width="3" fill="none"/>
+  <path d="M34 68H38M62 68H66" stroke="#fc9f81"/>
+  <path fill="#ffdc70" stroke-width="2.5" d="M66 26C67 16 77 16 78 25C89 22 90 34 81 36C86 45 74 48 72 40C66 47 57 40 62 34C53 30 59 21 66 26Z"/>
+  <circle cx="72" cy="31" r="4" fill="#ed7050" stroke="none"/>
+</svg>

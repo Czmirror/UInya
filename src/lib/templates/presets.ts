@@ -24,6 +24,19 @@ export interface UIPreset {
 
 export const uiPresets: UIPreset[] = [
   {
+    id: 'daily-treasures',
+    elements: [
+      { svgFile: '/templates/frames/cat-daily.svg', aspectHeight: 192 / 300, xRatio: 0.05, yRatio: 0.212, scaleRatio: 0.9, idPrefix: 'preset-daily' },
+      { svgFile: '/parts/accents/accent-paw-coin.svg', aspectHeight: 1, xRatio: 0.146, yRatio: 0.422, scaleRatio: 0.18, idPrefix: 'preset-coin' },
+      { svgFile: '/parts/accents/accent-rose-gem.svg', aspectHeight: 1, xRatio: 0.41, yRatio: 0.422, scaleRatio: 0.18, idPrefix: 'preset-gem' },
+      { svgFile: '/parts/accents/accent-lucky-bag.svg', aspectHeight: 1, xRatio: 0.674, yRatio: 0.422, scaleRatio: 0.18, idPrefix: 'preset-bag' },
+      { text: 'ログイン 7日目', xRatio: 0.506, yRatio: 0.321, scaleRatio: 0.055, idPrefix: 'preset-text' },
+      { text: '×100', xRatio: 0.236, yRatio: 0.6455, scaleRatio: 0.048, idPrefix: 'preset-text' },
+      { text: '×5', xRatio: 0.5, yRatio: 0.6455, scaleRatio: 0.048, idPrefix: 'preset-text' },
+      { text: '×1', xRatio: 0.764, yRatio: 0.6455, scaleRatio: 0.048, idPrefix: 'preset-text' },
+    ],
+  },
+  {
     id: 'lucky-shrine',
     elements: [
       { svgFile: '/templates/frames/cat-ema.svg', aspectHeight: 172 / 280, xRatio: 0.08, yRatio: 0.242, scaleRatio: 0.84, idPrefix: 'preset-ema' },

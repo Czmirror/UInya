@@ -1,0 +1,9 @@
+<!-- Mint prize ticket with notched edges and a detachable stub. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#532e25" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <path fill="#75cebf" d="M6 27Q6 21 12 21H88Q94 21 94 27V40C81 40 81 60 94 60V73Q94 79 88 79H12Q6 79 6 73V60C19 60 19 40 6 40Z"/>
+  <rect x="20" y="29" width="42" height="42" rx="10" fill="#fff6d4" stroke="#38776d" stroke-width="3"/>
+  <path d="M70 23V77" stroke-width="3" stroke-dasharray="4 6"/>
+  <path d="M79 33H84M79 67H84" stroke="#fff5c2"/>
+  <path d="M29 47V48M37 40V42M45 40V42M53 47V48" stroke-width="6" stroke="#bc5252"/>
+  <path d="M31 57Q41 39 51 57Q54 66 41 62Q28 66 31 57Z" fill="#bc5252" stroke="none"/>
+</svg>
