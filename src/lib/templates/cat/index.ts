@@ -146,6 +146,11 @@ const adventureGauges: CatTemplate[] = [
 
 export const featuredTemplates: CatTemplate[] = [
   {
+    id: 'cat-status', name: 'Kitten Status Frame', nameJa: 'ねこの状態ラベル枠',
+    category: 'frame', svgFile: '/templates/frames/cat-status.svg',
+    thumbnail: '/templates/frames/cat-status.svg', description: '',
+  },
+  {
     id: 'cat-daily', name: 'Triple Reward Frame', nameJa: 'ねこの三連報酬枠',
     category: 'frame', svgFile: '/templates/frames/cat-daily.svg',
     thumbnail: '/templates/frames/cat-daily.svg', description: '',

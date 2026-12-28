@@ -22,7 +22,23 @@ export interface UIPreset {
   elements: PresetElement[];
 }
 
+// Keep the icon and label independent so either can be replaced on the canvas.
+function statusLabel(id: string, icon: string, text: string): UIPreset {
+  return {
+    id,
+    elements: [
+      { svgFile: '/templates/frames/cat-status.svg', aspectHeight: 100 / 260, xRatio: 0.11, yRatio: 0.35, scaleRatio: 0.78, idPrefix: 'preset-status' },
+      { svgFile: `/parts/accents/accent-${icon}.svg`, aspectHeight: 1, xRatio: 0.158, yRatio: 0.41, scaleRatio: 0.18, idPrefix: 'preset-badge' },
+      { text, xRatio: 0.539, yRatio: 0.5, scaleRatio: 0.067, idPrefix: 'preset-text' },
+    ],
+  };
+}
+
 export const uiPresets: UIPreset[] = [
+  statusLabel('status-claimed', 'claimed', '受取済み'),
+  statusLabel('status-locked', 'locked', '未解放'),
+  statusLabel('status-new', 'sparkle', 'NEW'),
+  statusLabel('status-rarity', 'rank-3', 'SSR'),
   {
     id: 'daily-treasures',
     elements: [

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor">
-  <!-- 4-point sparkle -->
-  <path d="M50,10 Q52,45 90,50 Q52,55 50,90 Q48,55 10,50 Q48,45 50,10Z"/>
-  <!-- Small sparkles -->
-  <path d="M20,20 Q21,27 28,28 Q21,29 20,36 Q19,29 12,28 Q19,27 20,20Z" opacity="0.5"/>
-  <path d="M78,14 Q79,20 84,21 Q79,22 78,28 Q77,22 72,21 Q77,20 78,14Z" opacity="0.4"/>
+<!-- Faceted golden gleam and two smaller coral twinkles. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#7d4027" stroke-width="4" stroke-linejoin="round">
+  <path fill="#ffca4e" d="M44 9Q50 45 83 51Q50 58 44 92Q37 58 5 51Q37 45 44 9Z"/>
+  <path fill="#fff5b0" stroke="none" d="M44 23Q40 45 17 51L44 52L68 51Q50 46 44 23Z"/>
+  <path fill="#fff9dd" stroke="none" d="M44 36L52 51L44 66L36 51Z"/>
+  <path fill="#ff8d76" stroke-width="3" d="M79 6Q81 20 94 22Q81 25 79 38Q76 25 64 22Q76 20 79 6ZM80 68L84 76L93 80L84 84L80 93L76 84L67 80L76 76Z"/>
 </svg>

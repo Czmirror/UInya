@@ -1,0 +1,7 @@
+<!-- NEW lettering drawn as paths so the ribbon is font independent. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#662c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <path fill="#cf454a" d="M6 31L24 25L22 81L5 86L11 59ZM94 31L76 25L78 81L95 86L89 59Z"/>
+  <path fill="#fd6e63" d="M6 33Q50 18 94 33V75Q50 62 6 75Z"/>
+  <path fill="none" stroke="#fff7d6" stroke-width="5.5" d="M16 61V40L30 58V37M51 36H40V57H51M40 46H49M60 37L64 58L72 44L78 60L84 41"/>
+  <path fill="#ffe17a" stroke-width="3" d="M44 8L50 17L56 8L53 23H47ZM27 12L36 20L26 23ZM73 12L74 23L64 20Z"/>
+</svg>

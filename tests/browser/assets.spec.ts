@@ -932,3 +932,50 @@ test('daily reward quantities and login day edit independently', async ({ page }
   }, svg);
   expect(labels).toEqual(['ログイン 8日目', '×100', '×25', '×1']);
 });
+
+test('reward status icons, frame and refreshed accents export individually', async ({ page }) => {
+  await checkShelfDesigns(page, [
+    ['パーツ', '受取済みチェック', 'Claimed Check'],
+    ['パーツ', '未解放の錠前', 'Locked Padlock'],
+    ['パーツ', 'NEWリボン', 'NEW Ribbon'],
+    ['パーツ', 'レア度・星1', 'One-Star Rarity'],
+    ['パーツ', 'レア度・星2', 'Two-Star Rarity'],
+    ['パーツ', 'レア度・星3', 'Three-Star Rarity'],
+    ['パーツ', 'ねこ耳の鍵', 'Cat-Ear Key'],
+    ['パーツ', 'きらきら', 'Sparkle'],
+    ['テンプレート', 'ねこの状態ラベル枠', 'Kitten Status Frame'],
+    ['シルエット', 'チェックを抱く子猫', 'Checkmark Kitten']
+  ]);
+});
+
+test('reward status labels retain the badge when edited and exported', async ({ page }) => {
+  await page.getByRole('button', { name: '用途別UI', exact: true }).click();
+  const language = page.getByRole('button', { name: 'JA EN', exact: true });
+  for (const [ja, en, badge, original, replacement] of [
+    ['受取済み', 'Claimed', 'claimed', '受取済み', '取得済'],
+    ['未解放', 'Locked', 'locked', '未解放', 'Lv.10'],
+    ['NEW', 'NEW', 'sparkle', 'NEW', '新着'],
+    ['レア度', 'Rarity', 'rank-3', 'SSR', 'UR']
+  ]) {
+    await language.click();
+    await expect(page.getByRole('button', { name: new RegExp('^' + en + ' Label') })).toBeVisible();
+    await language.click();
+    const tag = page.getByRole('button', { name: new RegExp('^' + ja + 'ラベル') });
+    await expect(tag.locator('svg image').nth(1)).toHaveAttribute('href', new RegExp('accent-' + badge + '[.]svg$'));
+    await expect(tag.locator('svg text')).toHaveText(original);
+    await tag.click();
+    await expect.poll(() => objectCount(page)).toBe(3);
+    const savedArtwork = () => page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('uinya:canvas:v1') ?? 'null');
+      return saved.canvas.fabricJson.objects.slice(0, 2);
+    });
+    const before = await savedArtwork();
+    await editPresetLabel(page, 0.539, 0.5, replacement);
+    await expect.poll(() => objectCount(page)).toBe(3);
+    expect(await savedArtwork()).toEqual(before);
+    const svg = await checkDownloads(page);
+    expect(svg).toContain(replacement);
+    expect(svg).not.toContain(original);
+    await page.getByRole('button', { name: '全消去', exact: true }).click();
+  }
+});

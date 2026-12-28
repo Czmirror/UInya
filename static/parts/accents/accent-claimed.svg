@@ -1,0 +1,8 @@
+<!-- Mint cat-eared confirmation seal with a contrasting check. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#47342b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#45987c" d="M10 45L9 13Q9 6 16 10L35 22Q50 17 65 22L84 10Q91 6 91 13L90 45C105 109 -5 109 10 45Z"/>
+  <path fill="#73cfa3" stroke="none" d="M13 43L12 15L35 25Q50 20 65 25L88 15L87 43C95 91 5 91 13 43Z"/>
+  <path fill="#fff1ba" stroke="none" d="M18 22L19 36L29 29ZM82 22L81 36L71 29Z"/>
+  <path fill="none" stroke="#235b4e" stroke-width="19" d="M28 53L44 68L74 38"/>
+  <path fill="none" stroke="#fffbe9" stroke-width="11" d="M28 53L44 68L74 38"/>
+</svg>

@@ -1,0 +1,9 @@
+<!-- Rank 3 of 3, distinguished by both star count and ribbon color. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#512b27" stroke-width="4" stroke-linejoin="round">
+  <path fill="#d68a39" d="M21 55L13 91L30 84L41 95L49 61M79 55L87 91L70 84L59 95L51 61Z"/>
+  <path fill="#ffdf7c" d="M8 28L24 10L50 5L76 10L92 28L96 54L74 72L50 78L26 72L4 54Z"/>
+  <path fill="#663951" stroke="none" d="M13 32L29 16L50 12L71 16L87 32L90 51L70 66L50 71L30 66L10 51Z"/>
+  <path fill="#fff095" stroke="none" d="M26 34L29 41L37 42L31 48L32 55L26 51L20 55L21 48L15 42L23 41Z"/>
+  <path fill="#fff095" stroke="none" d="M50 19L55 29L65 29L57 38L59 49L50 43L41 49L43 38L35 29L45 29Z"/>
+  <path fill="#fff095" stroke="none" d="M74 34L77 41L85 42L79 48L80 55L74 51L68 55L69 48L63 42L71 41Z"/>
+</svg>

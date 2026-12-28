@@ -1,0 +1,14 @@
+<!-- Blank status tab with a badge recess and a tabby holding the end. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" stroke="#582f26" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <rect x="6" y="20" width="248" height="74" rx="34" fill="#bf6944"/>
+  <rect x="6" y="13" width="248" height="74" rx="34" fill="#ffc96a"/>
+  <rect x="13" y="20" width="234" height="60" rx="28" fill="#fff5d9" stroke="#c4743f" stroke-width="2"/>
+  <circle cx="46" cy="50" r="39" fill="#ffe8a8"/>
+  <circle cx="46" cy="50" r="33" fill="#fffaf0" stroke="#d58945" stroke-width="2"/>
+  <path fill="#ffd599" d="M203 42L201 18Q201 12 207 15L219 23Q225 21 232 23L244 15Q250 12 250 18L248 42C256 72 195 72 203 42Z"/>
+  <path d="M207 21L208 30L214 26ZM244 21L243 30L237 26Z" stroke="none" fill="#f88874"/>
+  <path d="M220 26V30M226 25V32M232 26V30" stroke="#d88942" stroke-width="3"/>
+  <path d="M211 42Q214 37 217 42M234 42Q237 37 240 42M221 47Q223 51 226 47Q229 51 231 47" fill="none" stroke-width="3"/>
+  <path d="M211 48H214M237 48H240" stroke="#e88371"/>
+  <path fill="#fff0ce" stroke-width="3" d="M205 66C198 66 198 54 209 54S220 66 213 66ZM234 66C227 66 227 54 238 54S249 66 242 66Z"/>
+</svg>
