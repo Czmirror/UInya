@@ -7,6 +7,12 @@ import type { CatPart, CatPartCategory } from '$lib/types/ui';
  * - SVGファイルは static/parts/<category>/ に配置
  */
 export const catParts: CatPart[] = [
+  { id: 'accent-claimed', name: 'Claimed Check', nameJa: '受取済みチェック', category: 'accent', svgFile: '/parts/accents/accent-claimed.svg' },
+  { id: 'accent-locked', name: 'Locked Padlock', nameJa: '未解放の錠前', category: 'accent', svgFile: '/parts/accents/accent-locked.svg' },
+  { id: 'accent-new-tag', name: 'NEW Ribbon', nameJa: 'NEWリボン', category: 'accent', svgFile: '/parts/accents/accent-new-tag.svg' },
+  { id: 'accent-rank-1', name: 'One-Star Rarity', nameJa: 'レア度・星1', category: 'accent', svgFile: '/parts/accents/accent-rank-1.svg' },
+  { id: 'accent-rank-2', name: 'Two-Star Rarity', nameJa: 'レア度・星2', category: 'accent', svgFile: '/parts/accents/accent-rank-2.svg' },
+  { id: 'accent-rank-3', name: 'Three-Star Rarity', nameJa: 'レア度・星3', category: 'accent', svgFile: '/parts/accents/accent-rank-3.svg' },
   { id: 'accent-lucky-bag', name: 'Kitty Lucky Bag', nameJa: 'ねこ耳の福袋', category: 'accent', svgFile: '/parts/accents/accent-lucky-bag.svg' },
   { id: 'accent-rose-gem', name: 'Strawberry Gem', nameJa: 'いちご色の宝石', category: 'accent', svgFile: '/parts/accents/accent-rose-gem.svg' },
   { id: 'accent-paw-ticket', name: 'Paw Exchange Ticket', nameJa: '肉球の交換券', category: 'accent', svgFile: '/parts/accents/accent-paw-ticket.svg' },
